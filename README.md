@@ -133,7 +133,7 @@ node scripts/snapshot.mjs            # 重新生成内置离线数据
 node scripts/readme-shots.mjs        # 用演示数据重新生成 README 截图
 ```
 
-推送 `v*` 标签（如 `git tag v0.1.0 && git push --tags`）后，GitHub Actions 会自动构建 Windows 和 macOS 安装包，并生成一个草稿 Release。
+推送 `v*` 标签（如 `git tag v0.1.0 && git push --tags`）后，GitHub Actions 会自动构建 Windows 和 macOS 安装包，并直接发布到 Releases 页面。
 
 <details>
 <summary>项目结构</summary>
