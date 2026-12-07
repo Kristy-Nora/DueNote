@@ -1,0 +1,44 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "DueNote",
+  "version": "0.1.0",
+  "identifier": "com.ccfcountdown.app",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "稿时贴",
+        "width": 1180,
+        "height": 780,
+        "minWidth": 360,
+        "minHeight": 480,
+        "center": true,
+        "label": "main",
+        "visible": false,
+        "backgroundColor": "#f4f1ec"
+      }
+    ],
+    "security": {
+      "csp": null
+    },
+    "macOSPrivateApi": true
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "shortDescription": "稿时贴：CCF 会议截稿倒计时与桌面便签",
+    "category": "Productivity"
+  }
+}

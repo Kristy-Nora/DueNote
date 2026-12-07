@@ -1,0 +1,233 @@
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; overflow: hidden; background: transparent; }
+button, input, textarea { font: inherit; color: inherit; }
+
+/*
+ * Liquid glass in the style of iOS widgets, drawn with CSS only (system blur makes dragging
+ * lag on Windows): a translucent milky body, a bright refractive rim, an inner edge glow and a
+ * soft specular highlight. Each look (".p-*") only sets variables, so the same classes also
+ * paint the little previews in the appearance panel.
+ *
+ * Readability rule: light text sits on glass that is never lighter than mid-grey, dark text
+ * on glass that is never darker than light-grey, and all text has a soft shadow.
+ */
+.w, .w-swatch {
+  --ink: #fff; --soft: rgba(255, 255, 255, 0.72); --line: rgba(255, 255, 255, 0.28); --mix: #fff;
+  --glow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 0 8px rgba(0, 0, 0, 0.12);
+  --body: linear-gradient(160deg,
+    rgba(200, 203, 210, calc(0.3 + var(--a) * 0.3)) 0%,
+    rgba(96, 100, 112, calc(0.4 + var(--a) * 0.4)) 100%);
+  --rim: linear-gradient(140deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.2) 30%, rgba(255, 255, 255, 0.05) 55%, rgba(255, 255, 255, 0.25) 80%, rgba(255, 255, 255, 0.8));
+  --sheen: radial-gradient(120% 60% at 15% -10%, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 60%);
+  --edge: inset 0 0 14px rgba(255, 255, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  --shadow: 0 10px 28px rgba(0, 0, 0, 0.22), 0 2px 6px rgba(0, 0, 0, 0.14);
+}
+/* Shared colour-glass recipe: two-colour gradient, deep enough for white text. */
+.p-aurora, .p-sunset, .p-ocean, .p-matcha, .p-sakura, .p-grape {
+  --body: linear-gradient(150deg,
+    rgba(var(--c1), calc(0.42 + var(--a) * 0.42)) 0%,
+    rgba(var(--c2), calc(0.48 + var(--a) * 0.42)) 100%);
+}
+.p-aurora { --c1: 45, 170, 160; --c2: 96, 76, 190; }
+.p-sunset { --c1: 240, 128, 80; --c2: 196, 60, 120; }
+.p-ocean { --c1: 56, 150, 220; --c2: 30, 80, 160; }
+.p-matcha { --c1: 92, 160, 96; --c2: 40, 110, 80; }
+.p-sakura { --c1: 236, 120, 160; --c2: 170, 80, 140; }
+.p-grape { --c1: 150, 90, 210; --c2: 70, 50, 140; }
+
+.p-light {
+  --ink: #161a22; --soft: rgba(22, 26, 34, 0.6); --line: rgba(22, 26, 34, 0.14); --mix: #000;
+  --glow: 0 1px 0 rgba(255, 255, 255, 0.6);
+  --body: linear-gradient(160deg,
+    rgba(255, 255, 255, calc(0.6 + var(--a) * 0.32)) 0%,
+    rgba(236, 239, 244, calc(0.52 + var(--a) * 0.38)) 100%);
+  --sheen: radial-gradient(120% 60% at 15% -10%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0) 60%);
+  --edge: inset 0 0 14px rgba(255, 255, 255, 0.5), inset 0 1px 0 #fff;
+}
+.p-night {
+  --body: linear-gradient(160deg,
+    rgba(58, 62, 74, calc(0.5 + var(--a) * 0.4)) 0%,
+    rgba(16, 18, 26, calc(0.55 + var(--a) * 0.4)) 100%);
+  --rim: linear-gradient(140deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.08) 35%, rgba(255, 255, 255, 0.03) 60%, rgba(255, 255, 255, 0.35));
+  --sheen: radial-gradient(120% 60% at 15% -10%, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 60%);
+  --edge: inset 0 0 12px rgba(255, 255, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.p-paper {
+  --ink: #3b3414; --soft: rgba(59, 52, 20, 0.62); --line: rgba(160, 120, 20, 0.25); --mix: #000; --glow: none;
+  --body: linear-gradient(170deg, rgba(254, 232, 130, calc(0.8 + var(--a) * 0.2)), rgba(252, 214, 100, calc(0.75 + var(--a) * 0.25)));
+  --rim: none; --sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 30%);
+  --edge: inset 0 -2px 0 rgba(160, 120, 20, 0.12); --shadow: 0 6px 16px rgba(80, 60, 0, 0.22), 0 1px 2px rgba(80, 60, 0, 0.18);
+}
+.p-clear {
+  --glow: 0 1px 3px rgba(0, 0, 0, 0.75), 0 0 10px rgba(0, 0, 0, 0.4);
+  --line: rgba(255, 255, 255, calc(0.15 + var(--a) * 0.35));
+  --body: linear-gradient(rgba(10, 12, 18, calc(var(--a) * 0.4)), rgba(10, 12, 18, calc(var(--a) * 0.4)));
+  --rim: none; --sheen: none; --edge: none; --shadow: none;
+}
+
+.w {
+  position: absolute; inset: 6px;
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 12px 14px 12px; border-radius: 24px;
+  background: var(--body); color: var(--ink); text-shadow: var(--glow);
+  user-select: none; isolation: isolate;
+  font-family: -apple-system, "SF Pro Text", "Segoe UI Variable", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: calc(13px * var(--fs));
+  box-shadow: var(--edge), var(--shadow);
+}
+.w.p-paper { border-radius: 8px 8px 24px 8px; }
+/* Specular highlight across the top, like light on curved glass. */
+.w::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
+  background: var(--sheen);
+}
+/* Refractive rim: bright at two corners, fading along the sides. */
+.w::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; padding: 1.5px;
+  background: var(--rim);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+
+/* Header */
+/* No title: the buttons slide in only while the pointer is on the note, so at rest it is just the countdowns. */
+.w-head {
+  display: flex; align-items: center; flex: none; height: 0; margin-bottom: -4px; overflow: hidden;
+  transition: height 0.2s ease, margin 0.2s ease;
+}
+.w:hover .w-head, .w:focus-within .w-head { height: 24px; margin-bottom: 0; }
+.w-tools { margin-left: auto; display: flex; gap: 2px; opacity: 0; transition: opacity 0.15s ease; }
+.w:hover .w-tools, .w:focus-within .w-tools { opacity: 1; }
+.w-tools button {
+  width: 24px; height: 22px; border: none; border-radius: 8px; background: transparent; cursor: pointer;
+  font-size: 13px; line-height: 1; color: var(--soft); text-shadow: none;
+}
+.w-tools button:hover { background: rgba(127, 127, 127, 0.2); color: var(--ink); }
+
+/* Lists */
+.w-scroll {
+  flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-bottom: 6px;
+  /* Fade the last line instead of cutting it in half. */
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 14px), transparent);
+}
+.w-list, .w-todos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.w-row { display: flex; align-items: center; gap: 7px; padding: 3px 0; white-space: nowrap; }
+.w-row.dim { opacity: 0.45; }
+.w-bar { width: 4px; align-self: stretch; min-height: 1.2em; border-radius: 3px; background: color-mix(in srgb, var(--c) 80%, #fff); flex: none; box-shadow: 0 0 6px var(--c); }
+.w-name { font-weight: 700; font-size: 1.05em; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.w-st { font-size: 0.72em; padding: 1px 7px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 16%, transparent); flex: none; text-shadow: none; }
+.w-st.st-submitted { background: rgba(16, 185, 129, 0.4); }
+.w-st.st-rebuttal { background: rgba(59, 130, 246, 0.42); }
+.w-st.st-accepted { background: linear-gradient(135deg, rgba(242, 207, 107, 0.85), rgba(184, 134, 11, 0.85)); color: #3b2a00; }
+/* Small 摘 / 全 / 辩 / 果 mark next to the countdown: which deadline the number means. */
+.w-kind {
+  display: inline-grid; place-items: center; width: 1.45em; height: 1.45em; margin-right: 5px; vertical-align: 0.12em;
+  border-radius: 6px; font-style: normal; font-size: 0.72em; font-weight: 800; line-height: 1;
+  color: var(--ink); background: color-mix(in srgb, var(--c) 45%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 70%, transparent);
+}
+.w-row.hero .w-kind { vertical-align: 0.35em; }
+.w-count { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--c); font-weight: 650; flex: none; }
+/* Countdown colours are blended toward the text colour so they stay readable on every look. */
+.w-count { color: color-mix(in srgb, var(--c) 55%, var(--mix)); }
+.w-count b { font-size: 1.3em; }
+.w-count small { font-size: 0.82em; opacity: 0.85; }
+.w .w-count.past { color: var(--ink); opacity: 0.7; font-weight: 600; }
+.w-empty { color: var(--soft); line-height: 1.6; white-space: normal; }
+
+/* The nearest deadline gets a larger "hero" line so the note works as a reminder at a glance. */
+.w-row.hero {
+  padding: 7px 9px 8px; margin: 0 -4px 2px; border-radius: 14px;
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--mix) 30%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent);
+}
+.w-row.hero .w-name { font-size: 1.15em; }
+.w-row.hero .w-count b { font-size: 1.75em; letter-spacing: -0.5px; }
+.p-clear .w-row.hero { background: rgba(0, 0, 0, 0.22); }
+
+/* Todos */
+.w-todos { padding-top: 6px; border-top: 1px dashed var(--line); gap: 2px; }
+.w-todo, .w-add { display: flex; align-items: center; gap: 7px; min-height: 1.7em; }
+.w-tick {
+  width: 1.05em; height: 1.05em; flex: none; padding: 0; border-radius: 50%; cursor: pointer;
+  border: 1.6px solid var(--soft); background: transparent; font-size: 0.8em; line-height: 1; color: #fff; text-shadow: none;
+}
+.w-todo.done .w-tick { background: #10b981; border-color: #10b981; }
+.w-todo-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.w-todo.done .w-todo-text { text-decoration: line-through; opacity: 0.5; }
+.w-del { border: none; background: none; color: var(--soft); cursor: pointer; font-size: 1.1em; padding: 0 2px; opacity: 0; }
+.w-todo:hover .w-del { opacity: 1; }
+.w-plus { width: 1.05em; text-align: center; color: var(--soft); flex: none; font-weight: 700; }
+.w-add input { flex: 1; min-width: 0; border: none; outline: none; background: transparent; padding: 2px 0; color: var(--ink); }
+.w-add input::placeholder { color: var(--soft); }
+/* The "add a todo" line only shows while the pointer is on the note (or while typing in it). */
+.w-add { opacity: 0; transition: opacity 0.15s; }
+.w:hover .w-add, .w-add:focus-within { opacity: 1; }
+.w-todo-text { cursor: text; }
+.w-edit {
+  flex: 1; min-width: 0; border: none; outline: none; font: inherit; color: var(--ink); padding: 1px 6px; margin: -1px 0 -1px -6px;
+  border-radius: 6px; background: color-mix(in srgb, var(--ink) 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 30%, transparent);
+}
+
+/* Memo */
+.w-memo {
+  flex: none; height: calc(3.2em * var(--fs)); min-height: 2.6em; resize: none; border: none; outline: none;
+  background: transparent; border-top: 1px dashed var(--line); padding: 6px 2px 0; line-height: 1.5;
+  font-size: 1.08em; font-weight: 600; color: var(--ink); user-select: text;
+}
+.w-memo::placeholder { color: var(--soft); font-weight: 400; }
+.w-memo:placeholder-shown { opacity: 0; transition: opacity 0.15s; }
+.w:hover .w-memo:placeholder-shown, .w-memo:focus { opacity: 1; }
+
+/* Scrollbars: a thin pill that only appears on hover, no arrow buttons. */
+.w ::-webkit-scrollbar { width: 6px; height: 6px; }
+.w ::-webkit-scrollbar-track, .w ::-webkit-scrollbar-corner { background: transparent; }
+.w ::-webkit-scrollbar-button { display: none; height: 0; width: 0; }
+.w ::-webkit-scrollbar-thumb { background: transparent; border-radius: 999px; }
+.w:hover ::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--ink) 25%, transparent); }
+.w ::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--ink) 45%, transparent); }
+
+/* Appearance panel: a frosted sheet over the note. */
+.w-panel {
+  position: absolute; inset: 30px 6px 6px; z-index: 5; border-radius: 16px; padding: 10px 12px 12px;
+  background: rgba(252, 252, 254, 0.97); color: #1b1f29; text-shadow: none; font-size: 12px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.25), inset 0 1px 0 #fff, 0 0 0 1px rgba(15, 23, 42, 0.06);
+  display: flex; flex-direction: column; gap: 8px; overflow-y: auto;
+}
+.w-panel-head { display: flex; align-items: center; font-weight: 700; font-size: 13px; }
+.w-x { margin-left: auto; width: 24px; height: 24px; border: none; border-radius: 50%; background: #111827; color: #fff; cursor: pointer; font-size: 12px; }
+.w-label { font-size: 11px; color: #6b7280; letter-spacing: 1px; }
+.w-presets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 6px; }
+.w-chip {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0; cursor: pointer;
+  border: none; background: none; font-size: 11px; color: #374151; white-space: nowrap;
+}
+.w-swatch {
+  --a: 0.55; width: 100%; height: 34px; border-radius: 10px; display: grid; place-items: center;
+  background: var(--body), linear-gradient(135deg, #3b4252, #8b95a7 50%, #e5d3b3);
+  color: var(--ink); text-shadow: var(--glow); box-shadow: var(--edge), 0 1px 3px rgba(0, 0, 0, 0.15);
+  outline: 2px solid transparent; outline-offset: 2px; transition: outline-color 0.15s;
+}
+.w-swatch b { font-size: 12px; font-weight: 700; font-style: normal; }
+.w-swatch.p-paper { background: var(--body); }
+.w-chip.on .w-swatch { outline-color: #111827; }
+.w-chip.on { color: #111827; font-weight: 600; }
+.w-range, .w-switch { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.w-range span, .w-switch span { width: 3em; color: #374151; }
+.w-range input { flex: 1; min-width: 0; accent-color: #111827; }
+.w-switch { cursor: pointer; }
+.w-switch span { width: auto; }
+.w-switch input { position: absolute; opacity: 0; pointer-events: none; }
+.w-switch i { margin-left: auto; width: 32px; height: 18px; border-radius: 999px; background: #d1d5db; position: relative; transition: background 0.15s; }
+.w-switch i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); transition: transform 0.15s; }
+.w-switch input:checked + i { background: #10b981; }
+.w-switch input:checked + i::after { transform: translateX(14px); }
+
+.w-grip {
+  position: absolute; right: 4px; bottom: 4px; width: 14px; height: 14px; cursor: nwse-resize; opacity: 0; z-index: 2;
+  background: linear-gradient(135deg, transparent 50%, var(--soft) 50%, var(--soft) 60%, transparent 60%, transparent 72%, var(--soft) 72%, var(--soft) 82%, transparent 82%);
+  transition: opacity 0.15s;
+}
+.w:hover .w-grip { opacity: 0.8; }
+
+@media (max-height: 190px) { .w-memo { display: none; } }
+@media (max-width: 240px) { .w-st { display: none; } }

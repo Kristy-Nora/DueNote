@@ -1,0 +1,446 @@
+{
+  "AAAI": {
+    "edition": "AAAI-27",
+    "format": "LaTeX（官方 Author Kit，双栏）",
+    "templateUrl": "https://aaai.org/authorkit27/",
+    "pageLimit": "正文 7 页，第 8–9 页只能放参考文献（总计最多 9 页）",
+    "anonymity": "双盲",
+    "system": "OpenReview",
+    "submissionUrl": "https://openreview.net/group?id=AAAI.org/2027/Conference",
+    "requirements": [
+      "先注册摘要，一周后截止全文",
+      "必须单独上传可复现性检查表（Reproducibility Checklist）",
+      "补充材料与代码作为单独文件提交，截止比全文晚几天",
+      "作者需加入审稿人池；每位作者最多 10 篇投稿",
+      "允许审慎使用生成式 AI，作者对内容负全责"
+    ],
+    "cfpUrl": "https://aaai.org/conference/aaai/aaai-27/main-technical-track-call/",
+    "verifiedAt": "2026-11-30"
+  },
+  "IJCAI": {
+    "edition": "IJCAI 2027",
+    "format": "LaTeX 或 Word（官方 Author Kit）",
+    "templateUrl": "https://www.ijcai.org/authors_kit",
+    "pageLimit": "正文 7 页 + 最多 2 页参考文献（共 9 页），超长直接拒稿",
+    "anonymity": "双盲（补充材料与 PDF 元数据也需匿名）",
+    "system": "ChairingTool",
+    "submissionUrl": "https://chairingtool.com/conferences/ijcai27/main-track?role=author",
+    "requirements": [
+      "摘要（标题、作者、摘要）必须在全文截止前一周提交",
+      "补充材料可另交 PDF 或 ZIP，最多 50MB",
+      "每篇需指定一名互惠审稿人；ORCID 验证必填",
+      "每篇 100 美元投稿费（primary paper 免除）；每位作者最多 8 篇",
+      "必须提交可复现性检查表",
+      "不得用 AI 生成初稿文本，只能润色自己写的内容",
+      "录用后须现场报告"
+    ],
+    "cfpUrl": "https://2027.ijcai.org/ijcai-2027-call-for-papers-main-track/",
+    "verifiedAt": "2026-11-30"
+  },
+  "AAMAS": {
+    "edition": "AAMAS 2027",
+    "format": "LaTeX（强制使用，不得修改样式）",
+    "templateUrl": "https://warwick.ac.uk/fac/sci/dcs/aamas2027/aamas_2027_template.zip",
+    "pageLimit": "主会正文 8 页，参考文献页数不限",
+    "anonymity": "双盲",
+    "system": "OpenReview",
+    "submissionUrl": "https://openreview.net/group?id=ifaamas.org/AAMAS/2027/Conference",
+    "requirements": [
+      "全文截止前一周注册摘要（约 100–300 词纯文本）和关键词",
+      "所有作者需提前两周注册 OpenReview 账号",
+      "补充材料为单个匿名 ZIP，最多 25MB",
+      "论文需归入 11 个领域之一；未录用可能进入 Findings（可退出）",
+      "若用 LLM 参与提出假设或方法，需写明工具、版本与提示词",
+      "适用互惠审稿政策"
+    ],
+    "cfpUrl": "https://warwick.ac.uk/fac/sci/dcs/aamas2027/calls/call-for-main-track/",
+    "verifiedAt": "2026-11-30"
+  },
+  "ICML": {
+    "edition": "ICML 2027",
+    "format": "仅 LaTeX",
+    "templateUrl": "https://media.icml.cc/Conferences/ICML2027/styles/icml2027.zip",
+    "pageLimit": "正文 8 页（终稿 9 页），参考文献与附录不限",
+    "anonymity": "双盲",
+    "system": "OpenReview",
+    "submissionUrl": "https://openreview.net/group?id=ICML.cc/2027/Conference",
+    "requirements": [
+      "建议在 2026-12-31 前创建 OpenReview 账号",
+      "必须包含影响声明（Impact Statement）和 AI 使用披露声明，不计页数",
+      "补充材料（代码/数据）与全文同一截止时间",
+      "每位作者最多 20 篇；每篇需指定互惠审稿人",
+      "多篇投稿的作者需对自己的论文排序"
+    ],
+    "cfpUrl": "https://icml.cc/Conferences/2027/CallForPapers",
+    "verifiedAt": "2026-11-30"
+  },
+  "ICLR": {
+    "edition": "ICLR 2027",
+    "format": "LaTeX 样式文件",
+    "templateUrl": "https://media.iclr.cc/Conferences/ICLR2027/iclr-2027-style-files.zip",
+    "pageLimit": "正文 9 页（rebuttal 与终稿 10 页），参考文献与附录不限",
+    "anonymity": "双盲",
+    "system": "OpenReview",
+    "submissionUrl": "https://openreview.net/group?id=ICLR.cc/2027/Conference",
+    "requirements": [
+      "摘要截止后不能再添加作者",
+      "必须写 AI 使用声明；建议写伦理声明与可复现性声明",
+      "每位作者最多 20 篇；每篇至少一名作者需审 3 篇",
+      "需确认遵守 Code of Ethics"
+    ],
+    "cfpUrl": "https://iclr.cc/Conferences/2027/CallForPapers",
+    "verifiedAt": "2026-11-30"
+  },
+  "NeurIPS": {
+    "edition": "NeurIPS 2026",
+    "format": "仅 LaTeX（Word 模板已停用）",
+    "templateUrl": "https://media.neurips.cc/Conferences/NeurIPS2026/Formatting_Instructions_For_NeurIPS_2026.zip",
+    "pageLimit": "正文 9 页（含图表），参考文献、附录和检查表不计",
+    "anonymity": "双盲",
+    "system": "OpenReview",
+    "submissionUrl": "https://openreview.net/group?id=NeurIPS.cc/2026/Conference",
+    "requirements": [
+      "Paper Checklist 必填（已包含在模板中）",
+      "代码/数据作为单独 ZIP 提交，最多 100MB，需匿名",
+      "需选择贡献类型（General / Theory / Use-Inspired 等）",
+      "摘要截止前必须填好全部作者",
+      "若 LLM/Agent 是方法的重要组成部分，需在方法中说明"
+    ],
+    "cfpUrl": "https://neurips.cc/Conferences/2026/CallForPapers",
+    "verifiedAt": "2026-11-30"
+  },
+  "ACL": {
+    "edition": "ACL 2027（经 ARR 投稿）",
+    "format": "ACL 官方 LaTeX 模板（双栏）",
+    "templateUrl": "https://github.com/acl-org/acl-style-files",
+    "pageLimit": "长文 8 页 / 短文 4 页（终稿各 +1），参考文献、附录和 Limitations 不计",
+    "anonymity": "双盲",
+    "system": "ACL Rolling Review（OpenReview）",
+    "submissionUrl": "https://openreview.net/group?id=aclweb.org/ACL/ARR/2026",
+    "requirements": [
+      "必须包含 Limitations 章节，缺失直接拒稿",
+      "必须填写 Responsible NLP Checklist",
+      "所有作者需完整的 OpenReview 资料（含 ORCID）",
+      "每篇需有一名作者承担审稿或主席工作",
+      "使用 AI 辅助写作或编程需在检查表和致谢中披露",
+      "ARR 投稿后还需单独 commit 到 ACL"
+    ],
+    "cfpUrl": "https://2027.aclweb.org/calls/main/",
+    "verifiedAt": "2026-11-30"
+  },
+  "NAACL": {
+    "edition": "NAACL 2027（经 ARR 投稿）",
+    "format": "ACL 官方 LaTeX 模板（双栏）",
+    "templateUrl": "https://github.com/acl-org/acl-style-files",
+    "pageLimit": "长文 8 页 / 短文 4 页（终稿各 +1），参考文献、附录和 Limitations 不计",
+    "anonymity": "双盲",
+    "system": "ACL Rolling Review（OpenReview）",
+    "submissionUrl": "https://openreview.net/group?id=aclweb.org/NAACL/2027/Conference",
+    "requirements": [
+      "先投 ARR，再在 commitment 截止前提交到 NAACL",
+      "commit 时只能选一个主会（NAACL 或 COLING）",
+      "必须包含 Limitations 章节和 Responsible NLP Checklist",
+      "2027 主题赛道：Language as a Medium for Agentic Communication"
+    ],
+    "cfpUrl": "https://2027.naacl.org/calls/main_conference_papers/",
+    "verifiedAt": "2026-11-30"
+  },
+  "EMNLP": {
+    "edition": "EMNLP 2026（经 ARR 投稿）",
+    "format": "ACL 官方 LaTeX 模板（双栏）",
+    "templateUrl": "https://github.com/acl-org/acl-style-files",
+    "pageLimit": "长文 8 页 / 短文 4 页（终稿各 +1），参考文献、附录和 Limitations 不计",
+    "anonymity": "双盲",
+    "system": "ACL Rolling Review（OpenReview）",
+    "submissionUrl": "https://openreview.net/group?id=EMNLP",
+    "requirements": [
+      "ARR 投稿时需声明目标会议",
+      "所有作者有强制审稿任务",
+      "AI 生成论文、幻觉引用会被直接拒稿",
+      "必须包含 Limitations 章节和 Responsible NLP Checklist"
+    ],
+    "cfpUrl": "https://2026.emnlp.org/calls/main_conference_papers/",
+    "verifiedAt": "2026-11-30"
+  },
+  "WWW": {
+    "edition": "The Web Conference 2027",
+    "format": "ACM 双栏模板，推荐 LaTeX（acmart, sigconf,anonymous,review），也可用 Word",
+    "templateUrl": "https://www.acm.org/publications/proceedings-template",
+    "pageLimit": "长文正文 8 页，含参考文献和附录总计不超过 12 页；短文总计 4 页",
+    "anonymity": "双盲（评审期间请勿在 arXiv 等公开预印本）",
+    "system": "OpenReview",
+    "submissionUrl": "https://openreview.net/group?id=ACM.org/TheWebConf/2027",
+    "requirements": [
+      "摘要截止后作者名单固定",
+      "第 1 页必须说明论文与 Web 的相关性，否则直接拒稿",
+      "每位作者每类论文最多 7 篇",
+      "与 Agent 相关的赛道：Web Infrastructure and Agentic Systems"
+    ],
+    "cfpUrl": "https://www2027.thewebconf.org/research-track-papers/",
+    "verifiedAt": "2026-11-30"
+  },
+  "SIGKDD": {
+    "edition": "KDD 2027（研究赛道，两轮投稿）",
+    "format": "ACM 双栏模板，推荐 LaTeX（acmart, sigconf,anonymous,review），也可用 Word",
+    "templateUrl": "https://www.acm.org/publications/proceedings-template",
+    "pageLimit": "正文 8 页，参考文献和附录不限（终稿 9 页 + 3 页）",
+    "anonymity": "双盲",
+    "system": "OpenReview",
+    "submissionUrl": "https://openreview.net/group?id=KDD.org/2027/Research_Track_Cycle_1",
+    "requirements": [
+      "所有作者需完整 OpenReview 资料（近 5 年单位、DBLP、ORCID 等）",
+      "至少一名作者是合格审稿人或提名一名",
+      "每位作者每轮最多 7 篇",
+      "第二轮截止在 2027 年 2 月，细则以官网为准",
+      "录用论文需全程注册并现场报告"
+    ],
+    "cfpUrl": "https://kdd2027.kdd.org/research-track-call-for-papers/",
+    "verifiedAt": "2026-11-30"
+  },
+  "CVPR": {
+    "edition": "CVPR 2027",
+    "format": "CVPR 官方 LaTeX 模板（双栏）",
+    "templateUrl": "https://media.eventhosts.cc/Conferences/CVPR2027/author-kit-CVPR2027-v1-latex.zip",
+    "pageLimit": "正文 8 页（含图表），参考文献和 LLM 使用声明可超出；补充材料单独上传",
+    "anonymity": "双盲",
+    "system": "OpenReview",
+    "submissionUrl": "https://openreview.net/group?id=thecvf.com/CVPR/2027/Conference",
+    "requirements": [
+      "每位作者最多 25 篇投稿",
+      "所有作者默认进入审稿人池（可申请豁免）",
+      "必须附匿名的 LLM 使用声明（正文后、参考文献前），缺失直接拒稿",
+      "禁止一稿多投（与在审稿件重合 20% 以上即算）",
+      "正文中藏提示词注入、外链扩充内容等会被直接拒稿"
+    ],
+    "cfpUrl": "https://cvpr.thecvf.com/Conferences/2027/CallForPapers",
+    "verifiedAt": "2026-12-07"
+  },
+  "ICCV": {
+    "edition": "ICCV 2027（征稿未发布，以下按 ICCV 2025 规则）",
+    "format": "ICCV 官方 LaTeX 模板（双栏）",
+    "templateUrl": "https://media.eventhosts.cc/Conferences/ICCV2025/ICCV2025-Author-Kit-Feb.zip",
+    "pageLimit": "正文 8 页（含图表），参考文献不限",
+    "anonymity": "双盲",
+    "system": "OpenReview",
+    "submissionUrl": "https://openreview.net/group?id=thecvf.com/ICCV/2025/Conference",
+    "requirements": [
+      "2027 年的征稿还没发布，规则可能变化",
+      "每位作者最多 25 篇投稿",
+      "所有作者需担任审稿人（已有其他角色的除外）",
+      "使用 LLM 造成虚假引用由作者负责",
+      "禁止一稿多投（重合 20% 以上）"
+    ],
+    "cfpUrl": "https://iccv.thecvf.com/Conferences/2025/CallForPapers",
+    "verifiedAt": "2026-12-07"
+  },
+  "ECCV": {
+    "edition": "ECCV 2026（已结束，下一届 2028）",
+    "format": "Springer LNCS 单栏模板（LaTeX 或 Word）",
+    "templateUrl": "https://eccv.ecva.net/Conferences/2026/AuthorGuide",
+    "pageLimit": "正文 14 页（含图表），参考文献不计；正文中不能放附录",
+    "anonymity": "双盲",
+    "system": "OpenReview",
+    "submissionUrl": "https://openreview.net/group?id=thecvf.com/ECCV/2026/Conference",
+    "requirements": [
+      "投稿时选择一个主要贡献类型",
+      "数据集若作为贡献，终稿前必须公开",
+      "引用不存在的文献直接拒稿；审稿人不得把稿件上传给 LLM",
+      "所有作者默认进入审稿人池（本科/硕士生可豁免）",
+      "Rebuttal 限一页"
+    ],
+    "cfpUrl": "https://eccv.ecva.net/Conferences/2026/CallForPapers",
+    "verifiedAt": "2026-12-07"
+  },
+  "OSDI": {
+    "edition": "OSDI '27",
+    "format": "USENIX 双栏模板（10pt 字号，LaTeX 或 Word）",
+    "templateUrl": "https://www.usenix.org/conferences/author-resources/paper-templates",
+    "pageLimit": "正文 12 页（含图表），参考文献不限；不能带附录（补充材料单独上传）",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://osdi27.usenix.hotcrp.com/",
+    "requirements": [
+      "每位作者最多出现在 8 篇投稿中",
+      "每篇需提名一位作者作为候选高级审稿人",
+      "主要由 AI 生成的论文视为学术不端；使用编程智能体需披露",
+      "不能同时投 NSDI '27 秋季轮",
+      "重投需说明相比上次的改进"
+    ],
+    "cfpUrl": "https://www.usenix.org/conference/osdi27/call-for-papers",
+    "verifiedAt": "2026-12-07"
+  },
+  "COLING": {
+    "edition": "COLING 2027（经 ARR 投稿）",
+    "format": "ACL / ARR 官方 LaTeX 模板（双栏）",
+    "templateUrl": "https://github.com/acl-org/acl-style-files",
+    "pageLimit": "长文 8 页 / 短文 4 页（仅正文），参考文献和附录不限",
+    "anonymity": "双盲（ARR）",
+    "system": "ACL Rolling Review（OpenReview）",
+    "submissionUrl": "https://aclrollingreview.org/",
+    "requirements": [
+      "通过 ARR 2026 年 10 月轮投稿（与 NAACL 2027 同一轮）",
+      "拿到元评审后需在 2026-12-23 前 commit 到 COLING",
+      "必须包含 Limitations 章节（结论之后、参考文献之前）",
+      "之前 ARR 轮次审过的稿件也可以 commit",
+      "「NLP for Linguistics」特别主题在 commit 时选择"
+    ],
+    "cfpUrl": "https://2027.coling-iccl.org/calls/main_conference_papers/",
+    "verifiedAt": "2026-12-07"
+  },
+  "SIGIR": {
+    "edition": "SIGIR 2027（Full Paper）",
+    "format": "ACM 双栏 sigconf 模板（\\documentclass[sigconf,natbib=true,anonymous=true]{acmart}）",
+    "templateUrl": "https://www.acm.org/publications/proceedings-template",
+    "pageLimit": "最多 9 页（含图表、证明、附录、致谢），仅参考文献不计；终稿 +1 页",
+    "anonymity": "双盲",
+    "system": "OpenReview（链接待公布）",
+    "requirements": [
+      "每篇需提名一位作者做审稿人，且不同稿件提名不同的人",
+      "需完整 OpenReview 资料（DBLP、ORCID），不完整可能被直接拒稿",
+      "不能同时投 SIGIR 2027 其他赛道或其他会议",
+      "AI 使用遵循 ACM 政策；用 LLM 写审稿意见可能被禁投",
+      "摘要 2027-01-14、全文 2027-01-21 截止（AoE）"
+    ],
+    "cfpUrl": "https://sigir2027.org/pages/submit-full.html",
+    "verifiedAt": "2026-12-07"
+  },
+  "CIKM": {
+    "edition": "CIKM 2026（已结束，按此届规则参考）",
+    "format": "ACM 双栏模板",
+    "templateUrl": "https://www.acm.org/publications/proceedings-template",
+    "pageLimit": "正文最多 10 页（含图表和附录），另加最多 2 页参考文献",
+    "anonymity": "双盲（自引用第三人称）",
+    "system": "EasyChair",
+    "submissionUrl": "https://easychair.org/my/conference?conf=cikm26",
+    "requirements": [
+      "每篇需提名至少一位作者做审稿人，否则直接拒稿",
+      "禁止一稿多投",
+      "鼓励公开数据和代码",
+      "CIKM 2027 征稿发布后请核对是否变化"
+    ],
+    "cfpUrl": "https://cikm2026.diag.uniroma1.it/full-research-papers/",
+    "verifiedAt": "2026-12-07"
+  },
+  "WSDM": {
+    "edition": "WSDM 2027（投稿已截止）",
+    "format": "ACM sigconf 双栏模板（[sigconf,anonymous,review]{acmart}）",
+    "templateUrl": "https://www.acm.org/publications/proceedings-template",
+    "pageLimit": "最多 9 页（含图表和附录），参考文献和伦理声明不计",
+    "anonymity": "双盲（AC 可见作者信息以查冲突）",
+    "system": "Microsoft CMT",
+    "submissionUrl": "https://cmt3.research.microsoft.com/WSDM2027",
+    "requirements": [
+      "每位作者最多 10 篇，超出不审直接拒",
+      "禁止一稿多投，arXiv 预印本可以",
+      "录用论文需注册并现场报告",
+      "主会落选稿件可能进入 Findings",
+      "生成式 AI 使用遵循 ACM 政策"
+    ],
+    "cfpUrl": "https://wsdm-conference.org/2027/cffp.html",
+    "verifiedAt": "2026-12-07"
+  },
+  "ICAPS": {
+    "edition": "ICAPS 2027",
+    "format": "AAAI-27 Author Kit（LaTeX）",
+    "templateUrl": "https://aaai.org/authorkit27/",
+    "pageLimit": "长文 8 页 / 短文 4 页，参考文献和伦理声明不计；补充材料单独提交",
+    "anonymity": "双盲",
+    "system": "EasyChair",
+    "submissionUrl": "https://easychair.org/conferences/?conf=icaps27",
+    "requirements": [
+      "每篇需至少一位作者担任 PC/SPC（可申请豁免）",
+      "每位作者最多 10 篇（两个赛道合计）",
+      "可以适度使用生成式 AI，无需声明；藏给 AI 的提示词直接拒稿",
+      "虚假引用直接拒稿",
+      "录用论文需现场参会"
+    ],
+    "cfpUrl": "https://icaps27.icaps-conference.org/calls/cfp",
+    "verifiedAt": "2026-12-07"
+  },
+  "ECAI": {
+    "edition": "ECAI 2027（主赛道）",
+    "format": "ECAI 2027 LaTeX 模板（即将发布）",
+    "templateUrl": "https://ecai2027.org/calls/main-track.html",
+    "pageLimit": "正文 7 页，另加最多 2 页参考文献和可选伦理声明",
+    "anonymity": "双盲，两阶段评审",
+    "system": "待公布（2027-02-14 开放投稿）",
+    "requirements": [
+      "每人最多 5 篇（其中第一作者最多 3 篇）",
+      "需从作者中提名一位合格审稿人",
+      "必须注册摘要，必须提供 ORCID",
+      "AI 不能署名；方法中用到 AI 需说明",
+      "补充材料最大 50 MB，需匿名"
+    ],
+    "cfpUrl": "https://ecai2027.org/calls/main-track.html",
+    "verifiedAt": "2026-12-07"
+  },
+  "UAI": {
+    "edition": "UAI 2026（已结束，按此届规则参考）",
+    "format": "UAI 官方 LaTeX 模板",
+    "templateUrl": "https://www.auai.org/uai2026/public/formatting/uai2026-template.zip",
+    "pageLimit": "正文 8 页，参考文献和附录不限（附录另起一页，同一个 PDF）",
+    "anonymity": "双盲",
+    "system": "OpenReview",
+    "submissionUrl": "https://openreview.net/group?id=auai.org/UAI/2026/Conference",
+    "requirements": [
+      "禁止一稿多投（arXiv 和无论文集的 workshop 不算）",
+      "LLM 不能署名，可辅助写作，作者负全责",
+      "投稿即同意至少一位作者应邀审稿",
+      "超页或格式不符直接拒稿",
+      "UAI 2027 征稿发布后请核对"
+    ],
+    "cfpUrl": "https://www.auai.org/uai2026/call_for_papers",
+    "verifiedAt": "2026-12-07"
+  },
+  "ICDM": {
+    "edition": "ICDM 2027（完整征稿未发布）",
+    "format": "IEEE 会议双栏模板",
+    "templateUrl": "https://www.ieee.org/conferences/publishing/templates.html",
+    "pageLimit": "Regular 论文最多 10 页（含参考文献）",
+    "anonymity": "双盲",
+    "system": "待公布",
+    "requirements": [
+      "完整 CFP 尚未发布，以下为已知信息",
+      "分 Research 和 Applied 两个赛道",
+      "不能投已发表或在审的工作",
+      "全文截止 2027-06-06（AoE）"
+    ],
+    "cfpUrl": "https://icdm2027-website.onrender.com/cfp/",
+    "verifiedAt": "2026-12-07"
+  },
+  "CHI": {
+    "edition": "CHI 2027 Papers（投稿已截止）",
+    "format": "ACM 模板（LaTeX 或 Word），审稿阶段必须单栏",
+    "templateUrl": "https://chi2027.acm.org/chi-publication-formats/",
+    "pageLimit": "不限页数；建议 5000–8000 词，超过 12000 词直接拒稿（参考文献、图注、附录不计）",
+    "anonymity": "匿名评审",
+    "system": "Precision Conference（PCS）",
+    "submissionUrl": "https://new.precisionconference.com/",
+    "requirements": [
+      "每篇需提供四位作者承担审稿责任",
+      "作者需有 ORCID，资料中填 DBLP",
+      "相关的在投工作必须在表单中披露，否则直接拒稿",
+      "摘要不超过 150 词",
+      "涉及人类被试需附伦理说明；AI 署名遵循 ACM 政策"
+    ],
+    "cfpUrl": "https://chi2027.acm.org/authors/papers/",
+    "verifiedAt": "2026-12-07"
+  },
+  "IUI": {
+    "edition": "IUI 2027（投稿已截止）",
+    "format": "ACM TAPS 单栏（LaTeX: \\documentclass[manuscript,review,anonymous]{acmart} 或 Word）",
+    "templateUrl": "https://authors.acm.org/proceedings/production-information/preparing-your-article-with-latex",
+    "pageLimit": "不限页数；建议 8000 词以内，超过 10000 词需说明理由（参考文献、图注、附录不计）",
+    "anonymity": "双盲（自引用第三人称）",
+    "system": "Precision Conference（PCS）",
+    "submissionUrl": "https://new.precisionconference.com/",
+    "requirements": [
+      "写作润色用 AI 无需披露；研究中用到 AI 需在方法里说明",
+      "至少一位作者注册并现场参会",
+      "相关的在投工作必须披露，否则直接拒稿",
+      "补充材料需匿名"
+    ],
+    "cfpUrl": "https://iui.acm.org/2027/call-for-papers/",
+    "verifiedAt": "2026-12-07"
+  }
+}
