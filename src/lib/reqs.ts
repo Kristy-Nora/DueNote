@@ -8,7 +8,11 @@ import { loadJSON, saveJSON } from "./store";
  * of src/data/requirements.json here (e.g. https://raw.githubusercontent.com/<you>/duenote/main/src/data/requirements.json).
  * From then on, editing that one file updates every installed copy on its next sync: no rebuild needed.
  */
-export const REQ_URLS: string[] = [];
+export const REQ_URLS: string[] = [
+  "https://raw.githubusercontent.com/Kristy-Nora/DueNote/main/src/data/requirements.json",
+  // Mirror that usually loads faster in mainland China.
+  "https://cdn.jsdelivr.net/gh/Kristy-Nora/DueNote@main/src/data/requirements.json",
+];
 
 export type Reqs = Record<string, Requirement>;
 const CACHE = "ccf.reqs.v1";

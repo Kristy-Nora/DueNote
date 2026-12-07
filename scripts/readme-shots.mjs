@@ -61,6 +61,7 @@ const open = async (name) => {
 };
 await open("IJCAI");
 for (const i of [0, 1, 2]) await p.locator(".check-list li label").nth(i).click();
+await p.locator("aside.detail").evaluate((e) => e.scrollTo(0, 0));
 await p.waitForTimeout(300);
 await p.mouse.move(10, 10);
 await p.screenshot({ path: `${OUT}/detail.png` });
