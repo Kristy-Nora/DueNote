@@ -3,6 +3,7 @@ use std::fs;
 use std::io::Write;
 use std::path::PathBuf;
 use std::sync::Mutex;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 use tauri::menu::{Menu, MenuItem, PredefinedMenuItem};
 use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
@@ -323,6 +324,15 @@ async fn open_widget(app: AppHandle, hide_main: bool) -> Result<(), String> {
     Ok(())
 }
 
+/// The opening animation plays once per run of the app. Reopening the main window later (from the
+/// note, the tray, the Dock or a second double-click) shows it straight away.
+static SPLASH_PLAYED: AtomicBool = AtomicBool::new(false);
+
+#[tauri::command]
+fn take_splash() -> bool {
+    !SPLASH_PLAYED.swap(true, Ordering::SeqCst)
+}
+
 #[tauri::command]
 async fn show_main_window(app: AppHandle) {
     show_main(&app);
@@ -403,7 +413,7 @@ pub fn run() {
             }
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![fetch_ccfddl, fetch_json, open_widget, show_main_window, close_widget, load_state, save_state, trim_memory])
+        .invoke_handler(tauri::generate_handler![fetch_ccfddl, fetch_json, open_widget, show_main_window, close_widget, load_state, save_state, trim_memory, take_splash])
         .build(tauri::generate_context!())
         .expect("error while building tauri application")
         // Closing windows never quits: the app stays in the tray until "退出" is chosen there.
@@ -414,6 +424,9 @@ pub fn run() {
                 let _ = app;
                 trim_soon();
             }
+            // macOS: clicking the Dock icon brings the main window back, even after it was closed.
+            #[cfg(target_os = "macos")]
+            tauri::RunEvent::Reopen { .. } => later(app, show_main),
             _ => {}
         });
 }
