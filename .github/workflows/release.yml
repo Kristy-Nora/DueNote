@@ -1,6 +1,6 @@
 name: release
 
-# Push a tag like v0.1.0 to build Windows and macOS installers into a draft GitHub Release.
+# Push a tag like v0.1.0 to build Windows and macOS installers into a published GitHub Release.
 on:
   push:
     tags: ["v*"]
@@ -38,5 +38,5 @@ jobs:
         with:
           tagName: ${{ github.ref_name }}
           releaseName: "DueNote ${{ github.ref_name }}"
-          releaseDraft: true
+          releaseDraft: false
           args: ${{ matrix.args }}
