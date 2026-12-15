@@ -442,5 +442,2480 @@
     ],
     "cfpUrl": "https://iui.acm.org/2027/call-for-papers/",
     "verifiedAt": "2026-12-07"
+  },
+  "COLT": {
+    "edition": "COLT 2027",
+    "format": "LaTeX（PMLR 格式，使用 [anon] 选项匿名）",
+    "pageLimit": "正文 12 页（不含参考文献与 Ethics/AI 声明等），参考文献与附录不限",
+    "anonymity": "双盲",
+    "system": "CMT",
+    "requirements": [
+      "投稿截止 2027-01-29（AoE），设 rebuttal 阶段",
+      "每篇录用论文至少一位作者须现场报告",
+      "禁止与期刊或其他会议实质相似的并行投稿",
+      "官网称投稿说明、样式文件与 LLM 政策 coming soon"
+    ],
+    "cfpUrl": "https://learningtheory.org/colt2027/cfp.html",
+    "verifiedAt": "2026-12-15"
+  },
+  "ICCBR": {
+    "edition": "ICCBR 2026（2027 尚未公布，参照上届）",
+    "format": "Springer LNCS（LNAI），提供 Overleaf 模板",
+    "templateUrl": "https://overleaf.com/read/kxtrhfvdzjdr#c03410",
+    "pageLimit": "正文不超过 14 页，另加 2 页用于致谢、生成式 AI 声明与参考文献",
+    "anonymity": "单盲",
+    "system": "EasyChair",
+    "submissionUrl": "https://easychair.org/conferences/?conf=iccbr26",
+    "requirements": [
+      "先交摘要，一周后截止全文",
+      "每位作者最多注册一篇；须现场报告，不接受视频",
+      "须提交生成式 AI 声明",
+      "分理论/方法、应用、已部署应用三类"
+    ],
+    "cfpUrl": "https://2026.iccbr.org/call-for-papers/",
+    "verifiedAt": "2026-12-15"
+  },
+  "ICRA": {
+    "edition": "ICRA 2027",
+    "format": "IEEE 双栏（ICRA 格式），PDF",
+    "templateUrl": "http://ras.papercept.net/conferences/support/support.php",
+    "pageLimit": "全文 8 页（含图表、致谢与参考文献）",
+    "anonymity": "双盲",
+    "system": "PaperPlaza（IEEE RAS PaperCept）",
+    "submissionUrl": "https://ras.papercept.net/conferences/scripts/start.pl",
+    "requirements": [
+      "截稿 2026-09-16 23:59 PST（已延长）；视频 180 秒、20MB 以内",
+      "IROS 2026 被拒论文可走 IROS-ICRA transfer，需附回应文件",
+      "须现场报告，不接受线上展示",
+      "使用生成式 AI 须在致谢中披露；不得把稿件输入 AI 系统"
+    ],
+    "cfpUrl": "https://2027.ieee-icra.org/contribute/call-for-icra-2027-papers-now-accepting-submissions/",
+    "verifiedAt": "2026-12-15"
+  },
+  "KR": {
+    "edition": "KR 2027",
+    "format": "未查到",
+    "pageLimit": "未查到",
+    "anonymity": "未查到",
+    "system": "未查到",
+    "requirements": [
+      "官网称 2026-12-11 已发布 Preliminary CFP，但首页无链接，正文未能读取",
+      "会议 2027-09-21 至 09-24，布宜诺斯艾利斯"
+    ],
+    "cfpUrl": "https://kr.org/KR2027/",
+    "verifiedAt": "2026-12-15"
+  },
+  "PPSN": {
+    "edition": "PPSN 2026（未查到）",
+    "format": "未查到",
+    "pageLimit": "未查到",
+    "anonymity": "未查到",
+    "system": "未查到",
+    "requirements": [
+      "2026 届已举办，官网未提供 CFP，下一届尚未公布"
+    ],
+    "cfpUrl": "https://ppsn2026.disi.unitn.it/",
+    "verifiedAt": "2026-12-15"
+  },
+  "DCC": {
+    "edition": "DCC 2027",
+    "format": "单栏 PDF（12pt，文本区 9×6 英寸）",
+    "templateUrl": "https://datacompressionconference.org/AuthorKit/DCCTemplate.pdf",
+    "pageLimit": "全文不超过 10 页（含参考文献、图表与附录）",
+    "anonymity": "单盲",
+    "system": "未查到",
+    "requirements": [
+      "截稿 2026-10-09 23:59 美国太平洋时间",
+      "可投 full paper 或仅 poster；poster 也需完整描述",
+      "录用 poster 在论文集中为一页摘要"
+    ],
+    "cfpUrl": "https://datacompressionconference.org/call-for-papers/",
+    "verifiedAt": "2026-12-15"
+  },
+  "Eurographics": {
+    "edition": "Eurographics 2027",
+    "format": "LaTeX（Computer Graphics Forum 风格，EG 官方模板）",
+    "templateUrl": "https://srmv2.eg.org/COMFy/Conference/EG_2027/Instruction",
+    "pageLimit": "无页数上限（不应超过所需长度）",
+    "anonymity": "双盲",
+    "system": "SRMv2",
+    "submissionUrl": "https://srmv2.eg.org/COMFy/Conference/EG_2027",
+    "requirements": [
+      "摘要与提交表 2026-09-25 AoE，全文 2026-10-01；提交后不可改作者",
+      "须提交 AI Use Declaration",
+      "投稿期间不得在社交媒体宣传；可发 arXiv 但不得注明会议",
+      "至少一位作者须注册并现场报告"
+    ],
+    "cfpUrl": "https://eg2027.isti.cnr.it/call-for-papers/",
+    "verifiedAt": "2026-12-15"
+  },
+  "EGSR": {
+    "edition": "EGSR 2027（未查到）",
+    "format": "未查到",
+    "pageLimit": "未查到",
+    "anonymity": "未查到",
+    "system": "未查到",
+    "requirements": [
+      "官网暂未公布 CFP"
+    ],
+    "cfpUrl": "https://www.egsr2027.usi.ch/",
+    "verifiedAt": "2026-12-15"
+  },
+  "EuroVis": {
+    "edition": "EuroVis 2027",
+    "format": "LaTeX（CGF 风格，EuroVis 2027 官方样式）",
+    "templateUrl": "https://eurovis27.github.io/web/assets/egPublStyle-EuroVis_2027.zip",
+    "pageLimit": "正文最多 10 页（含图片与致谢），参考文献另计但不超过 2 页",
+    "anonymity": "双盲（可选，作者可不匿名）",
+    "system": "PCS",
+    "submissionUrl": "https://new.precisionconference.com/submissions",
+    "requirements": [
+      "摘要 2026-11-23，全文 2026-12-02（AoE）；未交摘要不接受全文",
+      "超页自动拒稿；补充材料上限 200 MB",
+      "AI 仅可用于语法润色，实质协助须在致谢中披露",
+      "录用全文发表于 Computer Graphics Forum"
+    ],
+    "cfpUrl": "https://eurovis27.github.io/web/submissions/full-papers/",
+    "verifiedAt": "2026-12-15"
+  },
+  "ICASSP": {
+    "edition": "ICASSP 2027",
+    "format": "未查到",
+    "pageLimit": "未查到",
+    "anonymity": "未查到",
+    "system": "未查到",
+    "requirements": [
+      "全文截止 2026-09-23（已过，时区未注明）；录用通知 2027-01-13",
+      "CFP 页面未写页数、匿名与系统，详见 Paper Kit"
+    ],
+    "cfpUrl": "https://2027.ieeeicassp.org/call-for-papers/",
+    "verifiedAt": "2026-12-15"
+  },
+  "ICME": {
+    "edition": "ICME 2027",
+    "format": "IEEE/SPS 模板（Word 与 LaTeX）",
+    "templateUrl": "http://bit.ly/SPSpapertemplate",
+    "pageLimit": "不超过 6 页（含图表与参考文献）",
+    "anonymity": "双盲",
+    "system": "CMT",
+    "submissionUrl": "https://cmt3.research.microsoft.com/IEEEICME2027",
+    "requirements": [
+      "截稿 2026-12-30；录用通知 2027-03-24",
+      "PDF 中作者写为 Anonymous ICME Submission",
+      "补充材料单个 ZIP ≤20MB，须匿名",
+      "rebuttal 1 页，须用官方模板",
+      "至少一位作者注册并现场报告"
+    ],
+    "cfpUrl": "https://2027.ieeeicme.org/authors/call-for-papers",
+    "verifiedAt": "2026-12-15"
+  },
+  "ICMR": {
+    "edition": "ICMR 2027",
+    "format": "ACM acmart sigconf（[sigconf,review,anonymous]）",
+    "templateUrl": "https://www.acm.org/publications/proceedings-template",
+    "pageLimit": "长文 8 页 + 2 页参考文献（不允许附录）；短文 4 页 + 2 页参考文献",
+    "anonymity": "双盲",
+    "system": "CMT",
+    "submissionUrl": "https://cmt3.research.microsoft.com/ACMICMR2027/",
+    "requirements": [
+      "常规论文截止 2027-01-31，通知 2027-04-01",
+      "每篇须指定一名作者担任审稿人",
+      "补充材料仅一个文件，须匿名",
+      "ACM 2026 起全面开放获取"
+    ],
+    "cfpUrl": "https://www.icmr2027.org/cfc",
+    "verifiedAt": "2026-12-15"
+  },
+  "InterSpeech": {
+    "edition": "Interspeech 2027",
+    "format": "双栏，官方 LaTeX paper kit",
+    "templateUrl": "https://www.overleaf.com/latex/templates/interspeech-paper-kit/svqkgcpdbxfg",
+    "pageLimit": "常规论文正文 4 页 + 2 页（AI 声明、参考文献、致谢）；Long Paper 正文 8 页 + 2 页（官网另一页面写 6/10 页上限，两处不一致）",
+    "anonymity": "双盲",
+    "system": "CMT",
+    "requirements": [
+      "投稿 2027-01-19 开放，论文截止 2027-02-09，更新截止 02-16（时区未查到）",
+      "每位作者作为第一作者最多 2 篇",
+      "必须包含 Generative AI Use Disclosure 章节，缺失直接拒稿",
+      "须现场报告；符合条件的作者须担任审稿人"
+    ],
+    "cfpUrl": "https://interspeech2027.org/calls/call_for_papers/",
+    "verifiedAt": "2026-12-15"
+  },
+  "ISMAR": {
+    "edition": "ISMAR 2026（2027 尚未公布，参照上届）",
+    "format": "IEEE VGTC conference 格式",
+    "templateUrl": "https://github.com/ieeevgtc/vgtc_conference_latex/releases",
+    "pageLimit": "正文 4–9 页，含参考文献总长不超过 11 页",
+    "anonymity": "双盲",
+    "system": "PCS",
+    "submissionUrl": "https://new.precisionconference.com/ismar26a/",
+    "requirements": [
+      "先交摘要，一周后截止全文（AoE）",
+      "单轮评审 + rebuttal，可录为 IEEE TVCG 期刊论文或会议论文",
+      "AI 生成内容须在致谢披露"
+    ],
+    "cfpUrl": "https://www.ieeeismar.net/2026/call-for-papers/",
+    "verifiedAt": "2026-12-15"
+  },
+  "ACM MM": {
+    "edition": "ACM MM 2027（未查到）",
+    "format": "未查到",
+    "pageLimit": "未查到",
+    "anonymity": "未查到",
+    "system": "未查到",
+    "requirements": [
+      "2027 官网仅有 AC/审稿人征集，CFP 尚未发布"
+    ],
+    "cfpUrl": "https://2027.acmmm.org/",
+    "verifiedAt": "2026-12-15"
+  },
+  "PG": {
+    "edition": "PG 2027（未查到）",
+    "format": "未查到",
+    "pageLimit": "未查到",
+    "anonymity": "未查到",
+    "system": "未查到",
+    "requirements": [
+      "2027 官网截稿日期均为 to be announced，CFP 尚未发布"
+    ],
+    "cfpUrl": "https://pacificgraphics2027.github.io/",
+    "verifiedAt": "2026-12-15"
+  },
+  "SCA": {
+    "edition": "SCA 2026（2027 尚未公布，参照上届）",
+    "format": "Eurographics LaTeX 模板（经 SRMv2 提供）",
+    "pageLimit": "无严格上限，建议正文不超过 10 页（不含参考文献）",
+    "anonymity": "双盲",
+    "system": "SRMv2",
+    "submissionUrl": "https://srmv2.eg.org/COMFy/Conference/SCA_2026",
+    "requirements": [
+      "两轮评审，录用论文发表于 Computer Graphics Forum",
+      "须使用系统分配的 paper ID 并提供 ORCID",
+      "AI/LLM 使用须遵循 Eurographics 指南",
+      "每篇录用论文需一名全额注册"
+    ],
+    "cfpUrl": "https://computeranimation.org/instructions.html",
+    "verifiedAt": "2026-12-15"
+  },
+  "SGP": {
+    "edition": "SGP 2027",
+    "format": "Eurographics SGP 模板（录用发表于 Computer Graphics Forum）",
+    "pageLimit": "无硬性上限，建议最多 10 页（不含参考文献）",
+    "anonymity": "双盲",
+    "system": "SRMv2",
+    "submissionUrl": "https://srmv2.eg.org/",
+    "requirements": [
+      "两轮（初步日期）：论文 2027-02-04 / 2027-04-08",
+      "两阶段评审：有条件接收后修订终审",
+      "投稿表单须填写 AI 披露"
+    ],
+    "cfpUrl": "https://sgp2027.github.io/call-for-papers.html",
+    "verifiedAt": "2026-12-15"
+  },
+  "ACM SIGGRAPH": {
+    "edition": "SIGGRAPH 2027",
+    "format": "ACM acmtog 双栏（acmart ≥2.21）",
+    "templateUrl": "https://www.siggraph.org/preparing-your-content/author-instructions/",
+    "pageLimit": "会议版最多 9 页（不含参考文献，正文不可含附录）；TOG 期刊版无固定上限",
+    "anonymity": "双盲",
+    "system": "Linklings",
+    "submissionUrl": "https://ssl.linklings.net/conferences/siggraph/",
+    "requirements": [
+      "截止均为 22:00 UTC：提交表 2027-01-21，论文 2027-01-28，上传与审稿承诺 2027-01-29",
+      "rebuttal 截止 2027-03-15（≤1000 词）",
+      "所有作者须承诺参与审稿，否则拒稿",
+      "超出语法修正的生成式 AI 内容须披露；虚假引用立即拒稿"
+    ],
+    "cfpUrl": "https://s2027.siggraph.org/program/technical-papers/",
+    "verifiedAt": "2026-12-15"
+  },
+  "SPM": {
+    "edition": "SPM 2027",
+    "format": "Computer-Aided Design 期刊风格",
+    "templateUrl": "https://spmconf2027.github.io/assets/docs/SPM2027_Template.zip",
+    "pageLimit": "不超过 12 页",
+    "anonymity": "双盲",
+    "system": "EasyChair",
+    "submissionUrl": "https://easychair.org/conferences/?conf=spm2027012",
+    "requirements": [
+      "摘要 2027-01-31，全文 2027-02-07（23:59 AoE）",
+      "有修回轮次（修回截止 04-23）",
+      "录用全文发表于 CAD 特刊，须现场报告"
+    ],
+    "cfpUrl": "https://spmconf2027.github.io/cfp.html",
+    "verifiedAt": "2026-12-15"
+  },
+  "IEEE VIS": {
+    "edition": "IEEE VIS 2027",
+    "format": "IEEE TVCG 期刊模板（VGTC Journal Track）",
+    "templateUrl": "https://tc.computer.org/vgtc/publications/journal/",
+    "pageLimit": "未查到（见 Paper Submission Guidelines）",
+    "anonymity": "未查到",
+    "system": "PCS",
+    "submissionUrl": "https://new.precisionconference.com/vgtc",
+    "requirements": [
+      "摘要（必交）2027-03-21，论文 2027-03-31，补充材料 04-07（AoE 23:59）",
+      "两轮评审：首轮结果 06-06，第二轮投稿 07-01",
+      "录用论文发表于 IEEE TVCG，须选择六个 area 之一"
+    ],
+    "cfpUrl": "https://ieeevis.org/year/2027/info/call-participation/call-for-participation",
+    "verifiedAt": "2026-12-15"
+  },
+  "IEEE VR": {
+    "edition": "IEEE VR 2027",
+    "format": "IEEE VGTC 会议格式",
+    "templateUrl": "https://tc.computer.org/vgtc/publications/conference/",
+    "pageLimit": "正文 4–9 页（附录计入）+ 参考文献 ≤2 页",
+    "anonymity": "双盲",
+    "system": "PCS",
+    "submissionUrl": "https://new.precisionconference.com/vr27a",
+    "requirements": [
+      "摘要 2026-08-24，论文 2026-08-31（AoE，已过）；终审通知 2027-01-07",
+      "所有资深作者须注册为审稿人",
+      "可录为 TVCG 特刊或会议论文，须现场报告",
+      "AI 生成内容须在致谢中披露"
+    ],
+    "cfpUrl": "https://ieeevr.org/2027/contribute/papers/",
+    "verifiedAt": "2026-12-15"
+  },
+  "CADE": {
+    "edition": "CADE-31（2027，与 FSCD 联合）",
+    "format": "LIPIcs",
+    "templateUrl": "https://www.dagstuhl.de/en/publishing/series/details/lipics",
+    "pageLimit": "正式论文 16 页、短论文 10 页（不含参考文献）",
+    "anonymity": "未查到",
+    "system": "EasyChair",
+    "submissionUrl": "https://easychair.org/conferences/?conf=cade31",
+    "requirements": [
+      "摘要 2027-02-15，论文 2027-02-22（时区未注明）",
+      "反驳期 04-26 至 04-30",
+      "大量使用 AI 须按 LIPIcs 政策披露"
+    ],
+    "cfpUrl": "https://fscd-cade.science.ru.nl/calls/papers-cade",
+    "verifiedAt": "2026-12-15"
+  },
+  "CAV": {
+    "edition": "CAV 2027",
+    "format": "Springer LNCS",
+    "templateUrl": "https://link.springer.com/series/558/information-for-authors-and-editors",
+    "pageLimit": "常规/工具论文投稿 18 页；应用/工业论文 10 页（不含参考文献、附录与声明）",
+    "anonymity": "双盲（仅常规论文；工具与应用论文单盲）",
+    "system": "HotCRP",
+    "submissionUrl": "https://cav2027.hotcrp.com/",
+    "requirements": [
+      "截稿 2027-01-20 23:59 AoE；作者回应 04-05 至 04-08",
+      "工具论文必须提交 artifact；每位作者最多 5 篇",
+      "两阶段评审，有早期拒稿",
+      "须附 AI 声明（不计页数）"
+    ],
+    "cfpUrl": "https://conferences.i-cav.org/2027/cfp/",
+    "verifiedAt": "2026-12-15"
+  },
+  "CCC": {
+    "edition": "CCC 2027",
+    "format": "单栏，≥11pt，≥1 英寸页边距（无指定模板）",
+    "pageLimit": "无长度上限；前 10 页须说明主要贡献",
+    "anonymity": "不匿名",
+    "system": "未查到",
+    "requirements": [
+      "截稿 2027-02-05 23:59 AoE；提交链接 2027 年 1 月公布",
+      "每人最多作为 3 篇投稿的作者，仅限人类作者",
+      "截稿后一周内须提交 25–30 分钟讲座视频",
+      "须附 AI 使用声明"
+    ],
+    "cfpUrl": "https://computationalcomplexity.org/Archive/2027/cfp.html",
+    "verifiedAt": "2026-12-15"
+  },
+  "COCOON": {
+    "edition": "COCOON 2026（2027 尚未公布，参照上届）",
+    "format": "Springer LNCS",
+    "pageLimit": "正文 12 页（含图与参考文献），附录可选",
+    "anonymity": "双盲（轻量）",
+    "system": "EasyChair",
+    "submissionUrl": "https://easychair.org/conferences?conf=cocoon2026",
+    "requirements": [
+      "轻量双盲：不得泄露身份，但不得匿名化参考文献",
+      "附录可选，录用后不出版",
+      "须有注册作者现场报告，否则不进 LNCS"
+    ],
+    "cfpUrl": "https://event.ntu.edu.sg/cocoon2026/pages/call-for-papers",
+    "verifiedAt": "2026-12-15"
+  },
+  "CONCUR": {
+    "edition": "CONCUR 2027（未查到）",
+    "format": "未查到",
+    "pageLimit": "未查到",
+    "anonymity": "未查到",
+    "system": "未查到",
+    "requirements": [
+      "官网连接中断，未能读取"
+    ],
+    "cfpUrl": "https://www.cs.vu.nl/~wanf/profactivities.html",
+    "verifiedAt": "2026-12-15"
+  },
+  "ESA": {
+    "edition": "ESA 2026（2027 尚未公布，参照上届）",
+    "format": "LIPIcs（socg-lipics-v2021.cls）",
+    "templateUrl": "https://computational-geometry.org/guidelines/socg-lipics-v2021.cls",
+    "pageLimit": "不超过 500 行（不含标题页、参考文献与附录）",
+    "anonymity": "单盲",
+    "system": "EasyChair",
+    "submissionUrl": "https://easychair.org/conferences/?conf=esa2026",
+    "requirements": [
+      "先交摘要，两天后截止全文（AoE）",
+      "分 Track A（理论）/E（工程）/S（简化证明），不得同投多个 track",
+      "至少一位作者须注册 ALGO 并现场报告"
+    ],
+    "cfpUrl": "https://algo-conference.org/2026/esa/",
+    "verifiedAt": "2026-12-15"
+  },
+  "FMCAD": {
+    "edition": "FMCAD 2026（2027 尚未公布，参照上届）",
+    "format": "IEEE Transactions 格式，Letter，10pt",
+    "templateUrl": "https://fmcad.or.at/latex/fmcad.cls",
+    "pageLimit": "长文 9 页或短文 5 页（不含参考文献），附录可选",
+    "anonymity": "单盲",
+    "system": "EasyChair",
+    "submissionUrl": "https://easychair.org/conferences/?conf=fmcad2026",
+    "requirements": [
+      "先交摘要（选择长/短类别），一周后截止全文",
+      "设 rebuttal 期",
+      "artifact 可选，录用 artifact 需 DOI",
+      "须至少一位作者注册并现场报告"
+    ],
+    "cfpUrl": "https://fmcad.forsyte.at/FMCAD26/cfp",
+    "verifiedAt": "2026-12-15"
+  },
+  "FOCS": {
+    "edition": "FOCS 2026（2027 尚未公布，参照上届）",
+    "format": "单栏，≥11pt，≥1 英寸页边距（无指定模板）",
+    "pageLimit": "无页数上限；标题页后前 10 页须说明价值与核心思路",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://focs26.hotcrp.com/",
+    "requirements": [
+      "2026 届截稿 4 月 1 日 17:00 EDT",
+      "仅限人类作者；实质使用生成式 AI 须在文末写 AI Disclosure",
+      "鼓励发布到 arXiv/ECCC；录用论文须公开全文"
+    ],
+    "cfpUrl": "https://sanjeevkhanna.org/FOCS2026_CFP.html",
+    "verifiedAt": "2026-12-15"
+  },
+  "HSCC": {
+    "edition": "HSCC+ICCPS 2027",
+    "format": "ACM 双栏会议格式",
+    "templateUrl": "https://www.acm.org/publications/proceedings-template",
+    "pageLimit": "Regular 10 页（不含参考文献）；Short 6 页（含参考文献）；附录不计",
+    "anonymity": "双盲（轻度，Tool 论文单盲）",
+    "system": "HotCRP",
+    "submissionUrl": "https://hscc-iccps27.hotcrp.com/",
+    "requirements": [
+      "截稿 2026-11-05 AoE（已过）",
+      "作者反馈 2027-01-11 至 01-15；通知 01-28",
+      "允许 arXiv 预印本"
+    ],
+    "cfpUrl": "https://hscc-iccps2027.taylortjohnson.com/call-for-papers/",
+    "verifiedAt": "2026-12-15"
+  },
+  "ICALP": {
+    "edition": "ICALP 2027",
+    "format": "Track A 单栏 pdflatex；Track B 推荐 LIPIcs，录用论文须用 LIPIcs",
+    "templateUrl": "https://2027.icalp.org/track-b/",
+    "pageLimit": "无页数上限，标题页后前 10 页为主要评审内容",
+    "anonymity": "双盲（Track B 为轻量双盲）",
+    "system": "HotCRP",
+    "requirements": [
+      "Track A 截止 2027-02-10（AoE），通知 04-20；Track B 第二轮时间待定",
+      "每人投稿按 1/k 分摊，总和不超过 2.5",
+      "所有论文须含 AI methodology 节",
+      "须注册并现场报告"
+    ],
+    "cfpUrl": "https://2027.icalp.org/track-a/",
+    "verifiedAt": "2026-12-15"
+  },
+  "IJCAR": {
+    "edition": "IJCAR 2028（尚未公布 CFP）",
+    "format": "未查到",
+    "pageLimit": "未查到",
+    "anonymity": "未查到",
+    "system": "未查到",
+    "requirements": [
+      "IJCAR 2026 已随 FLoC 2026 在里斯本举办；下一届 IJCAR 2028（法国蒙彼利埃）CFP 未发布"
+    ],
+    "cfpUrl": "https://ijcar.org/conferences",
+    "verifiedAt": "2026-12-15"
+  },
+  "LICS": {
+    "edition": "LICS 2027",
+    "format": "LIPIcs",
+    "templateUrl": "https://drops.dagstuhl.de/entities/series/LIPIcs",
+    "pageLimit": "正文 22 页（不含参考文献，附录另计）",
+    "anonymity": "单盲",
+    "system": "HotCRP",
+    "requirements": [
+      "标题与短摘要 2027-01-14，全文 2027-01-21（AoE）；反驳期 03-25 至 03-28",
+      "投稿后一周内须在 arXiv 公开",
+      "每人最多参与 3 篇投稿",
+      "实质性使用生成式 AI 须在参考文献前单独披露"
+    ],
+    "cfpUrl": "https://lics.siglog.org/lics27/cfp.php",
+    "verifiedAt": "2026-12-15"
+  },
+  "SAT": {
+    "edition": "SAT 2027",
+    "format": "LIPIcs",
+    "pageLimit": "长文 9–15 页；短文与工具文 ≤8 页（均不含参考文献与附录）",
+    "anonymity": "单盲",
+    "system": "未查到",
+    "requirements": [
+      "摘要 2027-02-15，全文 2027-02-22（AoE）",
+      "作者反馈 2027-04-12 至 04-13，通知 04-20",
+      "工具论文须附公开可用 artifact"
+    ],
+    "cfpUrl": "https://satisfiability.org/SAT27/pages/cfp.html",
+    "verifiedAt": "2026-12-15"
+  },
+  "SOCG": {
+    "edition": "SoCG 2027",
+    "format": "LIPIcs（socg-lipics-v2021.cls，anonymous）",
+    "templateUrl": "https://computational-geometry.org/documents/socg-lipics-v2021.cls",
+    "pageLimit": "不超过 500 行（不含参考文献与附录）",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://socg27.hotcrp.com/",
+    "requirements": [
+      "注册 2026-11-25，投稿 2026-12-02（AoE，已过）",
+      "每位作者最多 6 篇",
+      "AI 实质性参与须写 AI Statement；须同意审稿人用 LLM 辅助"
+    ],
+    "cfpUrl": "https://cgweek27.computational-geometry.org/contribute",
+    "verifiedAt": "2026-12-15"
+  },
+  "SODA": {
+    "edition": "SODA 2027（未查到）",
+    "format": "未查到",
+    "pageLimit": "未查到",
+    "anonymity": "未查到",
+    "system": "未查到",
+    "requirements": [
+      "SIAM 官网拒绝自动访问（HTTP 403），未能核实"
+    ],
+    "cfpUrl": "https://www.siam.org/conferences-events/siam-conferences/soda27/",
+    "verifiedAt": "2026-12-15"
+  },
+  "STOC": {
+    "edition": "STOC 2027",
+    "format": "ACM sigconf（[sigconf,screen]{acmart}）",
+    "templateUrl": "http://www.acm.org/publications/proceedings-template",
+    "pageLimit": "投稿无上限；标题页后前 12 页须呈现主要贡献；录用定稿 12 页",
+    "anonymity": "不匿名",
+    "system": "HotCRP",
+    "submissionUrl": "https://stoc27.hotcrp.com/",
+    "requirements": [
+      "每位作者最多 5 篇投稿，仅限人类作者",
+      "投稿须公开发布，并需提交 20–30 分钟讲解视频",
+      "实质使用 LLM 须在文末 AI methodology 声明中披露"
+    ],
+    "cfpUrl": "https://acm-stoc.org/stoc2027/stoc2027-cfp.html",
+    "verifiedAt": "2026-12-15"
+  },
+  "CIDR": {
+    "edition": "CIDR 2027",
+    "format": "ACM sigconf 双栏（提供 cidr-2027.cls）",
+    "templateUrl": "https://www.acm.org/publications/proceedings-template",
+    "pageLimit": "不超过 6 页（含参考文献与附录）",
+    "anonymity": "单盲",
+    "system": "CMT",
+    "submissionUrl": "https://cmt3.research.microsoft.com/CIDR2027",
+    "requirements": [
+      "每人最多作为一篇投稿（论文或 demo）的作者",
+      "截稿 2026-08-04 23:59 太平洋时间（已过）",
+      "至少一位作者须注册并到会展示"
+    ],
+    "cfpUrl": "https://www.cidrdb.org/cidr2027/cfp.html",
+    "verifiedAt": "2026-12-15"
+  },
+  "DASFAA": {
+    "edition": "DASFAA 2027",
+    "format": "Springer LNCS",
+    "templateUrl": "https://www.springer.com/gp/computer-science/lncs/conference-proceedings-guidelines",
+    "pageLimit": "不超过 16 页（含参考文献与附录）",
+    "anonymity": "双盲",
+    "system": "CMT",
+    "submissionUrl": "https://cmt3.research.microsoft.com/DASFAA2027/Submission/Index",
+    "requirements": [
+      "研究线截稿 2026-11-25 23:59 AoE（已过），无延期",
+      "摘要不超过 200 词；超长或格式不符不经评审退稿",
+      "须申报与 PC 成员的 COI",
+      "须至少一位作者注册并到会"
+    ],
+    "cfpUrl": "https://dasfaa2027.github.io/CallforResearchTrack/list.htm",
+    "verifiedAt": "2026-12-15"
+  },
+  "EDBT": {
+    "edition": "EDBT 2027（未查到）",
+    "format": "未查到",
+    "pageLimit": "未查到",
+    "anonymity": "未查到",
+    "system": "未查到",
+    "requirements": [
+      "EDBT/ICDT 2027 官网未提供研究论文 CFP 页面"
+    ],
+    "cfpUrl": "https://edbticdt2027.github.io/",
+    "verifiedAt": "2026-12-15"
+  },
+  "ICDE": {
+    "edition": "ICDE 2027",
+    "format": "IEEE 官方模板",
+    "templateUrl": "https://www.ieee.org/conferences_events/conferences/publishing/templates.html",
+    "pageLimit": "正文不超过 12 页（不含参考文献与 AI 声明），不允许附录",
+    "anonymity": "单盲",
+    "system": "CMT",
+    "submissionUrl": "https://cmt3.research.microsoft.com/ICDE2027",
+    "requirements": [
+      "研究线两轮：2026-06-11、2026-11-11，太平洋时间 17:00（已过）",
+      "每位作者每轮最多 5 篇；被拒须等一年再投",
+      "须提交代码、数据等补充材料",
+      "使用 AI 生成内容须在致谢声明；所有作者须提供 ORCID"
+    ],
+    "cfpUrl": "https://icde2027.github.io/cf-research-papers.html",
+    "verifiedAt": "2026-12-15"
+  },
+  "ICDT": {
+    "edition": "ICDT 2027（未查到）",
+    "format": "未查到",
+    "pageLimit": "未查到",
+    "anonymity": "未查到",
+    "system": "未查到",
+    "requirements": [
+      "EDBT/ICDT 2027 官网未提供 ICDT CFP 页面"
+    ],
+    "cfpUrl": "https://edbticdt2027.github.io/",
+    "verifiedAt": "2026-12-15"
+  },
+  "ISWC": {
+    "edition": "ISWC 2027（未查到）",
+    "format": "未查到",
+    "pageLimit": "未查到",
+    "anonymity": "未查到",
+    "system": "未查到",
+    "requirements": [
+      "官网显示 More information coming soon，CFP 尚未发布"
+    ],
+    "cfpUrl": "https://iswc2027.semanticweb.org/",
+    "verifiedAt": "2026-12-15"
+  },
+  "ECML-PKDD": {
+    "edition": "ECML-PKDD 2027（未查到）",
+    "format": "未查到",
+    "pageLimit": "未查到",
+    "anonymity": "未查到",
+    "system": "未查到",
+    "requirements": [
+      "2027 官网称信息将陆续发布，CFP 尚未发布"
+    ],
+    "cfpUrl": "https://ecmlpkdd.org/2027/",
+    "verifiedAt": "2026-12-15"
+  },
+  "PODS": {
+    "edition": "PODS 2027",
+    "format": "ACM acmsmall（[acmsmall,review,anonymous]{acmart}）",
+    "templateUrl": "https://www.acm.org/publications/proceedings-template",
+    "pageLimit": "正文不超过 15 页（不含参考文献），附录不限",
+    "anonymity": "双盲",
+    "system": "EasyChair",
+    "submissionUrl": "https://easychair.org/conferences/?conf=pods2027",
+    "requirements": [
+      "两轮：摘要 2026-05-23/全文 05-30；摘要 2026-12-03/全文 12-10（AoE，已过）",
+      "不得同时投往其他会议或期刊",
+      "录用论文发表于 PACMMOD"
+    ],
+    "cfpUrl": "https://2027.sigmod.org/calls_papers_pods_research.shtml",
+    "verifiedAt": "2026-12-15"
+  },
+  "RecSys": {
+    "edition": "RecSys 2027",
+    "format": "ACM sigconf 双栏（[sigconf,anonymous]{acmart}）",
+    "templateUrl": "https://www.acm.org/publications/proceedings-template",
+    "pageLimit": "长文 8 页、短文 4 页（不含参考文献，附录计入）",
+    "anonymity": "双盲",
+    "system": "EasyChair",
+    "requirements": [
+      "摘要 2027-04-01，全文 2027-04-08（AoE）；4 月 1 日前须定作者列表",
+      "每篇须指定一位合格作者担任审稿人",
+      "研究中使用 AI 须在方法部分描述；仅写作辅助无需披露",
+      "须现场展示并提交录制视频"
+    ],
+    "cfpUrl": "https://recsys.acm.org/recsys27/call/",
+    "verifiedAt": "2026-12-15"
+  },
+  "SDM": {
+    "edition": "SDM 2026（未查到）",
+    "format": "未查到",
+    "pageLimit": "未查到",
+    "anonymity": "未查到",
+    "system": "未查到",
+    "requirements": [
+      "SIAM 官网拒绝自动访问（HTTP 403），未能核实"
+    ],
+    "cfpUrl": "https://www.siam.org/conferences-events/siam-conferences/sdm26/",
+    "verifiedAt": "2026-12-15"
+  },
+  "SIGMOD": {
+    "edition": "SIGMOD 2027",
+    "format": "ACM acmart sigconf 双栏（录用后转 PACMMOD 格式）",
+    "templateUrl": "https://www.acm.org/publications/proceedings-template",
+    "pageLimit": "正文 12 页（参考文献不限）；附录为单独 PDF，审稿人可不读",
+    "anonymity": "双盲",
+    "system": "CMT",
+    "submissionUrl": "https://cmt3.research.microsoft.com/SIGMOD2027",
+    "requirements": [
+      "每年 4 轮：全文 1/17、4/17、7/17、10/17（AoE），摘要与 COI 提前一周",
+      "每位作者最多 10 篇；被拒稿件须等 1 年再投",
+      "所有作者须有 CMT 账号和 ORCID",
+      "设 author feedback；录用后可能需修改并附 ≤4 页修改说明"
+    ],
+    "cfpUrl": "https://2027.sigmod.org/calls_papers_sigmod_research.shtml",
+    "verifiedAt": "2026-12-15"
+  },
+  "VLDB": {
+    "edition": "VLDB 2027（PVLDB Vol. 20）",
+    "format": "LaTeX（PVLDB 官方模板，基于 ACM 模板）",
+    "templateUrl": "https://github.com/vldbproceedings/VLDB-Template",
+    "pageLimit": "Regular Research 正文 12 页（不含参考文献，附录与致谢计入）；Scalable Data Science 8 页、Vision 6 页",
+    "anonymity": "单盲（首页须写作者姓名与单位）",
+    "system": "CMT",
+    "submissionUrl": "https://cmt3.research.microsoft.com/PVLDBv20_2027/",
+    "requirements": [
+      "每月 1 日滚动截稿，太平洋时间 17:00（遵循美国夏令时：冬季 PST=UTC-8，夏季 PDT=UTC-7）；Vol. 20 最后一轮为 2027-03-01",
+      "必须在上月 25 日前提交摘要，否则不能投当月轮次",
+      "每位作者每月最多 2 篇、Vol. 20 全年最多 12 篇，超出直接拒稿",
+      "至少一位作者须为合格审稿人；须提交代码/数据等补充材料并提供公开存档链接",
+      "每轮 CMT 从上月 20 日起开放提交"
+    ],
+    "cfpUrl": "https://www.vldb.org/2027/submission-guidelines.html",
+    "verifiedAt": "2026-12-15"
+  },
+  "WISE": {
+    "edition": "WISE 2026（2027 尚未公布，参照上届）",
+    "format": "Springer LNCS",
+    "templateUrl": "https://www.springer.com/gp/computer-science/lncs/conference-proceedings-guidelines",
+    "pageLimit": "15 页（含参考文献）",
+    "anonymity": "双盲",
+    "system": "CMT",
+    "requirements": [
+      "23:59 AoE 截止",
+      "须现场报告"
+    ],
+    "cfpUrl": "https://conferences.sigappfr.org/wise2026/call-for-papers/",
+    "verifiedAt": "2026-12-15"
+  },
+  "ASPLOS": {
+    "edition": "ASPLOS 2027",
+    "format": "ACM acmart sigplan 双栏",
+    "templateUrl": "https://www.acm.org/publications/proceedings-template",
+    "pageLimit": "11 页（不含参考文献、附录与 AI 致谢）",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://asplos27-sep.hotcrp.com/",
+    "requirements": [
+      "4 月与 9 月两个周期（2026-04-15、2026-09-09，AoE，已过）",
+      "先按前两页快速评审；每位作者每周期最多 4 篇",
+      "作者答复 ≤800 词",
+      "须披露生成式 AI 使用"
+    ],
+    "cfpUrl": "https://www.asplos-conference.org/asplos2027/cfp/",
+    "verifiedAt": "2026-12-15"
+  },
+  "SIGOPS ATC": {
+    "edition": "ATC 2027（ACM SIGOPS）",
+    "format": "双栏 10pt（推荐 ACM acmart sigplan）",
+    "templateUrl": "https://www.acm.org/publications/proceedings-template",
+    "pageLimit": "长文 12 页、短文 6 页（不含参考文献）",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://atc27.hotcrp.com/",
+    "requirements": [
+      "截稿 2027-01-19（AoE），不延期",
+      "第一轮仅看前两页；每位作者最多 2 篇",
+      "作者答复 72 小时，不得含新实验",
+      "不得由生成式 AI 实质性生成论文"
+    ],
+    "cfpUrl": "https://atc.sigops.org/2027/call-for-papers/",
+    "verifiedAt": "2026-12-15"
+  },
+  "IEEE/ACM CGO": {
+    "edition": "CGO 2027",
+    "format": "ACM SIGPLAN 格式",
+    "templateUrl": "https://www.acm.org/publications/proceedings-template",
+    "pageLimit": "正文 11 页（不含参考文献），附录作为补充材料",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://cgo27.hotcrp.com/",
+    "requirements": [
+      "两轮（AoE）：2026-06-11、2026-09-10（已过）",
+      "第一轮可能邀请修改后进入第二轮；第一轮被拒不得投第二轮",
+      "设作者回复期"
+    ],
+    "cfpUrl": "https://2027.cgo.org/track/cgo-2027-papers",
+    "verifiedAt": "2026-12-15"
+  },
+  "CLUSTER": {
+    "edition": "CLUSTER 2026（2027 尚未公布，参照上届）",
+    "format": "IEEE 双栏（10pt）",
+    "templateUrl": "http://www.ieee.org/conferences_events/conferences/publishing/templates.html",
+    "pageLimit": "10 页（不含参考文献）",
+    "anonymity": "双盲",
+    "system": "Linklings",
+    "submissionUrl": "https://ssl.linklings.net/conferences/ieeecluster/",
+    "requirements": [
+      "设作者回复期",
+      "须作者亲自到会报告",
+      "AI 生成内容须在致谢中披露"
+    ],
+    "cfpUrl": "https://clustercomp.org/2026/papers/",
+    "verifiedAt": "2026-12-15"
+  },
+  "CODES+ISSS": {
+    "edition": "CODES+ISSS 2026（2027 尚未公布，参照上届）",
+    "format": "未查到",
+    "pageLimit": "未查到",
+    "anonymity": "未查到",
+    "system": "HotCRP",
+    "submissionUrl": "https://codes2026.hotcrp.com/",
+    "requirements": [
+      "全文录用论文发表于 IEEE TCAD，Late-Breaking 发表于 IEEE ESL",
+      "2026 届：摘要 3 月 23 日，全文 3 月 30 日（firm）",
+      "须至少一位作者全价注册并现场报告"
+    ],
+    "cfpUrl": "https://esweek.org/codes_isss_cfp/",
+    "verifiedAt": "2026-12-15"
+  },
+  "DAC": {
+    "edition": "DAC 2027",
+    "format": "IEEE 双栏（仅 PDF）",
+    "templateUrl": "https://www.ieee.org/conferences/publishing/templates",
+    "pageLimit": "正文 6 页 + 1 页参考文献",
+    "anonymity": "双盲",
+    "system": "Softconf",
+    "submissionUrl": "https://softconf.com/dac27/research",
+    "requirements": [
+      "摘要 2026-11-11、全文 2026-11-18（17:00 美国太平洋时间，已过）",
+      "截止后不得调整作者；PDF 元数据不得含作者信息",
+      "LLM 生成内容须在 Content Generated by AI 章节披露"
+    ],
+    "cfpUrl": "https://dac.com/2027/program/research-manuscript-submissions",
+    "verifiedAt": "2026-12-15"
+  },
+  "DATE": {
+    "edition": "DATE 2027",
+    "format": "双栏（A4/Letter，≥10pt），官方模板",
+    "templateUrl": "https://www.date-conference.com/DATE-conference-template-A4.docx",
+    "pageLimit": "正文 6 页 + 1 页参考文献",
+    "anonymity": "双盲",
+    "system": "SoftConf",
+    "submissionUrl": "https://softconf.com/date27/conference/",
+    "requirements": [
+      "摘要 2026-09-13，全文 2026-09-20（AoE，已过）",
+      "致谢中不得出现项目名称",
+      "纯线下会议，须现场报告"
+    ],
+    "cfpUrl": "https://www.date-conference.com/call-for-papers",
+    "verifiedAt": "2026-12-15"
+  },
+  "Euro-Par": {
+    "edition": "Euro-Par 2026（2027 尚未公布，参照上届）",
+    "format": "Springer LNCS",
+    "pageLimit": "不超过 14 页（含参考文献）",
+    "anonymity": "单盲（双盲可选）",
+    "system": "EasyChair",
+    "requirements": [
+      "先交摘要，一周后截止全文（AoE）",
+      "生成式 AI 仅可用于改善语法与风格",
+      "须有作者常规注册"
+    ],
+    "cfpUrl": "https://2026.euro-par.org/calls/papers",
+    "verifiedAt": "2026-12-15"
+  },
+  "EuroSys": {
+    "edition": "EuroSys 2027",
+    "format": "双栏（7×9 英寸文本块，≥10pt）",
+    "templateUrl": "https://www.acm.org/publications/authors/submissions",
+    "pageLimit": "正文 12 页（参考文献不限）",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://eurosys27-fall.hotcrp.com/",
+    "requirements": [
+      "春季 2026-05-14、秋季 2026-09-24 两个周期（AoE，已过）",
+      "每位作者每周期最多 3 篇；未录用不得投下一周期",
+      "作者答复建议 ≤500 词",
+      "须披露 AI 使用"
+    ],
+    "cfpUrl": "https://2027.eurosys.org/cfp",
+    "verifiedAt": "2026-12-15"
+  },
+  "FAST": {
+    "edition": "FAST '28（Preliminary CFP）",
+    "format": "USENIX 双栏（10pt Times，7×9 英寸文本区）",
+    "templateUrl": "https://www.usenix.org/conferences/author-resources/paper-templates",
+    "pageLimit": "长文 12 页、短文 6 页（不含参考文献）；补充材料单独 PDF",
+    "anonymity": "双盲",
+    "system": "未查到",
+    "requirements": [
+      "两个截稿：Spring 2027-03-16、Fall 2027-09-07（23:59 AoE）",
+      "每人最多出现在 4 篇投稿中",
+      "不得完全或实质由生成式 AI 撰写",
+      "须至少一位作者全价注册并亲自报告"
+    ],
+    "cfpUrl": "https://www.usenix.org/conference/fast28/call-for-papers",
+    "verifiedAt": "2026-12-15"
+  },
+  "FPGA": {
+    "edition": "FPGA 2027",
+    "format": "ACM sigconf",
+    "templateUrl": "http://www.acm.org/publications/proceedings-template/",
+    "pageLimit": "长文 10 页、短文 6 页（不含参考文献）",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://fpga27.hotcrp.com/",
+    "requirements": [
+      "摘要 2026-10-01（不延期），全文 2026-10-08",
+      "设 rebuttal 阶段",
+      "Artifact 评估可选，链接须盲化",
+      "研究中使用 AI 须在方法部分描述"
+    ],
+    "cfpUrl": "https://www.isfpga.org/call-for-papers/",
+    "verifiedAt": "2026-12-15"
+  },
+  "HiPEAC": {
+    "edition": "HiPEAC 2027（未查到）",
+    "format": "未查到",
+    "pageLimit": "未查到",
+    "anonymity": "未查到",
+    "system": "未查到",
+    "requirements": [
+      "论文投 ACM TACO 期刊；官网未找到 CFP，TACO 作者指南拒绝自动访问"
+    ],
+    "cfpUrl": "https://www.hipeac.net/2027/glasgow/#/call-for-papers/",
+    "verifiedAt": "2026-12-15"
+  },
+  "Hot Chips": {
+    "edition": "Hot Chips 2026（未查到）",
+    "format": "未查到",
+    "pageLimit": "未查到",
+    "anonymity": "未查到",
+    "system": "未查到",
+    "requirements": [
+      "官网暂未公布 CFP"
+    ],
+    "cfpUrl": "https://www.hotchips.org/",
+    "verifiedAt": "2026-12-15"
+  },
+  "HPCA": {
+    "edition": "HPCA 2027",
+    "format": "双栏 PDF（HPCA 2027 LaTeX 模板）",
+    "templateUrl": "https://conf.researchr.org/getImage/hpca-2027/orig/hpca2027-latex-template.tar.gz",
+    "pageLimit": "正文 11 页（不含参考文献）",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "http://hpca2027.hotcrp.com/",
+    "requirements": [
+      "摘要 2026-07-24，全文 2026-07-31（AoE）",
+      "须指定一名资深作者可能担任 light PC",
+      "使用 AI 须在参考文献后的 AI use 附录说明（不计页数）",
+      "参考文献须列出全部作者，不得用 et al."
+    ],
+    "cfpUrl": "https://conf.researchr.org/track/hpca-2027/hpca-2027-main-conference",
+    "verifiedAt": "2026-12-15"
+  },
+  "HPDC": {
+    "edition": "HPDC 2027",
+    "format": "ACM sigconf",
+    "templateUrl": "https://www.acm.org/publications/proceedings-template",
+    "pageLimit": "正文 11 页（不含参考文献）",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "requirements": [
+      "摘要 2027-01-11，全文 2027-01-18（firm，AoE）",
+      "标题末行须注明 Paper Type",
+      "无 rebuttal 阶段",
+      "可选 2 页 Artifact Description 附录"
+    ],
+    "cfpUrl": "https://hpdc.sci.utah.edu/2027/calls-cfp.html",
+    "verifiedAt": "2026-12-15"
+  },
+  "ICCAD": {
+    "edition": "ICCAD 2026（2027 尚未公布，参照上届）",
+    "format": "ACM 模板",
+    "templateUrl": "https://www.acm.org/publications/proceedings-template",
+    "pageLimit": "未查到",
+    "anonymity": "未查到",
+    "system": "未查到",
+    "requirements": [
+      "2026 届：摘要 4 月 7 日，全文 4 月 14 日",
+      "设作者 rebuttal",
+      "通讯作者的会员身份与机构决定 APC 费率"
+    ],
+    "cfpUrl": "https://iccad.com/2026/authors/call-for-papers",
+    "verifiedAt": "2026-12-15"
+  },
+  "ICCD": {
+    "edition": "ICCD 2026（2027 尚未公布，参照上届）",
+    "format": "IEEE 会议格式（Letter，10pt）",
+    "templateUrl": "http://www.ieee.org/conferences_events/conferences/publishing/templates.html",
+    "pageLimit": "8 页（含图表、参考文献与附录）",
+    "anonymity": "双盲",
+    "system": "EasyChair",
+    "submissionUrl": "https://easychair.org/conferences/?conf=iccd2026",
+    "requirements": [
+      "先注册摘要，一周后截止全文（AoE）",
+      "不接受短文投稿，PC 可决定以 4 页短文录用",
+      "须有完整注册并现场报告"
+    ],
+    "cfpUrl": "https://www.iccd-conf.com/2026/Call_for_papers.html",
+    "verifiedAt": "2026-12-15"
+  },
+  "ICDCS": {
+    "edition": "ICDCS 2027",
+    "format": "IEEE 双栏（US Letter，10pt）",
+    "templateUrl": "https://template-selector.ieee.org/",
+    "pageLimit": "总计 11 页（含参考文献、附录与 AI 声明）",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://icdcs2027.hotcrp.com/",
+    "requirements": [
+      "摘要 2027-01-06（不延期），全文 2027-01-13（AoE）",
+      "每位作者最多 5 篇",
+      "使用 AI 须在 Use of AI Disclosure 节披露（计入页数）",
+      "所有作者须登记 ORCID"
+    ],
+    "cfpUrl": "https://icdcs2027.icdcs.org/calls/call-for-research-papers/",
+    "verifiedAt": "2026-12-15"
+  },
+  "ICPP": {
+    "edition": "ICPP 2026（2027 尚未公布，参照上届）",
+    "format": "ACM acmart sigconf（[sigconf,review,anonymous]）",
+    "templateUrl": "https://www.acm.org/publications/proceedings-template",
+    "pageLimit": "正文 10 页（含参考文献）",
+    "anonymity": "双盲",
+    "system": "Linklings",
+    "submissionUrl": "https://ssl.linklings.net/conferences/icpp/",
+    "requirements": [
+      "先注册摘要，一周后截止全文（AoE）",
+      "所有作者须在系统申报冲突",
+      "非 ACM Open 机构作者须支付 APC（可申请豁免）"
+    ],
+    "cfpUrl": "https://icpp2026.github.io/call-for-papers/",
+    "verifiedAt": "2026-12-15"
+  },
+  "ICS": {
+    "edition": "ICS 2027",
+    "format": "ACM acmart sigconf 双栏",
+    "templateUrl": "https://www.acm.org/publications/proceedings-template",
+    "pageLimit": "正文 11 页（不含参考文献；不允许附录）",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://ics2027.hotcrp.com/",
+    "requirements": [
+      "摘要 2026-12-01，全文 2026-12-07（AoE）",
+      "录用论文须作者现场报告",
+      "使用 AI 须按 ACM 指南披露"
+    ],
+    "cfpUrl": "https://klab-ai3.github.io/ics2027/calls-cfp.html",
+    "verifiedAt": "2026-12-15"
+  },
+  "IPDPS": {
+    "edition": "IPDPS 2027",
+    "format": "IEEE 双栏（10pt）",
+    "templateUrl": "https://www.ieee.org/conferences/publishing/templates.html",
+    "pageLimit": "正文 10 页（不含参考文献）",
+    "anonymity": "双盲",
+    "system": "Linklings",
+    "submissionUrl": "https://ssl.linklings.net/conferences/ipdps/",
+    "requirements": [
+      "摘要 2026-10-01，全文 2026-10-08（firm，AoE，已关闭）",
+      "每位作者最多 8 篇",
+      "设 rebuttal；录用论文须提交 reproducibility appendix"
+    ],
+    "cfpUrl": "https://www.ipdps.org/ipdps2027/2027-call-for-papers.html",
+    "verifiedAt": "2026-12-15"
+  },
+  "ISCA": {
+    "edition": "ISCA 2027",
+    "format": "ACM acmart sigconf（review 模式）",
+    "templateUrl": "https://www.acm.org/publications/proceedings-template",
+    "pageLimit": "正文 11 页（不含参考文献）",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://isca2027.hotcrp.com/",
+    "requirements": [
+      "摘要 2026-11-09，全文 2026-11-16（AoE）",
+      "每位作者最多 8 篇；资深作者须注册 reserve reviewer",
+      "重投被 ISCA/HPCA/ASPLOS/MICRO 拒的论文须附变更说明",
+      "实质性生成式 AI 内容须在致谢披露"
+    ],
+    "cfpUrl": "https://iscaconf.org/isca2027/submit/callforpapers.php",
+    "verifiedAt": "2026-12-15"
+  },
+  "ISCAS": {
+    "edition": "ISCAS 2027",
+    "format": "未查到",
+    "pageLimit": "未查到",
+    "anonymity": "未查到",
+    "system": "未查到",
+    "submissionUrl": "https://epapers2.org/iscas2027/ESR/login.php",
+    "requirements": [
+      "常规投稿已关闭：截止 2026-10-26 23:59（UTC-5）",
+      "录用通知 2027-01-20；终稿与注册截止 2027-02-10",
+      "官网 CFP 页面未写模板、页数与匿名要求"
+    ],
+    "cfpUrl": "https://2027.ieee-iscas.org/call-for-papers",
+    "verifiedAt": "2026-12-15"
+  },
+  "ITC": {
+    "edition": "ITC 2027",
+    "format": "未查到（2026 届为 IEEE 模板）",
+    "pageLimit": "未查到（2026 届为 6–10 页含参考文献）",
+    "anonymity": "未查到",
+    "system": "未查到（2026 届为 EasyChair）",
+    "requirements": [
+      "首页：标题与摘要 2027-03-05 截止（时区未标注）",
+      "2027 CFP 为 PDF，未能解析正文"
+    ],
+    "cfpUrl": "https://www.itctestweek.org/wp-content/uploads/2026/10/ITC_2027_CFP_v2026Oct10.pdf",
+    "verifiedAt": "2026-12-15"
+  },
+  "LISA": {
+    "edition": "LISA（最近一届为 2021 年）",
+    "format": "未查到",
+    "pageLimit": "未查到",
+    "anonymity": "未查到",
+    "system": "未查到",
+    "requirements": [
+      "USENIX 官网列出的最近一届为 2021 年第 34 届，之后未见新届次（官网未声明停办）"
+    ],
+    "cfpUrl": "https://www.usenix.org/conferences/byname/5",
+    "verifiedAt": "2026-12-15"
+  },
+  "MICRO": {
+    "edition": "MICRO 2026（2027 尚未公布，参照上届）",
+    "format": "双栏 LaTeX（MICRO 官方模板，9pt Times）",
+    "templateUrl": "https://microarch.org/micro59/submit/micro59-latex-template.zip",
+    "pageLimit": "正文 11 页（不含参考文献），不允许附录",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://micro2026.hotcrp.com/",
+    "requirements": [
+      "2026 届：摘要 3 月 31 日，全文 4 月 7 日（23:59 EDT）；摘要后不可改作者",
+      "设 rebuttal/revision 阶段",
+      "参考文献须列全部作者，禁止压缩版面"
+    ],
+    "cfpUrl": "https://microarch.org/micro59/submit/papers.php",
+    "verifiedAt": "2026-12-15"
+  },
+  "MSST": {
+    "edition": "MSST 2026（2027 尚未公布 CFP，参照上届）",
+    "format": "IEEE 会议格式（US Letter）",
+    "templateUrl": "https://www.ieee.org/conferences/publishing/templates",
+    "pageLimit": "完整论文 ≤14 页、短论文 4–6 页（不含参考文献）",
+    "anonymity": "双盲",
+    "system": "EasyChair",
+    "submissionUrl": "https://easychair.org/conferences/?conf=msst26",
+    "requirements": [
+      "短论文须为已完成工作，不收 work-in-progress",
+      "可用 LLM 编辑或翻译但须披露，不应生成大量文本或图表"
+    ],
+    "cfpUrl": "https://www.msstconference.org/2026/research-cfp.html",
+    "verifiedAt": "2026-12-15"
+  },
+  "PACT": {
+    "edition": "PACT 2026（2027 尚未公布，参照上届）",
+    "format": "ACM acmart sigconf 双栏（9pt）",
+    "templateUrl": "https://authors.acm.org/proceedings/production-information/taps-production-workflow",
+    "pageLimit": "正文 10 页（不含参考文献）",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://pact26.hotcrp.com",
+    "requirements": [
+      "先交摘要，一周后截止全文（AoE）",
+      "设 rebuttal；Artifact 评审为鼓励性",
+      "须完整注册并现场报告"
+    ],
+    "cfpUrl": "https://pact2026.github.io/submit",
+    "verifiedAt": "2026-12-15"
+  },
+  "Performance": {
+    "edition": "Performance 2026（2027 尚未公布，参照上届）",
+    "format": "长文 elsarticle 单栏（3p）；短文 PER 双栏",
+    "pageLimit": "长文 20 页、短文 5 页（不含参考文献）",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://performance2026.hotcrp.com",
+    "requirements": [
+      "全现场会议，须作者到会报告",
+      "长文可选择退出 PEVA 改走期刊快速评审"
+    ],
+    "cfpUrl": "https://performance2026.github.io/call/",
+    "verifiedAt": "2026-12-15"
+  },
+  "PODC": {
+    "edition": "PODC 2026（2027 CFP 已发布但未核实，参照上届）",
+    "format": "ACM acmart sigconf（或单栏 11pt，nonacm,anonymous）",
+    "templateUrl": "https://www.acm.org/publications/proceedings-template",
+    "pageLimit": "前 10 页为评审重点，无总页数上限；Brief Announcement ≤5 页",
+    "anonymity": "双盲（轻量）",
+    "system": "HotCRP",
+    "submissionUrl": "https://podc26.hotcrp.com",
+    "requirements": [
+      "2026 届：摘要 2 月 11 日，全文 2 月 16 日（AoE）",
+      "使用 AI 撰写须披露",
+      "须现场报告并付费注册",
+      "PODC 2027 于 2027-06-21 至 06-25 在雷克雅未克举行"
+    ],
+    "cfpUrl": "https://www.podc.org/podc2026/call-for-papers",
+    "verifiedAt": "2026-12-15"
+  },
+  "PPoPP": {
+    "edition": "PPoPP 2027",
+    "format": "ACM acmart sigplan 双栏（10pt）",
+    "templateUrl": "https://www.acm.org/publications/proceedings-template",
+    "pageLimit": "正文 10 页（不含参考文献），不允许附录",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://ppopp27-summer.hotcrp.com/",
+    "requirements": [
+      "截稿 2026-08-03（AoE，已过）",
+      "摘要 100–400 词；提交后不可增删作者",
+      "生成式 AI 须在致谢中披露"
+    ],
+    "cfpUrl": "https://ppopp27.sigplan.org/track/PPoPP-2027-papers",
+    "verifiedAt": "2026-12-15"
+  },
+  "RTAS": {
+    "edition": "RTAS 2027",
+    "format": "未查到",
+    "pageLimit": "未查到",
+    "anonymity": "双盲",
+    "system": "未查到",
+    "requirements": [
+      "截稿 2026-11-05（AoE，已过）；作者回复 2027-01-11 至 01-15",
+      "分 Track 1（系统与应用）与 Track 2（方法与基础）",
+      "AI 生成内容须在致谢披露；须提供 ORCID"
+    ],
+    "cfpUrl": "https://2027.rtas.org/cfp",
+    "verifiedAt": "2026-12-15"
+  },
+  "SC": {
+    "edition": "SC27",
+    "format": "ACM 双栏（acmart sigconf）",
+    "templateUrl": "https://www.acm.org/publications/proceedings-template",
+    "pageLimit": "10 页（不含参考文献，AD/AE 附录不计）",
+    "anonymity": "双盲",
+    "system": "Linklings",
+    "submissionUrl": "https://submissions.supercomputing.org",
+    "requirements": [
+      "摘要 2027-03-25，全文 2027-04-01（AoE，不延期）",
+      "必须提交 Artifact Description 附录（2027-04-28）",
+      "审稿与反驳 05-31 至 06-03",
+      "AI 润色须在致谢披露"
+    ],
+    "cfpUrl": "https://sc27.supercomputing.org/papers/",
+    "verifiedAt": "2026-12-15"
+  },
+  "SIGMETRICS": {
+    "edition": "SIGMETRICS 2027",
+    "format": "ACM acmart acmsmall（[acmsmall,screen,review]）",
+    "templateUrl": "https://www.acm.org/publications/proceedings-template",
+    "pageLimit": "正文最多 20 页（不含参考文献），附录不限",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://sigmetrics27winter.hotcrp.com",
+    "requirements": [
+      "三轮截稿（Summer/Fall/Winter），截稿前须注册实质性摘要",
+      "Fall/Winter 起须提名一位资深作者互审",
+      "使用生成式 AI 须在 Methods 中披露",
+      "录用论文发表于 POMACS，须现场报告"
+    ],
+    "cfpUrl": "https://www.sigmetrics.org/sigmetrics2027/pages/cfp.html",
+    "verifiedAt": "2026-12-15"
+  },
+  "SoCC": {
+    "edition": "SoCC 2026（2027 尚未公布，参照上届）",
+    "format": "ACM acmart sigconf（9pt，[sigconf,review,anonymous]）",
+    "templateUrl": "https://www.acm.org/publications/proceedings-template",
+    "pageLimit": "全文 12 页、短文/愿景论文 6 页（不含参考文献）",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://socc26.hotcrp.com",
+    "requirements": [
+      "两轮投稿，第一轮被拒不可进入第二轮",
+      "资深作者须在 TPMS 注册 reserve reviewer",
+      "生成式 AI 须在致谢中披露"
+    ],
+    "cfpUrl": "https://acmsocc.org/2026/papers.html",
+    "verifiedAt": "2026-12-15"
+  },
+  "SPAA": {
+    "edition": "SPAA 2027",
+    "format": "ACM sigconf 双栏",
+    "templateUrl": "https://www.acm.org/publications/proceedings-template",
+    "pageLimit": "正式论文 10 页（不含标题页、参考文献与附录）；Brief Announcement 3 页",
+    "anonymity": "双盲（轻量）",
+    "system": "HotCRP",
+    "submissionUrl": "http://spaa27-cycle-1.hotcrp.com/",
+    "requirements": [
+      "第二轮：摘要 2027-01-22，全文 2027-01-29（AoE 23:59）",
+      "第一轮被拒不得投第二轮；设作者回复",
+      "须选择理论/实验/两者类别，须提供 ORCID"
+    ],
+    "cfpUrl": "https://spaa.acm.org/spaa-2027-call-for-papers/",
+    "verifiedAt": "2026-12-15"
+  },
+  "VEE": {
+    "edition": "VEE 2022（之后未见新届次，参照最近一届）",
+    "format": "ACM SIGPLAN 双栏（10pt）",
+    "templateUrl": "https://www.sigplan.org/Resources/Author/",
+    "pageLimit": "完整论文 12 页、短论文 6 页（不含参考文献）",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "requirements": [
+      "官网未见 2023 年后届次，可能已停办",
+      "自引须用第三人称"
+    ],
+    "cfpUrl": "https://conf.researchr.org/home/vee-2022",
+    "verifiedAt": "2026-12-15"
+  },
+  "CSCW": {
+    "edition": "CSCW 2027",
+    "format": "未查到（投稿 PACM HCI 期刊）",
+    "pageLimit": "未查到",
+    "anonymity": "未查到",
+    "system": "未查到",
+    "submissionUrl": "https://dl.acm.org/journal/pacmhci/tracks/cscw",
+    "requirements": [
+      "论文投稿至 PACM HCI（CSCW 轨），无固定截稿日",
+      "排期前录用的论文受邀在 CSCW 2027 报告",
+      "格式与匿名细节见 PACM HCI CSCW 页面"
+    ],
+    "cfpUrl": "https://cscw.acm.org/2027/submit/",
+    "verifiedAt": "2026-12-15"
+  },
+  "ECSCW": {
+    "edition": "ECSCW 2027",
+    "format": "EUSSET 会议模板",
+    "templateUrl": "https://ecscw.eusset.eu/2027/submissions/template/",
+    "pageLimit": "约 8,000 词（不含参考文献）",
+    "anonymity": "双盲",
+    "system": "EasyChair",
+    "submissionUrl": "https://easychair.org/conferences/?conf=ecscw2027",
+    "requirements": [
+      "系统 2027-01-15 开放，截止 2027-02-24（AoE）",
+      "不用 EUSSET 模板直接 desk reject",
+      "单轮评审，无 shepherding"
+    ],
+    "cfpUrl": "https://ecscw.eusset.eu/2027/submissions/conference-papers/",
+    "verifiedAt": "2026-12-15"
+  },
+  "GROUP": {
+    "edition": "GROUP 2027（未查到）",
+    "format": "未查到",
+    "pageLimit": "未查到",
+    "anonymity": "未查到",
+    "system": "未查到",
+    "requirements": [
+      "官网拒绝自动访问（HTTP 403），未能核实"
+    ],
+    "cfpUrl": "https://group.acm.org/conferences/group27/",
+    "verifiedAt": "2026-12-15"
+  },
+  "ICWSM": {
+    "edition": "ICWSM 2027",
+    "format": "AAAI 模板（双栏）",
+    "templateUrl": "https://aaai.org/authorkit27/",
+    "pageLimit": "初稿最多 11 页（建议 8 页，含参考文献；checklist 与附录不计）",
+    "anonymity": "双盲（Demo 与 Dataset 为单盲）",
+    "system": "PCS",
+    "submissionUrl": "https://new.precisionconference.com",
+    "requirements": [
+      "多轮：2026-05-15、2026-09-15、2027-01-15（AoE）",
+      "必须附完整 paper checklist，否则 desk reject",
+      "被拒全文须 6 个月后才可重投"
+    ],
+    "cfpUrl": "https://www.icwsm.org/2027/submit/",
+    "verifiedAt": "2026-12-15"
+  },
+  "ISS": {
+    "edition": "ISS 2026（PACM HCI 期刊式，2027 尚未公布）",
+    "format": "ACM 单栏 manuscript（acmart manuscript,review）",
+    "templateUrl": "https://dl.acm.org/journal/pacmhci/submission-templates",
+    "pageLimit": "无硬性限制，建议 5–15 页另加参考文献",
+    "anonymity": "双盲",
+    "system": "PCS",
+    "submissionUrl": "http://new.precisionconference.com",
+    "requirements": [
+      "每年 Winter/Summer 两轮，含 minor/major revision",
+      "研究中使用 AI 须在方法部分详述",
+      "ACM Open APC 需付费"
+    ],
+    "cfpUrl": "https://iss.acm.org/2026/authors/papers/",
+    "verifiedAt": "2026-12-15"
+  },
+  "MobileHCI": {
+    "edition": "MobileHCI 2027",
+    "format": "ACM 单栏 manuscript（acmart manuscript,screen,review）",
+    "templateUrl": "https://www.acm.org/publications/proceedings-template",
+    "pageLimit": "无固定页数，建议 5000–8000 词；超过 12000 词可能 desk reject",
+    "anonymity": "双盲",
+    "system": "PCS",
+    "submissionUrl": "https://new.precisionconference.com/",
+    "requirements": [
+      "摘要 2027-02-10，全文 2027-02-17（AoE）",
+      "PACM HCI 期刊式评审，有修改轮",
+      "ACM Open APC 需付费（可申请豁免）",
+      "截稿后不可更改作者"
+    ],
+    "cfpUrl": "https://mobilehci.acm.org/2027/submission/",
+    "verifiedAt": "2026-12-15"
+  },
+  "PerCom": {
+    "edition": "PerCom 2027",
+    "format": "IEEE 双栏（10pt）",
+    "templateUrl": "https://www.ieee.org/conferences/publishing/templates.html",
+    "pageLimit": "正文 9 页（含附录）+ 1 页参考文献",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://percom2027.hotcrp.com/",
+    "requirements": [
+      "截稿 2026-09-18（延期后，AoE，已过）",
+      "仅正面评审的论文受邀 rebuttal",
+      "须全注册并亲自报告"
+    ],
+    "cfpUrl": "https://percom.org/call-for-papers/",
+    "verifiedAt": "2026-12-15"
+  },
+  "UbiComp/ISWC": {
+    "edition": "UbiComp/ISWC 2027（未查到）",
+    "format": "未查到",
+    "pageLimit": "未查到",
+    "anonymity": "未查到",
+    "system": "未查到",
+    "requirements": [
+      "论文投 IMWUT 期刊；作者指南页拒绝自动访问，未能核实"
+    ],
+    "cfpUrl": "https://sigchi.org/events/ubicomp-2027/",
+    "verifiedAt": "2026-12-15"
+  },
+  "UIST": {
+    "edition": "UIST 2027",
+    "format": "未查到",
+    "pageLimit": "未查到",
+    "anonymity": "未查到",
+    "system": "未查到",
+    "requirements": [
+      "官网主页：摘要 3 月 31 日、全文 4 月 7 日、补充材料 4 月 9 日（均为维也纳时间 17:00）",
+      "格式与页数规则官网尚未公布"
+    ],
+    "cfpUrl": "https://uist.acm.org/2027/",
+    "verifiedAt": "2026-12-15"
+  },
+  "BIBM": {
+    "edition": "BIBM 2026（未查到）",
+    "format": "未查到",
+    "pageLimit": "未查到",
+    "anonymity": "未查到",
+    "system": "未查到",
+    "requirements": [
+      "官网仅有一张图片，未找到 CFP 页面"
+    ],
+    "cfpUrl": "https://ieeebibm.org/BIBM2026/",
+    "verifiedAt": "2026-12-15"
+  },
+  "CogSci": {
+    "edition": "CogSci 2027",
+    "format": "双栏（官网模板）",
+    "pageLimit": "正文 6 页（参考文献不计）",
+    "anonymity": "双盲",
+    "system": "PCS",
+    "submissionUrl": "https://new.precisionconference.com/user/login?society=cogsci",
+    "requirements": [
+      "2026-11-20 至 2027-02-01 开放（UTC-11 午夜截止）",
+      "超页或偏离模板直接拒稿",
+      "须在 Generative AI 声明中披露 AI 使用"
+    ],
+    "cfpUrl": "https://cognitivesciencesociety.org/submissions/",
+    "verifiedAt": "2026-12-15"
+  },
+  "EMSOFT": {
+    "edition": "EMSOFT 2026（2027 尚未公布，参照上届）",
+    "format": "未查到",
+    "pageLimit": "未查到",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://emsoft26.hotcrp.com/",
+    "requirements": [
+      "2026 届：摘要 3 月 23 日，全文 3 月 30 日（AoE）",
+      "录用全文发表于 IEEE TCAD",
+      "须至少一位作者全额注册并现场报告"
+    ],
+    "cfpUrl": "https://esweek.org/emsoft_cfp/",
+    "verifiedAt": "2026-12-15"
+  },
+  "ISMB": {
+    "edition": "ISMB/ECCB 2027",
+    "format": "OUP Bioinformatics 模板",
+    "templateUrl": "https://www.overleaf.com/latex/templates/oup-general-template/ybpypwncdxyb",
+    "pageLimit": "9 页（含图表与参考文献）",
+    "anonymity": "不匿名",
+    "system": "EasyChair",
+    "submissionUrl": "https://easychair.org/conferences/?conf=ismbeccb2027",
+    "requirements": [
+      "全文截止 2027-01-14 23:59 AoE，不延期",
+      "须用结构化摘要（≤250 词）",
+      "涉及代码须给出公开仓库链接",
+      "录用须缴出版费"
+    ],
+    "cfpUrl": "https://www.iscb.org/ismbeccb2027/call-for-submissions/proceedings",
+    "verifiedAt": "2026-12-15"
+  },
+  "MICCAI": {
+    "edition": "MICCAI 2027（2028 尚未公布，参照上届）",
+    "format": "MICCAI 官方 LaTeX/Word 模板",
+    "templateUrl": "https://conferences.miccai.org/2027/files/downloads/MICCAI2027_Submission_Template_LaTex.zip",
+    "pageLimit": "正文 8 页 + 参考文献 2 页",
+    "anonymity": "双盲",
+    "system": "CMT",
+    "requirements": [
+      "intention-to-submit 截止 2027-02-11，全文 2027-02-25 23:59 PST",
+      "不得修改模板，超页直接拒稿",
+      "每篇须指定一名合格审稿人",
+      "补充材料仅限视频"
+    ],
+    "cfpUrl": "https://conferences.miccai.org/2027/en/CALL-FOR-PAPERS.html",
+    "verifiedAt": "2026-12-15"
+  },
+  "RECOMB": {
+    "edition": "RECOMB 2027",
+    "format": "PDF（Letter，无指定模板，可用 LNCS）",
+    "pageLimit": "正文 10 页（不含参考文献，可加标题页与附录）",
+    "anonymity": "单盲",
+    "system": "EasyChair",
+    "submissionUrl": "https://easychair.org/conferences/?conf=recomb2027",
+    "requirements": [
+      "摘要 2026-10-28，全文 2026-11-04（AoE，已过）",
+      "每位作者最多 4 篇",
+      "新方法须提供公开代码仓库",
+      "录用论文须在 bioRxiv 或 arXiv 发布"
+    ],
+    "cfpUrl": "https://recomb.org/recomb2027/call_for_papers",
+    "verifiedAt": "2026-12-15"
+  },
+  "RTSS": {
+    "edition": "RTSS 2026（2027 尚未公布，参照上届）",
+    "format": "IEEE 双栏",
+    "templateUrl": "https://www.ieee.org/conferences/publishing/templates.html",
+    "pageLimit": "正文 11 页（不含参考文献与致谢）",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://rtss26.hotcrp.com/",
+    "requirements": [
+      "论文须明确包含实时性要求",
+      "须现场报告，不接受预录视频",
+      "补充材料 ZIP ≤600 MB，须匿名"
+    ],
+    "cfpUrl": "http://2026.rtss.org/submissions/cfp/",
+    "verifiedAt": "2026-12-15"
+  },
+  "WINE": {
+    "edition": "WINE 2026（2027 尚未公布，参照上届）",
+    "format": "Springer LNCS（推荐）",
+    "templateUrl": "https://www.springer.com/cn/computer-science/lncs/conference-proceedings-guidelines",
+    "pageLimit": "正文 12 页（不含标题页与参考文献）",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://wine26.hotcrp.com/",
+    "requirements": [
+      "设 rebuttal",
+      "可同投 FOCS/SAGT/AFT，被录须撤回",
+      "一页摘要录用也须提交完整论文"
+    ],
+    "cfpUrl": "https://wine2026conf.github.io/",
+    "verifiedAt": "2026-12-15"
+  },
+  "CoNEXT": {
+    "edition": "CoNEXT 2027（未查到）",
+    "format": "未查到",
+    "pageLimit": "未查到",
+    "anonymity": "未查到",
+    "system": "未查到",
+    "requirements": [
+      "官网为脚本渲染页面，未能读取 CFP"
+    ],
+    "cfpUrl": "https://conferences.sigcomm.org/co-next/2027/#!/home",
+    "verifiedAt": "2026-12-15"
+  },
+  "ICNP": {
+    "edition": "ICNP 2026（2027 尚未公布，参照上届）",
+    "format": "IEEE 会议模板",
+    "templateUrl": "https://www.ieee.org/conferences/publishing/templates.html",
+    "pageLimit": "正文 10 页（不含参考文献与附录）",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://icnp26.hotcrp.com/",
+    "requirements": [
+      "先注册标题/摘要，一周后截止全文（AoE）",
+      "完全由生成式 AI 撰写的论文直接拒稿",
+      "须全额注册并现场报告"
+    ],
+    "cfpUrl": "https://icnp26.cs.ucr.edu/cfp.html",
+    "verifiedAt": "2026-12-15"
+  },
+  "IMC": {
+    "edition": "IMC 2027",
+    "format": "ACM acmart sigconf 双栏（10pt）",
+    "templateUrl": "https://portalparts.acm.org/hippo/latex_templates/acmart-primary.zip",
+    "pageLimit": "全文 13 页、短文 6 页（参考文献与附录不限）",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://imc2027-cycle1.hotcrp.com/",
+    "requirements": [
+      "Cycle 1 全文 2026-11-17（已过）；Cycle 2 全文 2027-04-07",
+      "须含 Ethics、Open Science、Generative AI 三个附录小节",
+      "新增短 rebuttal 阶段"
+    ],
+    "cfpUrl": "https://conferences.sigcomm.org/imc/2027/cfp/",
+    "verifiedAt": "2026-12-15"
+  },
+  "INFOCOM": {
+    "edition": "INFOCOM 2027（未查到）",
+    "format": "未查到",
+    "pageLimit": "未查到",
+    "anonymity": "未查到",
+    "system": "未查到",
+    "requirements": [
+      "官网拒绝自动访问（HTTP 418），未能核实"
+    ],
+    "cfpUrl": "https://infocom2027.ieee-infocom.org/",
+    "verifiedAt": "2026-12-15"
+  },
+  "IPSN": {
+    "edition": "IPSN（自 2026 年并入 SenSys）",
+    "format": "见 SenSys",
+    "pageLimit": "见 SenSys",
+    "anonymity": "见 SenSys",
+    "system": "见 SenSys",
+    "requirements": [
+      "SenSys 官网：2026 年 SenSys、IPSN、IoTDI 合并为单一会议",
+      "IPSN 不再单独征稿，请按 SenSys 2027 CFP 投稿"
+    ],
+    "cfpUrl": "https://sensys.acm.org/2027/cfp.html",
+    "verifiedAt": "2026-12-15"
+  },
+  "IWQoS": {
+    "edition": "IWQoS 2027（未查到）",
+    "format": "未查到",
+    "pageLimit": "未查到",
+    "anonymity": "未查到",
+    "system": "未查到",
+    "requirements": [
+      "官网拒绝自动访问（HTTP 418），未能核实"
+    ],
+    "cfpUrl": "https://iwqos2027.ieee-iwqos.org/",
+    "verifiedAt": "2026-12-15"
+  },
+  "MobiCom": {
+    "edition": "MobiCom 2027",
+    "format": "ACM 双栏（acmart sigconf，10pt）",
+    "templateUrl": "https://www.acm.org/publications/proceedings-template",
+    "pageLimit": "正文 12 页（不含参考文献与附录）",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://mobicom27.hotcrp.com/",
+    "requirements": [
+      "Summer/Winter 两轮；Winter 日期待定",
+      "摘要至少 100 词，TBD 类摘要直接拒稿",
+      "须指定一名资深作者互审",
+      "被拒后 11 个月内不可再投"
+    ],
+    "cfpUrl": "https://www.sigmobile.org/mobicom/2027/cfp.html",
+    "verifiedAt": "2026-12-15"
+  },
+  "MobiHoc": {
+    "edition": "MobiHoc 2026（2027 尚未公布，参照上届）",
+    "format": "ACM 双栏（acmart sigconf）",
+    "templateUrl": "http://www.acm.org/publications/article-templates/proceedings-template.html",
+    "pageLimit": "10 页（含参考文献）",
+    "anonymity": "可选双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://mobihoc26.hotcrp.com/",
+    "requirements": [
+      "先注册论文，一周后截止全文（AoE）",
+      "rebuttal 可交 1 页回应",
+      "ACM 全面开放获取，APC 视机构而定"
+    ],
+    "cfpUrl": "https://www.sigmobile.org/mobihoc/2026/cfp.html",
+    "verifiedAt": "2026-12-15"
+  },
+  "MobiSys": {
+    "edition": "MobiSys 2027",
+    "format": "ACM 双栏（acmart sigconf，10pt）",
+    "templateUrl": "https://www.acm.org/publications/proceedings-template",
+    "pageLimit": "正文 12 页（不含附录与参考文献）",
+    "anonymity": "单盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://mobisys27.hotcrp.com/",
+    "requirements": [
+      "摘要 2026-11-27，全文 2026-12-04（AoE，已过）",
+      "LLM 生成文本须标注；禁止隐藏提示",
+      "涉及人类被试须提交伦理审查证明",
+      "设早期拒稿与 rebuttal（≤500 词）"
+    ],
+    "cfpUrl": "https://www.sigmobile.org/mobisys/2027/call_for_papers/",
+    "verifiedAt": "2026-12-15"
+  },
+  "NOSSDAV": {
+    "edition": "NOSSDAV 2027",
+    "format": "ACM 双栏（acmart sigconf）",
+    "templateUrl": "https://www.acm.org/publications/proceedings-template",
+    "pageLimit": "正文 6 页 + 参考文献 1 页",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://nossdav27.hotcrp.com/",
+    "requirements": [
+      "截稿 1 月 11 日（AoE），通知 2 月 1 日",
+      "接受有前景但未完成的工作"
+    ],
+    "cfpUrl": "https://nossdav.org/2027/",
+    "verifiedAt": "2026-12-15"
+  },
+  "NSDI": {
+    "edition": "NSDI '27（'28 尚未公布，参照上届）",
+    "format": "USENIX 双栏（10pt Times）",
+    "templateUrl": "https://www.usenix.org/conferences/author-resources/paper-templates",
+    "pageLimit": "正文 12 页（参考文献与附录另计）",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://nsdi27fall.usenix.hotcrp.com/",
+    "requirements": [
+      "Spring/Fall 两轮，截止时间为 US EDT 23:59",
+      "每位作者合计最多 8 篇",
+      "分 Research / Frontiers / Operational Systems 三个 track",
+      "按 Introduction（≤3 页）预审",
+      "禁止全文或主要由生成式 AI 撰写"
+    ],
+    "cfpUrl": "https://www.usenix.org/conference/nsdi27/call-for-papers",
+    "verifiedAt": "2026-12-15"
+  },
+  "SECON": {
+    "edition": "SECON 2027（未查到）",
+    "format": "未查到",
+    "pageLimit": "未查到",
+    "anonymity": "未查到",
+    "system": "未查到",
+    "requirements": [
+      "官网拒绝自动访问（HTTP 418），未能核实"
+    ],
+    "cfpUrl": "https://secon2027.ieee-secon.org/",
+    "verifiedAt": "2026-12-15"
+  },
+  "SenSys": {
+    "edition": "SenSys 2027（含原 IPSN、IoTDI）",
+    "format": "ACM acmart sigconf（9pt）",
+    "pageLimit": "完整论文正文 12 页（参考文献与附录另计）；部分类别 short paper 6 页",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://sensys27nov.hotcrp.com/",
+    "requirements": [
+      "两轮：2026-06-05、2026-11-05（AoE，已过）",
+      "第一轮被拒转投第二轮须附 ≤4 页 Response to Reviewers",
+      "须全价注册并现场报告"
+    ],
+    "cfpUrl": "https://sensys.acm.org/2027/cfp.html",
+    "verifiedAt": "2026-12-15"
+  },
+  "SIGCOMM": {
+    "edition": "SIGCOMM 2027",
+    "format": "ACM 双栏（10pt，acmart）",
+    "pageLimit": "正文 12 页（不含参考文献与附录）",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://sigcomm27.hotcrp.com/",
+    "requirements": [
+      "截稿 2027-02-02 AoE，硬截止",
+      "每位作者 research 与 experience 合计最多 8 篇",
+      "须指定一位互惠审稿人，须提交 ORCID",
+      "须声明伦理问题与生成式 AI 使用"
+    ],
+    "cfpUrl": "https://conferences.sigcomm.org/sigcomm/2027/cfp/",
+    "verifiedAt": "2026-12-15"
+  },
+  "ACSAC": {
+    "edition": "ACSAC 2026（2027 尚未公布，参照上届）",
+    "format": "IEEE 双栏（IEEEtran conference,compsoc）",
+    "templateUrl": "https://www.ieee.org/conferences/publishing/templates.html",
+    "pageLimit": "正文 11 页（不含参考文献与附录），附录 ≤5 页，总计 ≤16 页",
+    "anonymity": "双盲",
+    "system": "未查到",
+    "submissionUrl": "https://papers.submit.acsac.org",
+    "requirements": [
+      "2026 届截稿 5 月 26 日 23:59 AoE（firm）",
+      "设早期拒稿与作者反馈期",
+      "使用 LLM 须写 LLM Usage Statement 节",
+      "须现场报告"
+    ],
+    "cfpUrl": "https://www.acsac.org/2026/submissions/papers/",
+    "verifiedAt": "2026-12-15"
+  },
+  "ASIACRYPT": {
+    "edition": "ASIACRYPT 2026（未查到）",
+    "format": "未查到",
+    "pageLimit": "未查到",
+    "anonymity": "未查到",
+    "system": "未查到",
+    "requirements": [
+      "IACR 官网拒绝自动访问（HTTP 403），未能核实"
+    ],
+    "cfpUrl": "https://asiacrypt.iacr.org/2026/",
+    "verifiedAt": "2026-12-15"
+  },
+  "CCS": {
+    "edition": "CCS 2027（未查到）",
+    "format": "未查到",
+    "pageLimit": "未查到",
+    "anonymity": "未查到",
+    "system": "未查到",
+    "requirements": [
+      "官网显示 Coming Soon，CFP 尚未发布"
+    ],
+    "cfpUrl": "https://www.sigsac.org/ccs/CCS2027/",
+    "verifiedAt": "2026-12-15"
+  },
+  "CHES": {
+    "edition": "CHES 2027（未查到）",
+    "format": "未查到",
+    "pageLimit": "未查到",
+    "anonymity": "未查到",
+    "system": "未查到",
+    "requirements": [
+      "IACR 官网拒绝自动访问（HTTP 403），未能核实（投稿走 TCHES 期刊）"
+    ],
+    "cfpUrl": "https://ches.iacr.org/2027/",
+    "verifiedAt": "2026-12-15"
+  },
+  "CRYPTO": {
+    "edition": "CRYPTO 2026（未查到）",
+    "format": "未查到",
+    "pageLimit": "未查到",
+    "anonymity": "未查到",
+    "system": "未查到",
+    "requirements": [
+      "IACR 官网拒绝自动访问（HTTP 403），未能核实"
+    ],
+    "cfpUrl": "https://crypto.iacr.org/2026/",
+    "verifiedAt": "2026-12-15"
+  },
+  "CSFW": {
+    "edition": "CSF 2027",
+    "format": "IEEE 双栏（IEEEtran conference）",
+    "templateUrl": "https://www.ieee.org/conferences/publishing/templates",
+    "pageLimit": "最多 12 页（不含 AI 致谢、参考文献与附录）",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://hotcrp.csf2027.ieee-security.org/",
+    "requirements": [
+      "三轮截稿（AoE）：2026-08-03、2026-10-15、2027-01-28",
+      "AI 生成内容须在致谢中披露",
+      "资深作者须担任 reserve reviewer",
+      "须至少一位作者到会报告"
+    ],
+    "cfpUrl": "https://www.ieee-security.org/TC/CSF2027/cfp.html",
+    "verifiedAt": "2026-12-15"
+  },
+  "DSN": {
+    "edition": "DSN 2027",
+    "format": "IEEE 双栏（10pt）",
+    "templateUrl": "https://www.ieee.org/conferences/publishing/templates",
+    "pageLimit": "Regular 11 页；实践/工具论文 7 页（仅参考文献不计）",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://dsn27.hotcrp.com",
+    "requirements": [
+      "摘要 2026-11-25，全文 2026-12-02（AoE，已过）",
+      "有 Early Rejection 与修订/反驳阶段",
+      "使用 AI 须在 AI Tool Usage 节披露"
+    ],
+    "cfpUrl": "https://dsn2027-berlin.github.io/call-for-contributions/",
+    "verifiedAt": "2026-12-15"
+  },
+  "ESORICS": {
+    "edition": "ESORICS 2026（2027 尚未公布，参照上届）",
+    "format": "Springer LNCS",
+    "templateUrl": "https://www.springer.com/gp/computer-science/lncs/conference-proceedings-guidelines",
+    "pageLimit": "正文 16 页（不含参考文献与附录，总计 ≤20 页）",
+    "anonymity": "单盲",
+    "system": "EasyChair",
+    "submissionUrl": "https://easychair.org/conferences/?conf=esorics2026",
+    "requirements": [
+      "Winter/Spring 两个评审周期",
+      "Winter 周期每位作者最多 6 篇",
+      "不得修改 LNCS 页边距，不得把实质内容移入附录"
+    ],
+    "cfpUrl": "https://sites.google.com/di.uniroma1.it/esorics2026/call-for/papers",
+    "verifiedAt": "2026-12-15"
+  },
+  "EUROCRYPT": {
+    "edition": "EUROCRYPT 2027（未查到）",
+    "format": "未查到",
+    "pageLimit": "未查到",
+    "anonymity": "未查到",
+    "system": "未查到",
+    "requirements": [
+      "IACR 官网拒绝自动访问（HTTP 403），未能核实"
+    ],
+    "cfpUrl": "https://eurocrypt.iacr.org/2027/",
+    "verifiedAt": "2026-12-15"
+  },
+  "FSE": {
+    "edition": "FSE 2027（未查到）",
+    "format": "未查到",
+    "pageLimit": "未查到",
+    "anonymity": "未查到",
+    "system": "未查到",
+    "requirements": [
+      "IACR 官网拒绝自动访问（HTTP 403），未能核实（投稿走 ToSC 期刊）"
+    ],
+    "cfpUrl": "https://fse.iacr.org/2027/",
+    "verifiedAt": "2026-12-15"
+  },
+  "NDSS": {
+    "edition": "NDSS 2027",
+    "format": "NDSS 双栏模板（US Letter，≥10pt）",
+    "templateUrl": "https://www.ndss-symposium.org/ndss2027/submissions/templates/",
+    "pageLimit": "正文 13 页（不含伦理考量、参考文献与附录）",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://ndss27-fall.hotcrp.com/",
+    "requirements": [
+      "Summer 2026-05-06、Fall 2026-08-19（AoE，已过）",
+      "每位作者每周期最多 6 篇",
+      "使用生成式 AI 须披露",
+      "鼓励开源 artifact"
+    ],
+    "cfpUrl": "https://www.ndss-symposium.org/ndss2027/submissions/call-for-papers/",
+    "verifiedAt": "2026-12-15"
+  },
+  "PKC": {
+    "edition": "PKC 2027（未查到）",
+    "format": "未查到",
+    "pageLimit": "未查到",
+    "anonymity": "未查到",
+    "system": "未查到",
+    "requirements": [
+      "IACR 官网拒绝自动访问（HTTP 403），未能核实"
+    ],
+    "cfpUrl": "https://pkc.iacr.org/2027/",
+    "verifiedAt": "2026-12-15"
+  },
+  "RAID": {
+    "edition": "RAID 2026（2027 尚未公布，参照上届）",
+    "format": "Springer LNCS",
+    "templateUrl": "https://www.springer.com/gp/computer-science/lncs/conference-proceedings-guidelines",
+    "pageLimit": "正文 20 页（不含参考文献），附录审稿人可不读",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://raid26.hotcrp.com",
+    "requirements": [
+      "无大修/小修轮次",
+      "涉及人类数据须披露 IRB 批准或豁免",
+      "涉及漏洞须说明披露措施"
+    ],
+    "cfpUrl": "https://raid2026.org/call.html",
+    "verifiedAt": "2026-12-15"
+  },
+  "S&P": {
+    "edition": "S&P 2027",
+    "format": "IEEE compsoc（[conference,compsoc]{IEEEtran}），不接受 Word",
+    "templateUrl": "https://www.overleaf.com/latex/templates/ieee-demo-template-for-computer-society-conferences/hzzszpqfkqky",
+    "pageLimit": "正文 13 页 + 参考文献与附录 5 页，总计 ≤18 页",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://cycle2.sp2027.ieee-security.org",
+    "requirements": [
+      "两轮：全文 2026-06-11、2026-11-17（AoE，已过）",
+      "所有作者须提交 ORCID；每位作者每轮最多 6 篇",
+      "须填写伦理考量与生成式 AI 使用字段",
+      "被拒稿件须等一年重投"
+    ],
+    "cfpUrl": "https://sp2027.ieee-security.org/cfpapers.html",
+    "verifiedAt": "2026-12-15"
+  },
+  "SRDS": {
+    "edition": "SRDS 2026（未查到）",
+    "format": "未查到",
+    "pageLimit": "未查到",
+    "anonymity": "未查到",
+    "system": "未查到",
+    "requirements": [
+      "官网首页未提供 CFP 链接"
+    ],
+    "cfpUrl": "https://srds-conference.org/",
+    "verifiedAt": "2026-12-15"
+  },
+  "TCC": {
+    "edition": "TCC 2026（未查到）",
+    "format": "未查到",
+    "pageLimit": "未查到",
+    "anonymity": "未查到",
+    "system": "未查到",
+    "requirements": [
+      "IACR 官网拒绝自动访问（HTTP 403），未能核实"
+    ],
+    "cfpUrl": "https://tcc.iacr.org/2026/",
+    "verifiedAt": "2026-12-15"
+  },
+  "USENIX Security": {
+    "edition": "USENIX Security 2027",
+    "format": "USENIX LaTeX 模板（双栏，10pt Times）",
+    "templateUrl": "https://www.usenix.org/sites/default/files/usenixsecurity2027_latex_templates.zip",
+    "pageLimit": "正文 13 页（不含参考文献与附录）；终稿最多 20 页",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://sec27cycle1.usenix.hotcrp.com/",
+    "requirements": [
+      "Cycle 2：注册 2027-01-19，全文 2027-01-26（AoE）",
+      "必须包含 Open Science 附录",
+      "须在 HotCRP 填写 AI Usage Statement",
+      "每位作者每轮最多 7 篇"
+    ],
+    "cfpUrl": "https://www.usenix.org/conference/usenixsecurity27/call-for-papers",
+    "verifiedAt": "2026-12-15"
+  },
+  "ASE": {
+    "edition": "ASE 2027",
+    "format": "IEEE 双栏（[10pt,conference]{IEEEtran}）",
+    "templateUrl": "https://www.ieee.org/conferences/publishing/templates.html",
+    "pageLimit": "正文 10 页（含附录）+ 2 页参考文献与数据可用性声明",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://ase2027.hotcrp.com/",
+    "requirements": [
+      "摘要 2027-03-04，全文 2027-03-10（AoE）",
+      "须提供 Data Availability 声明，鼓励 replication package",
+      "生成式 AI 须在致谢中披露"
+    ],
+    "cfpUrl": "https://conf.researchr.org/track/ase-2027/ase-2027-research-track",
+    "verifiedAt": "2026-12-15"
+  },
+  "CAiSE": {
+    "edition": "CAiSE 2027（未查到）",
+    "format": "未查到",
+    "pageLimit": "未查到",
+    "anonymity": "未查到",
+    "system": "未查到",
+    "requirements": [
+      "官网首页无正文与 CFP 链接"
+    ],
+    "cfpUrl": "https://deal.us.es/caise27/",
+    "verifiedAt": "2026-12-15"
+  },
+  "CC": {
+    "edition": "CC 2027",
+    "format": "ACM 格式",
+    "pageLimit": "10 页（ACM 格式，不含参考文献；官网对工具/实践类论文明确此限制）",
+    "anonymity": "未查到",
+    "system": "HotCRP",
+    "submissionUrl": "https://cc27.hotcrp.com",
+    "requirements": [
+      "截稿 2026-12-03（AoE，已过）",
+      "新增 Tools and Practical Experience 类，标题加 Tool:/Practice:",
+      "工具类论文必须提交并通过 artifact 评估"
+    ],
+    "cfpUrl": "https://conf.researchr.org/home/CC-2027",
+    "verifiedAt": "2026-12-15"
+  },
+  "CP": {
+    "edition": "CP 2026（2027 尚未公布，参照上届）",
+    "format": "LIPIcs",
+    "pageLimit": "完整论文 15 页、短论文 8 页（不含参考文献与附录）",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "requirements": [
+      "设 rebuttal",
+      "采用 AAAI AI 政策：除实验部分外不接受 AI 生成文本，允许润色",
+      "补充材料须匿名"
+    ],
+    "cfpUrl": "https://cp2026.a4cp.org/cfp.html",
+    "verifiedAt": "2026-12-15"
+  },
+  "ECOOP": {
+    "edition": "ECOOP 2027",
+    "format": "LIPIcs",
+    "pageLimit": "投稿无页数限制；录用终稿 ≤25 页（不含参考文献）",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://ecoop27.hotcrp.com/",
+    "requirements": [
+      "两轮（AoE）：第一轮 2026-11-19（已过），第二轮 2027-02-11",
+      "每轮均有作者回应期",
+      "遵循 ACM AI 政策"
+    ],
+    "cfpUrl": "https://2027.ecoop.org/track/ecoop-2027-technical-papers",
+    "verifiedAt": "2026-12-15"
+  },
+  "ESEM": {
+    "edition": "ESEM 2026（2027 尚未公布，参照上届）",
+    "format": "Dagstuhl LIPIcs",
+    "templateUrl": "https://submission.dagstuhl.de/styles/instructions/lipics",
+    "pageLimit": "正文 17 页 + 3 页数据可用性与参考文献，总计 ≤20 页",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://esem26.hotcrp.com",
+    "requirements": [
+      "须提交结构化摘要",
+      "必须包含 Data Availability 章节",
+      "须有非学生作者注册并现场报告"
+    ],
+    "cfpUrl": "https://conf.researchr.org/track/eseiw-2026/eseiw-2026-esem---technical-track",
+    "verifiedAt": "2026-12-15"
+  },
+  "ETAPS": {
+    "edition": "ETAPS 2027（含 ESOP、FoSSaCS、TACAS、iFS）",
+    "format": "Springer LNCS（ESOP 可用其他格式）",
+    "pageLimit": "ESOP 25 页；FoSSaCS 18 页；TACAS 18 页（工具演示 6 页）；均不含参考文献",
+    "anonymity": "双盲（TACAS 与 iFS 仅研究论文）",
+    "system": "EasyChair（ESOP 为 HotCRP）",
+    "requirements": [
+      "投稿 2026-10-15（AoE，已过），不延期",
+      "rebuttal 2026-12-07 至 12-09；通知 12-22",
+      "TACAS 须强制提交 artifact"
+    ],
+    "cfpUrl": "https://etaps.org/2027/cfp",
+    "verifiedAt": "2026-12-15"
+  },
+  "FM": {
+    "edition": "FM 2027",
+    "format": "Springer LNCS",
+    "pageLimit": "常规/长工具/案例论文 15 页；短文 6 页（不含参考文献与附录）",
+    "anonymity": "双盲（仅常规与 WIP 短文）",
+    "system": "EasyChair",
+    "submissionUrl": "https://easychair.org/conferences/?conf=fm2027",
+    "requirements": [
+      "摘要 2027-04-08，全文 2027-04-15（AoE）",
+      "须在参考文献前声明生成式 AI 使用"
+    ],
+    "cfpUrl": "https://conf.researchr.org/track/fm-2027/fm-2027-event-track-fm2027",
+    "verifiedAt": "2026-12-15"
+  },
+  "HotOS": {
+    "edition": "HotOS 2027",
+    "format": "ACM acmart sigconf（10pt）",
+    "pageLimit": "正文 5 页（参考文献不限）",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://hotos27.hotcrp.com/",
+    "requirements": [
+      "截稿 2027-02-01（硬截止）",
+      "匿名项目名须与公开名称不同",
+      "须遵守 ACM 生成式 AI 政策；须注册 ORCID",
+      "须现场报告"
+    ],
+    "cfpUrl": "https://sigops.org/s/conferences/hotos/2027/cfp.html",
+    "verifiedAt": "2026-12-15"
+  },
+  "ICFP": {
+    "edition": "ICFP 2027",
+    "format": "ACM acmart acmsmall（PACMPL）",
+    "templateUrl": "https://www.acm.org/publications/authors/submissions",
+    "pageLimit": "正文 25 页（不含参考文献与附录）；Experience Report 12 页",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://icfp27.hotcrp.com",
+    "requirements": [
+      "截稿 2027-02-25（AoE）",
+      "每位作者最多 4 篇",
+      "资深作者须在 TPMS 注册 reserve reviewer",
+      "使用 AI 须有计入页数的 AI Use 一节"
+    ],
+    "cfpUrl": "https://icfp27.sigplan.org/track/icfp-2027-icfp-papers",
+    "verifiedAt": "2026-12-15"
+  },
+  "ICPC": {
+    "edition": "ICPC 2027",
+    "format": "IEEE 会议模板（IEEEtran conference）",
+    "templateUrl": "https://www.ieee.org/conferences/publishing/templates.html",
+    "pageLimit": "正文 10 页（含附录）+ 2 页参考文献",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://icpc2027-technical.hotcrp.com",
+    "requirements": [
+      "摘要 2026-10-29，全文 2026-11-05（AoE，已过）",
+      "须提供匿名数据或说明不能共享的原因",
+      "虚构参考文献直接拒稿"
+    ],
+    "cfpUrl": "https://conf.researchr.org/track/icpc-2027/icpc-2027-research-track",
+    "verifiedAt": "2026-12-15"
+  },
+  "ICSE": {
+    "edition": "ICSE 2027",
+    "format": "IEEE 会议模板",
+    "pageLimit": "正文 10 页（含附录）+ 2 页参考文献",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://icse2027.hotcrp.com/",
+    "requirements": [
+      "单轮：摘要 2026-06-23，全文 2026-06-30（AoE，已过）",
+      "虚构参考文献直接拒稿",
+      "生成式 AI 须在致谢中披露",
+      "默认期望共享数据与工件"
+    ],
+    "cfpUrl": "https://conf.researchr.org/track/icse-2027/icse-2027-research-track",
+    "verifiedAt": "2026-12-15"
+  },
+  "ICSME": {
+    "edition": "ICSME 2027",
+    "format": "IEEE 双栏（IEEEtran conference）",
+    "pageLimit": "正文 10 页（含附录）+ 2 页参考文献",
+    "anonymity": "双盲",
+    "system": "EasyChair",
+    "requirements": [
+      "摘要 2027-02-19，全文 2027-02-26（AoE）",
+      "有 early decision 与作者回复期",
+      "同一论文不得同投多个 track"
+    ],
+    "cfpUrl": "https://conf.researchr.org/track/icsme-2027/icsme-2027-papers",
+    "verifiedAt": "2026-12-15"
+  },
+  "ICSOC": {
+    "edition": "ICSOC 2026（2027 尚未公布，参照上届）",
+    "format": "Springer LNCS",
+    "templateUrl": "https://www.springer.com/gp/computer-science/lncs/conference-proceedings-guidelines",
+    "pageLimit": "10–15 页（含参考文献）",
+    "anonymity": "双盲",
+    "system": "EasyChair",
+    "submissionUrl": "https://easychair.org/conferences/?conf=icsoc2026",
+    "requirements": [
+      "另设早期投稿轮",
+      "须提交 Artifact Availability and Reproducibility Statement",
+      "每篇最多选两个 Focus Area"
+    ],
+    "cfpUrl": "https://icsoc2026.it.p.lodz.pl/call-research-papers.html",
+    "verifiedAt": "2026-12-15"
+  },
+  "ICWS": {
+    "edition": "ICWS 2027",
+    "format": "未查到",
+    "pageLimit": "未查到",
+    "anonymity": "未查到",
+    "system": "EasyChair",
+    "submissionUrl": "https://easychair.org/my/conference?conf=ieeeicws2027",
+    "requirements": [
+      "投稿 2026-12-01 开放，截止 2027-03-03（AoE）；通知 05-10",
+      "CFP 页面未写格式、页数与匿名要求"
+    ],
+    "cfpUrl": "https://services.conferences.computer.org/2027/icws-2027/icws-cfp/",
+    "verifiedAt": "2026-12-15"
+  },
+  "ISSRE": {
+    "edition": "ISSRE 2027",
+    "format": "IEEE Computer Society 格式",
+    "templateUrl": "https://www.ieee.org/content/dam/ieee-org/ieee/web/org/conferences/conference-latex-template.zip",
+    "pageLimit": "研究/实践论文 12 页、工具论文 6–10 页（均含参考文献）",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://issre27.hotcrp.com/",
+    "requirements": [
+      "摘要 2027-04-09，全文 2027-04-16（AoE）",
+      "作者回复仅限纠正事实错误",
+      "鼓励参加 Artifact Evaluation"
+    ],
+    "cfpUrl": "https://conf.researchr.org/track/issre-2027/issre-2027-papers",
+    "verifiedAt": "2026-12-15"
+  },
+  "ISSTA": {
+    "edition": "ISSTA 2027",
+    "format": "ACM acmart acmsmall（单栏，PACMSE）",
+    "templateUrl": "https://portalparts.acm.org/hippo/latex_templates/acmart-primary.zip",
+    "pageLimit": "18 页（含附录，不含 Data Availability 与参考文献）",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://issta2027.hotcrp.com/",
+    "requirements": [
+      "摘要 2027-01-08，全文 2027-01-11（AoE）",
+      "必须包含 Data Availability 节",
+      "两位审稿人均负面则早期拒稿；每位作者最多 7 篇",
+      "伪造参考文献直接拒稿"
+    ],
+    "cfpUrl": "https://conf.researchr.org/track/issta-2027/issta-2027-research-papers",
+    "verifiedAt": "2026-12-15"
+  },
+  "LCTES": {
+    "edition": "LCTES 2026（2027 尚未公布，参照上届）",
+    "format": "ACM acmart sigplan（10pt）",
+    "templateUrl": "https://www.sigplan.org/Resources/Author/",
+    "pageLimit": "完整论文 10 页（不含参考文献与附录）；WIP 4 页",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "requirements": [
+      "WIP 论文标题加 (WIP) 后缀",
+      "Artifact Evaluation 为单盲"
+    ],
+    "cfpUrl": "https://pldi26.sigplan.org/home/LCTES-2026",
+    "verifiedAt": "2026-12-15"
+  },
+  "Middleware": {
+    "edition": "Middleware 2027",
+    "format": "ACM acmart sigconf（9pt）",
+    "templateUrl": "https://www.acm.org/publications/proceedings-template",
+    "pageLimit": "正文 12 页（不含参考文献与 AI/伦理节）；Big Ideas 6 页",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://middleware2027r1.hotcrp.com/",
+    "requirements": [
+      "Winter 全文 2026-12-04（已过）；Summer 摘要 2027-05-28、全文 2027-06-04",
+      "决定含 minor/major revision",
+      "生成式 AI 使用均须披露"
+    ],
+    "cfpUrl": "https://middleware-conf.github.io/2027/call-for-papers/",
+    "verifiedAt": "2026-12-15"
+  },
+  "MoDELS": {
+    "edition": "MODELS 2027",
+    "format": "IEEE 双栏会议模板",
+    "templateUrl": "https://www.ieee.org/conferences/publishing/templates",
+    "pageLimit": "正文 10 页（含附录）+ 2 页参考文献",
+    "anonymity": "Foundations 双盲；Practice 单盲",
+    "system": "EasyChair",
+    "submissionUrl": "https://easychair.org/conferences/?conf=models2027",
+    "requirements": [
+      "摘要 2027-03-12，全文 2027-03-19（AoE），不延期",
+      "会筛查幻觉参考文献",
+      "IEEE 要求作者 ORCID"
+    ],
+    "cfpUrl": "https://conf.researchr.org/track/models-2027/models-2027-research-papers",
+    "verifiedAt": "2026-12-15"
+  },
+  "OOPSLA": {
+    "edition": "OOPSLA 2027",
+    "format": "ACM acmart acmsmall（PACMPL）",
+    "templateUrl": "https://www.sigplan.org/Resources/Author/",
+    "pageLimit": "初稿正文 23 页（不含参考文献）；修订稿 25 页",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://oopsla27.hotcrp.com/",
+    "requirements": [
+      "Round 2 截稿 2027-04-07（AoE）；Round 1 被拒不可再投 Round 2",
+      "资深作者须注册 reserve reviewer",
+      "须加 Data-Availability Statement",
+      "每位作者每轮最多 5 篇"
+    ],
+    "cfpUrl": "https://2027.splashcon.org/track/splashoopsla2027",
+    "verifiedAt": "2026-12-15"
+  },
+  "PLDI": {
+    "edition": "PLDI 2027",
+    "format": "ACM acmart acmsmall（PACMPL，单栏）",
+    "templateUrl": "https://www.sigplan.org/Resources/Author/",
+    "pageLimit": "正文 20 页（不含参考文献）",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://pldi2027.hotcrp.com",
+    "requirements": [
+      "截稿 2026-11-12（AoE，已过）",
+      "两轮评审：有条件接收后需修改",
+      "资深作者须注册 reserve reviewer",
+      "用 AI 生成研究成果须写 AI Use 段落"
+    ],
+    "cfpUrl": "https://pldi27.sigplan.org/track/pldi-2027-papers",
+    "verifiedAt": "2026-12-15"
+  },
+  "POPL": {
+    "edition": "POPL 2027",
+    "format": "ACM acmart acmsmall（PACMPL）",
+    "pageLimit": "正文 25 页（不含参考文献）",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://popl27.hotcrp.com",
+    "requirements": [
+      "截稿 2026-07-09（AoE，已过）",
+      "有条件接收后须修订",
+      "新增 Reserve Reviewer 政策"
+    ],
+    "cfpUrl": "https://popl27.sigplan.org/track/POPL-2027-popl-research-papers",
+    "verifiedAt": "2026-12-15"
+  },
+  "RE": {
+    "edition": "RE 2027",
+    "format": "IEEE 格式",
+    "pageLimit": "正文 10 页 + 2 页参考文献",
+    "anonymity": "双盲",
+    "system": "EasyChair",
+    "submissionUrl": "https://easychair.org/conferences/?conf=re27",
+    "requirements": [
+      "摘要 2027-02-22，全文 2027-03-01（AoE）",
+      "分 Solution-focused / Evaluation-focused 两类",
+      "PDF 元数据须清除"
+    ],
+    "cfpUrl": "https://conf.researchr.org/track/RE-2027/RE-2027-papers",
+    "verifiedAt": "2026-12-15"
+  },
+  "SANER": {
+    "edition": "SANER 2027",
+    "format": "IEEE 双栏（[10pt,conference]{IEEEtran}）",
+    "pageLimit": "正文 10 页 + 2 页参考文献",
+    "anonymity": "双盲",
+    "system": "EasyChair",
+    "submissionUrl": "https://easychair.org/my/conference?conf=saner27",
+    "requirements": [
+      "摘要 2026-09-21，全文 2026-09-25（已过）",
+      "须加 Data Availability 章节（鼓励）",
+      "生成式 AI 须遵守 IEEE 政策"
+    ],
+    "cfpUrl": "https://conf.researchr.org/track/saner-2027/saner-2027-papers",
+    "verifiedAt": "2026-12-15"
+  },
+  "SAS": {
+    "edition": "SAS 2026（2027 CFP 为 TBA，参照上届）",
+    "format": "Springer LNCS",
+    "pageLimit": "未设数字页数限制",
+    "anonymity": "双盲（NEAT 轨单盲）",
+    "system": "HotCRP",
+    "submissionUrl": "https://sas26.hotcrp.com/",
+    "requirements": [
+      "设 rebuttal 期",
+      "Artifact 评审可选，需提交虚拟机镜像"
+    ],
+    "cfpUrl": "https://conf.researchr.org/home/splash-issta-2026/sas-2026",
+    "verifiedAt": "2026-12-15"
+  },
+  "SOSP": {
+    "edition": "SOSP 2026（2027 尚未公布，参照上届）",
+    "format": "双栏 10pt（推荐 ACM acmart sigplan）",
+    "templateUrl": "https://www.acm.org/publications/authors/submissions",
+    "pageLimit": "技术内容 12 页（不含参考文献）",
+    "anonymity": "双盲",
+    "system": "HotCRP",
+    "submissionUrl": "https://sosp26.hotcrp.com/",
+    "requirements": [
+      "已公开的系统名须改为匿名名称",
+      "作者答辩可选（建议 ≤500 词）",
+      "重投须附约一页差异说明"
+    ],
+    "cfpUrl": "https://sigops.org/s/conferences/sosp/2026/cfp.html",
+    "verifiedAt": "2026-12-15"
+  },
+  "VMCAI": {
+    "edition": "VMCAI 2027",
+    "format": "Springer LNCS",
+    "templateUrl": "https://www.springer.com/gp/computer-science/lncs/conference-proceedings-guidelines",
+    "pageLimit": "Regular/Case study 20 页、Tool 12 页（不含参考文献）",
+    "anonymity": "双盲",
+    "system": "EasyChair",
+    "submissionUrl": "https://easychair.org/conferences/?conf=vmcai2027",
+    "requirements": [
+      "Artifact 可选，结果可能影响录用",
+      "Artifact 需通过 Zenodo 等提供 DOI 及 Docker 镜像"
+    ],
+    "cfpUrl": "https://conf.researchr.org/home/VMCAI-2027",
+    "verifiedAt": "2026-12-15"
   }
 }

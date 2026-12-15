@@ -127,11 +127,14 @@ xattr -cr /Applications/DueNote.app
 ```bash
 npm install
 npm run tauri dev                    # 开发模式，热更新
+npm test                             # 单元测试（时区换算等）
 npx tauri build --bundles nsis       # Windows 安装包 → src-tauri/target/release/bundle/nsis/
 npx tauri build --no-bundle          # 只要 exe → src-tauri/target/release/duenote.exe
 node scripts/snapshot.mjs            # 重新生成内置离线数据
 node scripts/readme-shots.mjs        # 用演示数据重新生成 README 截图
 ```
+
+时区说明：截止时间按会议官网的时区换算成本地时间。`AoE`、`UTC±N` 是固定偏移；`PT`（太平洋时间）、`ET` 等按美国夏令时自动切换（例如 VLDB 的 “5:00 PM Pacific Time” 冬季是 UTC-8，夏季是 UTC-7）。
 
 推送 `v*` 标签（如 `git tag v0.1.0 && git push --tags`）后，GitHub Actions 会自动构建 Windows 和 macOS 安装包，并直接发布到 Releases 页面。
 

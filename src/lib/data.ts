@@ -1,6 +1,12 @@
 import type { ConfDoc, ConfEdition, Conference, Milestone, MilestoneKind } from "../types";
 import { toUtcMs } from "./time";
 
+/**
+ * Personal "Agent 相关" quick filter. Off in public builds; turn it on for your own copy by putting
+ * VITE_AGENT_FILTER=1 in a .env.local file (git-ignored) before `npm run tauri dev` / `npm run tauri build`.
+ */
+export const AGENT_FILTER = import.meta.env.VITE_AGENT_FILTER === "1";
+
 /** Conferences most relevant to LLM-agent research (by ccfddl title). */
 export const AGENT_PRESET = new Set([
   "AAAI", "IJCAI", "ICML", "ICLR", "NeurIPS", "ACL", "EMNLP", "NAACL", "COLING",

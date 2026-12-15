@@ -1,19 +1,76 @@
-const NAMED: Record<string, number> = {
+/** Fixed-offset abbreviations (hours from UTC). These never change with the season. */
+const FIXED: Record<string, number> = {
   AOE: -12, UTC: 0, GMT: 0, Z: 0,
   PST: -8, PDT: -7, MST: -7, MDT: -6, CST: -6, CDT: -5, EST: -5, EDT: -4,
   CET: 1, CEST: 2, BST: 1, JST: 9, KST: 9, IST: 5.5, SGT: 8, HKT: 8,
 };
 
-/** Hours offset from UTC for a ccfddl timezone string such as "UTC-12", "AoE", "UTC+8", "UTC+5:30". */
-export function tzOffsetHours(tz?: string): number {
-  if (!tz) return -12; // ccfddl convention: missing timezone means AoE
-  const t = tz.trim().toUpperCase();
-  if (t in NAMED) return NAMED[t];
-  const m = t.match(/^(?:UTC|GMT)?\s*([+-])\s*(\d{1,2})(?:[:.](\d{1,2}))?$/);
-  if (!m) return -12;
-  const sign = m[1] === "-" ? -1 : 1;
-  const mins = m[3] ? (m[3].length === 1 ? Number(m[3]) * 6 : Number(m[3])) : 0;
-  return sign * (Number(m[2]) + mins / 60);
+/**
+ * Seasonal zones: "PT" (as ccfddl writes it) means US Pacific time with daylight saving,
+ * i.e. UTC-8 in winter and UTC-7 in summer. These need the date to know the offset.
+ */
+const SEASONAL: Record<string, string> = {
+  PT: "America/Los_Angeles", "PACIFIC TIME": "America/Los_Angeles", "US/PACIFIC": "America/Los_Angeles",
+  MT: "America/Denver", "MOUNTAIN TIME": "America/Denver",
+  CT: "America/Chicago", "CENTRAL TIME": "America/Chicago",
+  ET: "America/New_York", "EASTERN TIME": "America/New_York", "US/EASTERN": "America/New_York",
+};
+
+const AOE = -12;
+
+type Zone = { fixed: number } | { iana: string };
+
+/** Resolve a ccfddl timezone string; null when it is not recognized. Missing means AoE (ccfddl convention). */
+export function parseTz(tz?: string): Zone | null {
+  if (!tz || !tz.trim()) return { fixed: AOE };
+  const raw = tz.trim();
+  const t = raw.toUpperCase();
+  if (t in FIXED) return { fixed: FIXED[t] };
+  if (t in SEASONAL) return { iana: SEASONAL[t] };
+  const m = t.match(/^(?:UTC|GMT)?\s*([+-])\s*(\d{1,2})(?:([:.])(\d{1,2}))?$/);
+  if (m) {
+    const sign = m[1] === "-" ? -1 : 1;
+    // "5:30" is hours:minutes, "5.5" is a decimal fraction of an hour
+    const frac = m[4] ? (m[3] === ":" ? Number(m[4]) / 60 : Number(`0.${m[4]}`)) : 0;
+    return { fixed: sign * (Number(m[2]) + frac) };
+  }
+  if (/^[A-Za-z_]+\/[A-Za-z_\/+-]+$/.test(raw) && ianaOffsetMs(raw, 0) !== null) return { iana: raw };
+  return null;
+}
+
+export const isKnownTz = (tz?: string) => parseTz(tz) !== null;
+
+const fmtCache = new Map<string, Intl.DateTimeFormat>();
+
+/** Offset of an IANA zone from UTC, in ms, at the instant `utcMs`. */
+function ianaOffsetMs(zone: string, utcMs: number): number | null {
+  try {
+    let f = fmtCache.get(zone);
+    if (!f) {
+      f = new Intl.DateTimeFormat("en-US", {
+        timeZone: zone, hourCycle: "h23",
+        year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit",
+      });
+      fmtCache.set(zone, f);
+    }
+    const p = Object.fromEntries(f.formatToParts(new Date(utcMs)).map((x) => [x.type, x.value]));
+    const asUtc = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second);
+    return asUtc - Math.floor(utcMs / 1000) * 1000;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Hours offset from UTC for a timezone string such as "UTC-12", "AoE", "UTC+8", "UTC+5:30", "PT".
+ * For seasonal zones pass `atUtcMs` to get the offset in force at that instant (defaults to now).
+ * Unrecognized strings fall back to AoE.
+ */
+export function tzOffsetHours(tz?: string, atUtcMs: number = Date.now()): number {
+  const z = parseTz(tz);
+  if (!z) return AOE;
+  if ("fixed" in z) return z.fixed;
+  return (ianaOffsetMs(z.iana, atUtcMs) ?? 0) / 3600_000;
 }
 
 /** Convert a ccfddl wall-clock time in its conference timezone to UTC epoch ms. */
@@ -23,11 +80,17 @@ export function toUtcMs(raw: string | undefined, tz?: string): number | null {
   if (!m) return null;
   const [y, mo, d] = [+m[1], +m[2], +m[3]];
   if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
-  const local = Date.UTC(y, mo - 1, d, m[4] ? +m[4] : 23, m[5] ? +m[5] : 59, m[6] ? +m[6] : 59);
-  const ms = local - tzOffsetHours(tz) * 3600_000;
-  return Number.isFinite(ms) ? ms : null;
+  const wall = Date.UTC(y, mo - 1, d, m[4] ? +m[4] : 23, m[5] ? +m[5] : 59, m[6] ? +m[6] : 59);
+  if (!Number.isFinite(wall)) return null;
+  const z = parseTz(tz) ?? { fixed: AOE };
+  if ("fixed" in z) return wall - z.fixed * 3600_000;
+  // Wall clock -> instant in a zone with DST: guess with the offset at the wall time, then refine once.
+  const o1 = ianaOffsetMs(z.iana, wall);
+  if (o1 === null) return wall - AOE * 3600_000;
+  const guess = wall - o1;
+  const o2 = ianaOffsetMs(z.iana, guess) ?? o1;
+  return wall - o2;
 }
-
 export interface Parts { days: number; hours: number; minutes: number; seconds: number }
 
 export function splitMs(ms: number): Parts {

@@ -3,7 +3,7 @@ import { invoke } from "@tauri-apps/api/core";
 import "./App.css";
 import type { CheckState, Conference, TargetStatus } from "./types";
 import { fetchReqs, loadReqs } from "./lib/reqs";
-import { AGENT_PRESET, RANKS, TOPICS, hasTbd, nextDeadline, parseYaml, toConferences } from "./lib/data";
+import { AGENT_FILTER, AGENT_PRESET, RANKS, TOPICS, hasTbd, nextDeadline, parseYaml, toConferences } from "./lib/data";
 import { fetchRemote, isStringArray, isStringRecord, isTauri, loadLocalData, saveCache } from "./lib/store";
 import { getState, setState } from "./lib/persist";
 import { type ColorSettings, SHORT_CATEGORY, sanitizeSettings } from "./lib/settings";
@@ -76,7 +76,7 @@ export default function App() {
   const [query, setQuery] = useState("");
   const [ranks, setRanks] = useState<string[]>(() => getState("ranks", RANKS, isStringArray));
   const [cat, setCat] = useState<string>(() => getState("cat", "ALL"));
-  const [agentOnly, setAgentOnly] = useState<boolean>(() => getState("agentOnly", true));
+  const [agentOnly, setAgentOnly] = useState<boolean>(() => AGENT_FILTER && getState("agentOnly", false));
   const [selected, setSelected] = useState<string | null>(null);
 
   useEffect(() => setState("starred", starred), [starred]);
@@ -205,7 +205,7 @@ export default function App() {
     return confs
       .filter((c) => ranks.includes(c.rank))
       .filter((c) => cat === "ALL" || c.sub === cat)
-      .filter((c) => !agentOnly || AGENT_PRESET.has(c.title))
+      .filter((c) => !(AGENT_FILTER && agentOnly) || AGENT_PRESET.has(c.title))
       .filter((c) => !q || c.title.toLowerCase().includes(q) || c.fullName.toLowerCase().includes(q)
         || (SHORT_CATEGORY[c.sub] ?? "").includes(q) || (TOPICS[c.title] ?? []).some((t) => t.toLowerCase().includes(q)))
       .sort(byRemain);
@@ -311,7 +311,9 @@ export default function App() {
                     CCF-{r}
                   </button>
                 ))}
-                <button className={`pill${agentOnly ? " on" : ""}`} onClick={() => setAgentOnly((v) => !v)}>Agent 相关</button>
+                {AGENT_FILTER && (
+                  <button className={`pill${agentOnly ? " on" : ""}`} onClick={() => setAgentOnly((v) => !v)}>Agent 相关</button>
+                )}
                 <select className="pill" value={cat} onChange={(e) => setCat(e.target.value)}>
                   <option value="ALL">全部方向</option>
                   {Object.entries(SHORT_CATEGORY).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
