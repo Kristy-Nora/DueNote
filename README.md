@@ -16,11 +16,11 @@
 
 <br>
 
-<p align="center">
-  <a href="docs/images/story.mp4"><img src="docs/images/story.gif" width="720" alt="科研短片《截稿日》：导师问截止时间，我查到凌晨三点；装了稿时贴，一秒答上"></a>
-  <br>
-  <sub>科研短片《截稿日》· 45 秒 · <a href="docs/images/story.mp4"><b>▶ 看带配乐的高清版</b></a>（建议开声音，有悲伤长号）</sub>
-</p>
+
+
+Uploading 稿时贴短片《截稿日》.mp4…
+
+
 
 > **第一幕 · 一个简单的问题**<br>
 > 导师端着茶：“Kristy 啊，ICML 什么时候截止？格式有要求吗？”
