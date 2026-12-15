@@ -8,7 +8,7 @@ let pw;
 try { pw = await import("playwright-core"); } catch { pw = await import("playwright"); }
 const { chromium } = pw;
 const URL = process.env.SHOT_URL ?? "http://localhost:4173";
-const OUT = "docs/images";
+const OUT = "docs/images/raw";
 const channel = process.env.PW_CHANNEL ?? (process.platform === "win32" ? "msedge" : undefined);
 mkdirSync(OUT, { recursive: true });
 
