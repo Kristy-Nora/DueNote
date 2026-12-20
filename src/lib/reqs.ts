@@ -19,11 +19,17 @@ const CACHE = "ccf.reqs.v1";
 
 // The conference feed and the CFP feed update independently. Match the edition,
 // never the submission year (e.g. SIGMOD 2028 accepts papers in 2027).
+/** Year of an edition label such as "ICML 2027", "AAAI-27", "OSDI '27" or "SC27"; undefined if none. */
+export function editionYear(edition: string): number | undefined {
+  const label = edition.split(/[（(]/)[0];
+  const match = label.match(/20\d{2}/) ?? label.match(/(?:[-'’]|^SC)(\d{2})$/);
+  return match ? Number(match[1] ? "20" + match[1] : match[0]) : undefined;
+}
+
 function matches(r: Requirement | undefined, year?: number) {
   if (!r || !year) return !!r;
-  const label = r.edition.split(/[（(]/)[0];
-  const match = label.match(/20\d{2}/) ?? label.match(/(?:[-'’]|^SC)(\d{2})$/);
-  return !match || Number(match[1] ? "20" + match[1] : match[0]) === Number(year);
+  const label = editionYear(r.edition);
+  return label === undefined || label === Number(year);
 }
 
 export function requirementsFor(confs: Conference[], latest: Reqs): Reqs {

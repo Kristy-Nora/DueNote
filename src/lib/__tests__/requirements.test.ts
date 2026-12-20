@@ -3,7 +3,7 @@ import reqs from "../../data/requirements.json";
 import snapshot from "../../data/snapshot.json";
 import type { ConfDoc, Requirement } from "../../types";
 import { toConferences } from "../data";
-import { requirementsFor } from "../reqs";
+import { editionYear, requirementsFor } from "../reqs";
 
 const all = reqs as Record<string, Requirement>;
 
@@ -37,6 +37,18 @@ describe("requirements.json", () => {
       expect(Array.isArray(r.requirements) && r.requirements.length > 0, name).toBe(true);
       expect(r.cfpUrl, name).toMatch(/^https?:\/\//);
     }
+  });
+
+  it("every edition label reads as a plausible year (not an edition number like CADE-31)", () => {
+    for (const [name, r] of Object.entries(all)) {
+      const year = editionYear(r.edition);
+      if (year !== undefined) expect(year, `${name}: ${r.edition}`).toBeGreaterThanOrEqual(2015);
+      if (year !== undefined) expect(year, `${name}: ${r.edition}`).toBeLessThanOrEqual(new Date().getFullYear() + 3);
+    }
+    expect(editionYear("AAAI-27")).toBe(2027);
+    expect(editionYear("NSDI '27（'28 尚未公布）")).toBe(2027);
+    expect(editionYear("SC27")).toBe(2027);
+    expect(editionYear("CADE 2027（第 31 届，与 FSCD 联合）")).toBe(2027);
   });
 
   it("covers every CCF-A and CCF-B conference in the bundled data", () => {
