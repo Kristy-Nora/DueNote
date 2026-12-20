@@ -190,6 +190,11 @@ video/                README 短片（Remotion 场景 + 合成配乐）
 ```
 </details>
 
+## 致谢
+
+- 感谢 **BoboSteve** 完成了 macOS 适配：修好了 Mac 上的开发启动、Dock 与菜单栏行为、窗口标题栏，新增了便签外观面板、书架固定筛选栏、Retina 下的便签尺寸修复和应用内签名更新，并写了一份详细的[维护手册](docs/MAINTENANCE.md)。DueNote 能在 Mac 上好好用，多亏了 BoboSteve。
+- 感谢 **ccfddl** 社区提供会议截稿数据（见上文「数据从哪来」）。
+
 ## <img src="docs/icons/license.svg" height="30" align="center"> License
 
 [MIT](LICENSE) © 2026 Gus
