@@ -2,8 +2,30 @@ import { describe, expect, it } from "vitest";
 import reqs from "../../data/requirements.json";
 import snapshot from "../../data/snapshot.json";
 import type { ConfDoc, Requirement } from "../../types";
+import { toConferences } from "../data";
+import { requirementsFor } from "../reqs";
 
 const all = reqs as Record<string, Requirement>;
+
+describe("conference edition matching", () => {
+  const conf = toConferences(snapshot as ConfDoc[]).find((c) => c.title === "SIGMOD")!;
+  it("pairs the Seoul edition with the 2028 CFP and 2027 first-round deadlines", () => {
+    expect(conf.edition).toMatchObject({ year: 2028, place: "Seoul, Korea", timezone: "AoE" });
+    expect(conf.milestones.slice(0, 2).map((m) => m.raw.slice(0, 10))).toEqual(["2027-01-10", "2027-01-17"]);
+    const stale = { ...all.SIGMOD, edition: "SIGMOD 2027", cfpUrl: "https://2027.sigmod.org/" };
+    expect(requirementsFor([conf], { SIGMOD: stale }).SIGMOD).toMatchObject({
+      edition: "SIGMOD 2028", cfpUrl: "https://2028.sigmod.org/calls/sigmod-research/",
+      submissionUrl: "https://cmt3.research.microsoft.com/SIGMOD2028",
+    });
+  });
+
+  it("never substitutes a different edition's CFP when the next edition appears", () => {
+    const next = { ...conf, edition: { year: 2029, id: "sigmod29" } };
+    expect(requirementsFor([next], all).SIGMOD).toBeUndefined();
+    const remote = { ...all.SIGMOD, edition: "SIGMOD 2029" };
+    expect(requirementsFor([next], { SIGMOD: remote }).SIGMOD).toBe(remote);
+  });
+});
 
 describe("requirements.json", () => {
   it("every entry has the required fields and a source link", () => {

@@ -329,8 +329,7 @@ export function Detail({
         ) : (
           <>
             <p className="muted small">
-              这个会议的投稿要求还没整理，先用一份通用清单。可以打开会议官网查看 CFP，或在
-              <code>src/data/requirements.json</code> 里补充。
+              暂无{ed?.year ? ` ${ed.year} 届` : "本届"}的投稿要求，以下为通用清单。请到会议官网核对本届 CFP。
             </p>
             <h4 className="checks-title">投稿检查清单</h4>
             <Checklist key={conf.key} req={req} checks={checks} onChecks={onChecks} />

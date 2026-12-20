@@ -1,12 +1,13 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Main window and desktop sticky note",
-  "windows": ["main", "widget"],
+  "description": "Main window, desktop sticky note and its appearance settings",
+  "windows": ["main", "widget", "appearance"],
   "permissions": [
     "core:default",
     "opener:default",
     "core:window:allow-show",
+    "core:window:allow-close",
     "core:window:allow-set-focus",
     "core:window:allow-set-size",
     "core:window:allow-set-position",

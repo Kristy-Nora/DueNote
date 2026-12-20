@@ -99,15 +99,20 @@ https://github.com/user-attachments/assets/7ede5ae3-89ef-498f-8798-8989e9bdb0bb
 
 液态玻璃、夜色、极光、抹茶、樱花……透明度、字号随便调，自带待办和一句话备忘。贴在桌面层，不挡任何窗口；关掉主窗口它还在，托盘右键「退出」才真正退出。
 
+点击便签上的齿轮即可调整外观，改动即时生效。点「恢复默认外观」会恢复液态玻璃、50% 浓度和 100% 字号，保留待办、备忘和显示开关。按 Esc 或关闭外观窗口即可收起设置。便签宽度不足时，倒计时会自动换行。
+
 ### <img src="docs/icons/light.svg" height="30" align="center"> 轻到几乎感觉不到
 
 - 安装包约 **2.3 MB**，只挂便利贴时内存约 **100 MB**（实测，Windows 11）；
-- 关掉主窗口会自动把内存还给系统，后台每 5 分钟再整理一次；
+- Windows 关闭主窗口后会释放主窗口内存，后台每 5 分钟再整理一次。
+- macOS 关闭主窗口或贴到桌面时会保留主窗口，点 Dock 图标或便签上的「打开主窗口」可回到原来的页面。
 - 断网也能用：内置离线数据，联网后自动同步最新截稿时间。
 
 ## <img src="docs/icons/download.svg" height="30" align="center"> 下载安装
 
-前往 **[Releases](https://github.com/Kristy-Nora/DueNote/releases)** 下载最新版本：
+首次安装或旧版没有更新入口时，请前往 **[Releases](https://github.com/Kristy-Nora/DueNote/releases)** 下载最新版本。
+
+DueNote 启动时和运行期间每 6 小时会检查一次新版本。看到 **NEW** 时，点开查看更新说明，再点「更新」。应用会自动下载、校验、保存数据，安装完成后重新启动。你也可以在「设置」中点「检查更新」，或在更新窗口中选择「手动下载」。
 
 | 系统 | 文件 | 说明 |
 | --- | --- | --- |
@@ -167,8 +172,6 @@ cd video && npm i && npm run music && npm run render   # 用 Remotion 重新渲�
 ```
 
 时区说明：截止时间按会议官网的时区换算成本地时间。`AoE`、`UTC±N` 是固定偏移；`PT`（太平洋时间）、`ET` 等按美国夏令时自动切换（例如 VLDB 的 “5:00 PM Pacific Time” 冬季是 UTC-8，夏季是 UTC-7）。
-
-推送 `v*` 标签（如 `git tag v0.1.0 && git push --tags`）后，GitHub Actions 会自动构建 Windows 和 macOS 安装包，并直接发布到 Releases 页面。
 
 <details>
 <summary>项目结构</summary>

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import "./App.css";
 import type { CheckState, Conference, TargetStatus } from "./types";
-import { fetchReqs, loadReqs } from "./lib/reqs";
+import { fetchReqs, loadReqs, requirementsFor } from "./lib/reqs";
 import { AGENT_FILTER, AGENT_PRESET, RANKS, TOPICS, hasTbd, nextDeadline, parseYaml, toConferences } from "./lib/data";
 import { fetchRemote, isStringArray, isStringRecord, isTauri, loadLocalData, saveCache } from "./lib/store";
 import { getState, setState } from "./lib/persist";
@@ -14,6 +14,7 @@ import { BookCard } from "./components/BookCard";
 import { Shelf } from "./components/Shelf";
 import { Legend } from "./components/Legend";
 import { Settings } from "./components/Settings";
+import { useUpdates } from "./components/Updates";
 import { Detail, clampDetailWidth } from "./components/Detail";
 import { StarIcon } from "./components/StarIcon";
 
@@ -51,6 +52,7 @@ function boot() {
 const initial = boot();
 
 export default function App() {
+  const updates = useUpdates();
   // Shelves only need minute precision; cards that show seconds run their own clock.
   const minute = Math.floor(useNow(30_000) / 60_000) * 60_000;
 
@@ -90,7 +92,8 @@ export default function App() {
   useEffect(() => setState("cat", cat), [cat]);
   useEffect(() => setState("agentOnly", agentOnly), [agentOnly]);
 
-  const [reqs, setReqs] = useState(loadReqs);
+  const [allReqs, setReqs] = useState(loadReqs);
+  const reqs = useMemo(() => requirementsFor(confs, allReqs), [confs, allReqs]);
   const [toast, setToast] = useState<{ ok: boolean; text: string } | null>(null);
   useEffect(() => {
     if (!toast) return;
@@ -272,6 +275,7 @@ export default function App() {
             <div className="brand-name">稿时贴</div>
             <div className="brand-sub">DueNote</div>
           </div>
+          {updates.badge}
         </div>
         <button className={`nav${page === "shelf" ? " on" : ""}`} onClick={() => setPage("shelf")} title="书架">
           <span className="nav-ico">▤</span>书架<span className="nav-count">{visible.length}</span>
@@ -350,8 +354,9 @@ export default function App() {
           </div>
         )}
 
-        {page === "settings" && <Settings s={settings} onChange={setSettings} />}
+        {page === "settings" && <Settings s={settings} onChange={setSettings}>{updates.settings}</Settings>}
       </main>
+      {updates.dialog}
 
       {toast && (
         <div className={`toast${toast.ok ? "" : " bad"}`} role="status" onClick={() => setToast(null)}>
@@ -362,6 +367,7 @@ export default function App() {
       {sel && <div className="scrim" onClick={() => setSelected(null)} />}
       {sel && (
         <Detail
+          key={sel.key}
           conf={sel}
           req={reqs[sel.title]}
           settings={settings}

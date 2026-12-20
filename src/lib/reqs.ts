@@ -1,6 +1,6 @@
 import { invoke } from "@tauri-apps/api/core";
 import bundled from "../data/requirements.json";
-import type { Requirement } from "../types";
+import type { Conference, Requirement } from "../types";
 import { loadJSON, saveJSON } from "./store";
 
 /**
@@ -16,6 +16,25 @@ export const REQ_URLS: string[] = [
 
 export type Reqs = Record<string, Requirement>;
 const CACHE = "ccf.reqs.v1";
+
+// The conference feed and the CFP feed update independently. Match the edition,
+// never the submission year (e.g. SIGMOD 2028 accepts papers in 2027).
+function matches(r: Requirement | undefined, year?: number) {
+  if (!r || !year) return !!r;
+  const label = r.edition.split(/[（(]/)[0];
+  const match = label.match(/20\d{2}/) ?? label.match(/(?:[-'’]|^SC)(\d{2})$/);
+  return !match || Number(match[1] ? "20" + match[1] : match[0]) === Number(year);
+}
+
+export function requirementsFor(confs: Conference[], latest: Reqs): Reqs {
+  const result: Reqs = {};
+  const local: Reqs = bundled;
+  for (const { title, edition } of confs) {
+    const req = [latest[title], local[title]].find((r) => matches(r, edition?.year));
+    if (req) result[title] = req;
+  }
+  return result;
+}
 
 const isReq = (v: unknown): v is Requirement => {
   const r = v as Requirement;

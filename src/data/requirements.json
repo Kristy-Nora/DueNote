@@ -1163,21 +1163,21 @@
     "verifiedAt": "2026-12-15"
   },
   "SIGMOD": {
-    "edition": "SIGMOD 2027",
+    "edition": "SIGMOD 2028",
     "format": "ACM acmart sigconf 双栏（录用后转 PACMMOD 格式）",
     "templateUrl": "https://www.acm.org/publications/proceedings-template",
     "pageLimit": "正文 12 页（参考文献不限）；附录为单独 PDF，审稿人可不读",
     "anonymity": "双盲",
     "system": "CMT",
-    "submissionUrl": "https://cmt3.research.microsoft.com/SIGMOD2027",
+    "submissionUrl": "https://cmt3.research.microsoft.com/SIGMOD2028",
     "requirements": [
-      "每年 4 轮：全文 1/17、4/17、7/17、10/17（AoE），摘要与 COI 提前一周",
-      "每位作者最多 10 篇；被拒稿件须等 1 年再投",
-      "所有作者须有 CMT 账号和 ORCID",
-      "设 author feedback；录用后可能需修改并附 ≤4 页修改说明"
+      "2027 年 1、4、7、10 月各一轮，10 日交摘要及利益冲突声明，17 日交全文（AoE）",
+      "每位作者每轮最多投稿 3 篇，本届合计最多 10 篇",
+      "交摘要前，所有作者须验证 CMT 账号并提供 ORCID，至少一人使用机构邮箱",
+      "双盲 PDF 不超过 10 MB，采用 Letter 纸张和 ACM 双栏模板"
     ],
-    "cfpUrl": "https://2027.sigmod.org/calls_papers_sigmod_research.shtml",
-    "verifiedAt": "2026-12-15"
+    "cfpUrl": "https://2028.sigmod.org/calls/sigmod-research/",
+    "verifiedAt": "2026-12-19"
   },
   "VLDB": {
     "edition": "VLDB 2027（PVLDB Vol. 20）",

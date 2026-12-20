@@ -12,6 +12,8 @@ jobs:
       contents: write
     strategy:
       fail-fast: false
+      # Both runners merge their platforms into the same latest.json.
+      max-parallel: 1
       matrix:
         include:
           - platform: windows-latest
@@ -33,11 +35,44 @@ jobs:
           workspaces: src-tauri
       - run: npm ci
       - run: npm test
+      - name: Configure updater signing for this build
+        env:
+          TAURI_SIGNING_PUBLIC_KEY: ${{ vars.TAURI_SIGNING_PUBLIC_KEY }}
+          HAS_SIGNING_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY != '' }}
+        run: node scripts/configure-updater.mjs
       - uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
           tagName: ${{ github.ref_name }}
           releaseName: "DueNote ${{ github.ref_name }}"
-          releaseDraft: false
+          releaseDraft: true
+          includeUpdaterJson: ${{ vars.TAURI_SIGNING_PUBLIC_KEY != '' }}
+          updaterJsonPreferNsis: true
           args: ${{ matrix.args }}
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - name: Verify the update manifest before announcing the release
+        if: vars.TAURI_SIGNING_PUBLIC_KEY != ''
+        run: |
+          gh release download "$TAG" --pattern latest.json
+          node -e '
+            const { version, platforms } = require("./latest.json");
+            if ("v" + version !== process.env.TAG) throw Error("Update tag mismatch");
+            for (const target of ["darwin-aarch64", "darwin-x86_64", "windows-x86_64"]) {
+              const entry = platforms[target];
+              if (!entry?.signature || !entry.url) throw Error("Missing update for " + target);
+            }
+          '
+      - run: gh release edit "$TAG" --draft=false

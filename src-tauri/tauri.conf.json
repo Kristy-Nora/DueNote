@@ -13,6 +13,7 @@
     "windows": [
       {
         "title": "稿时贴",
+        "hiddenTitle": true,
         "width": 1180,
         "height": 780,
         "minWidth": 360,
@@ -27,6 +28,14 @@
       "csp": null
     },
     "macOSPrivateApi": true
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "",
+      "requireSignedVersion": true,
+      "endpoints": ["https://github.com/Kristy-Nora/DueNote/releases/latest/download/latest.json"],
+      "windows": { "installMode": "passive" }
+    }
   },
   "bundle": {
     "active": true,

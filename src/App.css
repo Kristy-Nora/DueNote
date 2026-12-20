@@ -476,3 +476,30 @@ select.pill option { color: #111; }
 .detail.wide .req { grid-template-columns: 96px 1fr; }
 .detail.wide .sugs { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 .detail.wide .countdown-big { font-size: 36px; }
+
+/* Software updates */
+.brand { position: relative; }
+.update-badge {
+  margin-left: auto; padding: 3px 6px; border: 0; border-radius: 6px;
+  background: #c93430; color: white; font-size: 11px; font-weight: 750; cursor: pointer;
+}
+.update-badge:hover { background: #aa2622; }
+@media (max-width: 900px) {
+  .update-badge { position: absolute; top: -8px; right: -6px; font-size: 10px; }
+}
+.update-settings { display: flex; align-items: center; gap: 10px; padding-block: 18px; flex-wrap: wrap; }
+.update-settings > div { margin-right: auto; }
+.update-settings .muted { margin-top: 5px; }
+.release-dialog {
+  width: min(430px, 90vw); padding: 24px; color: var(--text); background: var(--panel);
+  border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-hover);
+}
+.release-dialog::backdrop { background: rgba(10, 14, 24, .45); }
+.release-dialog h2 { margin: 0; }
+.release-notes { margin: 20px 0; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 46vh; overflow-y: auto; line-height: 1.65; }
+.release-status { margin: 0 0 16px; line-height: 1.6; }
+.release-status progress { display: block; width: 100%; margin-top: 6px; accent-color: var(--accent); }
+.release-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.release-actions a { margin-right: auto; }
+.release-actions .download { color: var(--panel); background: var(--accent); border-color: transparent; }
+.release-actions .btn:disabled { opacity: .6; cursor: default; }

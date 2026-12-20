@@ -13,12 +13,12 @@ button, input, textarea { font: inherit; color: inherit; }
  */
 .w, .w-swatch {
   --ink: #fff; --soft: rgba(255, 255, 255, 0.72); --line: rgba(255, 255, 255, 0.28); --mix: #fff;
-  --glow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 0 8px rgba(0, 0, 0, 0.12);
+  --glow: 0 1px 2px rgba(0, 0, 0, 0.8), 0 0 6px rgba(0, 0, 0, 0.45);
   --body: linear-gradient(160deg,
-    rgba(200, 203, 210, calc(0.3 + var(--a) * 0.3)) 0%,
-    rgba(96, 100, 112, calc(0.4 + var(--a) * 0.4)) 100%);
+    rgba(54, 60, 76, calc(0.53 + var(--a) * 0.34)) 0%,
+    rgba(33, 38, 52, calc(0.55 + var(--a) * 0.38)) 100%);
   --rim: linear-gradient(140deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.2) 30%, rgba(255, 255, 255, 0.05) 55%, rgba(255, 255, 255, 0.25) 80%, rgba(255, 255, 255, 0.8));
-  --sheen: radial-gradient(120% 60% at 15% -10%, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 60%);
+  --sheen: radial-gradient(120% 60% at 15% -10%, rgba(255, 255, 255, 0.23), rgba(255, 255, 255, 0) 60%);
   --edge: inset 0 0 14px rgba(255, 255, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.6);
   --shadow: 0 10px 28px rgba(0, 0, 0, 0.22), 0 2px 6px rgba(0, 0, 0, 0.14);
 }
@@ -59,7 +59,7 @@ button, input, textarea { font: inherit; color: inherit; }
   --edge: inset 0 -2px 0 rgba(160, 120, 20, 0.12); --shadow: 0 6px 16px rgba(80, 60, 0, 0.22), 0 1px 2px rgba(80, 60, 0, 0.18);
 }
 .p-clear {
-  --glow: 0 1px 3px rgba(0, 0, 0, 0.75), 0 0 10px rgba(0, 0, 0, 0.4);
+  --glow: 0 1px 2px #000, 0 0 4px #000, 0 0 10px rgba(0, 0, 0, 0.6);
   --line: rgba(255, 255, 255, calc(0.15 + var(--a) * 0.35));
   --body: linear-gradient(rgba(10, 12, 18, calc(var(--a) * 0.4)), rgba(10, 12, 18, calc(var(--a) * 0.4)));
   --rim: none; --sheen: none; --edge: none; --shadow: none;
@@ -111,13 +111,22 @@ button, input, textarea { font: inherit; color: inherit; }
   -webkit-mask-image: linear-gradient(#000 calc(100% - 14px), transparent);
 }
 .w-list, .w-todos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
-.w-row { display: flex; align-items: center; gap: 7px; padding: 3px 0; white-space: nowrap; }
-.w-row.dim { opacity: 0.45; }
-.w-bar { width: 4px; align-self: stretch; min-height: 1.2em; border-radius: 3px; background: color-mix(in srgb, var(--c) 80%, #fff); flex: none; box-shadow: 0 0 6px var(--c); }
-.w-name { font-weight: 700; font-size: 1.05em; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+/* Keep the name and badge together. Wrap the clock before sacrificing the name. */
+.w-list { container-type: inline-size; }
+.w-row {
+  position: relative; display: flex; flex-wrap: wrap; align-items: center;
+  gap: 3px 7px; padding: 3px 0 3px 11px;
+}
+.w-row.dim { opacity: 0.65; }
+.w-bar {
+  position: absolute; left: 0; top: 3px; bottom: 3px; width: 4px; border-radius: 3px;
+  background: color-mix(in srgb, var(--c) 80%, #fff); box-shadow: 0 0 6px var(--c);
+}
+.w-meta { display: flex; max-width: 100%; flex-wrap: wrap; gap: 2px 5px; align-items: center; }
+.w-name { font-weight: 700; font-size: 1.05em; overflow-wrap: anywhere; }
 .w-st { font-size: 0.72em; padding: 1px 7px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 16%, transparent); flex: none; text-shadow: none; }
-.w-st.st-submitted { background: rgba(16, 185, 129, 0.4); }
-.w-st.st-rebuttal { background: rgba(59, 130, 246, 0.42); }
+.w-st.st-submitted { background: #11654e; color: #effff8; }
+.w-st.st-rebuttal { background: #284d9a; color: #f1f6ff; }
 .w-st.st-accepted { background: linear-gradient(135deg, rgba(242, 207, 107, 0.85), rgba(184, 134, 11, 0.85)); color: #3b2a00; }
 /* Small 摘 / 全 / 辩 / 果 mark next to the countdown: which deadline the number means. */
 .w-kind {
@@ -126,7 +135,7 @@ button, input, textarea { font: inherit; color: inherit; }
   color: var(--ink); background: color-mix(in srgb, var(--c) 45%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 70%, transparent);
 }
 .w-row.hero .w-kind { vertical-align: 0.35em; }
-.w-count { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--c); font-weight: 650; flex: none; }
+.w-count { margin-left: auto; white-space: nowrap; font-size: min(1em, 7.6cqi); font-variant-numeric: tabular-nums; color: var(--c); font-weight: 650; flex: none; }
 /* Countdown colours are blended toward the text colour so they stay readable on every look. */
 .w-count { color: color-mix(in srgb, var(--c) 55%, var(--mix)); }
 .w-count b { font-size: 1.3em; }
@@ -136,12 +145,13 @@ button, input, textarea { font: inherit; color: inherit; }
 
 /* The nearest deadline gets a larger "hero" line so the note works as a reminder at a glance. */
 .w-row.hero {
-  padding: 7px 9px 8px; margin: 0 -4px 2px; border-radius: 14px;
+  padding: 7px 7px 8px 17px; margin: 0 0 2px; border-radius: 14px;
   background: color-mix(in srgb, var(--ink) 12%, transparent);
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--mix) 30%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent);
 }
+.w-row.hero .w-bar { left: 7px; top: 7px; bottom: 8px; }
 .w-row.hero .w-name { font-size: 1.15em; }
-.w-row.hero .w-count b { font-size: 1.75em; letter-spacing: -0.5px; }
+.w-row.hero .w-count b { font-size: 1.65em; letter-spacing: -0.5px; }
 .p-clear .w-row.hero { background: rgba(0, 0, 0, 0.22); }
 
 /* Todos */
@@ -170,7 +180,7 @@ button, input, textarea { font: inherit; color: inherit; }
 
 /* Memo */
 .w-memo {
-  flex: none; height: calc(3.2em * var(--fs)); min-height: 2.6em; resize: none; border: none; outline: none;
+  flex: none; height: min(3.2em, 28vh); resize: none; border: none; outline: none;
   background: transparent; border-top: 1px dashed var(--line); padding: 6px 2px 0; line-height: 1.5;
   font-size: 1.08em; font-weight: 600; color: var(--ink); user-select: text;
 }
@@ -186,40 +196,50 @@ button, input, textarea { font: inherit; color: inherit; }
 .w:hover ::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--ink) 25%, transparent); }
 .w ::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--ink) 45%, transparent); }
 
-/* Appearance panel: a frosted sheet over the note. */
+/* Separate appearance window. The note itself is the live preview. */
 .w-panel {
-  position: absolute; inset: 30px 6px 6px; z-index: 5; border-radius: 16px; padding: 10px 12px 12px;
-  background: rgba(252, 252, 254, 0.97); color: #1b1f29; text-shadow: none; font-size: 12px;
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.25), inset 0 1px 0 #fff, 0 0 0 1px rgba(15, 23, 42, 0.06);
-  display: flex; flex-direction: column; gap: 8px; overflow-y: auto;
+  color-scheme: light dark; --selection: #076ad9; --group: #fff; --rule: #dcdde2;
+  height: 100%; overflow-y: auto; background: #f4f4f6; color: #202126;
+  padding: 12px 18px; font: 13px -apple-system, "Segoe UI", sans-serif;
+  user-select: none;
 }
-.w-panel-head { display: flex; align-items: center; font-weight: 700; font-size: 13px; }
-.w-x { margin-left: auto; width: 24px; height: 24px; border: none; border-radius: 50%; background: #111827; color: #fff; cursor: pointer; font-size: 12px; }
-.w-label { font-size: 11px; color: #6b7280; letter-spacing: 1px; }
-.w-presets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 6px; }
+@media (prefers-color-scheme: dark) {
+  .w-panel { --selection: #58aaff; --group: #303136; --rule: #45474e; background: #222327; color: #f3f4f7; }
+}
+.w-panel-head { display: flex; align-items: center; font-weight: 600; font-size: 14px; margin-bottom: 14px; }
+.w-reset { margin-left: auto; border: 1px solid var(--rule); border-radius: 7px; padding: 5px 10px; background: var(--group); color: var(--selection); cursor: pointer; font-size: 12px; }
+.w-reset:hover { border-color: var(--selection); }
+.w-presets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 10px; }
 .w-chip {
-  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0; cursor: pointer;
-  border: none; background: none; font-size: 11px; color: #374151; white-space: nowrap;
+  display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 0; cursor: pointer;
+  border: none; background: none; font-size: 11px; white-space: nowrap;
 }
 .w-swatch {
-  --a: 0.55; width: 100%; height: 34px; border-radius: 10px; display: grid; place-items: center;
+  --a: 0.55; width: 100%; height: 36px; border-radius: 10px; display: grid; place-items: center;
   background: var(--body), linear-gradient(135deg, #3b4252, #8b95a7 50%, #e5d3b3);
   color: var(--ink); text-shadow: var(--glow); box-shadow: var(--edge), 0 1px 3px rgba(0, 0, 0, 0.15);
   outline: 2px solid transparent; outline-offset: 2px; transition: outline-color 0.15s;
 }
 .w-swatch b { font-size: 12px; font-weight: 700; font-style: normal; }
 .w-swatch.p-paper { background: var(--body); }
-.w-chip.on .w-swatch { outline-color: #111827; }
-.w-chip.on { color: #111827; font-weight: 600; }
+.w-chip:hover .w-swatch { outline-color: var(--rule); }
+.w-chip[aria-pressed=true] .w-swatch { outline-color: var(--selection); }
+.w-chip[aria-pressed=true] { color: var(--selection); font-weight: 600; }
+.w-controls { margin-top: 14px; padding: 0 12px; border: 1px solid var(--rule); background: var(--group); border-radius: 12px; }
+.w-controls label { height: 32px; }
+.w-controls label + label { border-top: 1px solid var(--rule); }
+.w-range output { width: 3.2em; text-align: right; font-variant-numeric: tabular-nums; font-size: 12px; }
+.w-retry { cursor: pointer; background: none; border: none; }
+.w-switch input:focus-visible + i { outline: 2px solid var(--selection); outline-offset: 2px; }
 .w-range, .w-switch { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
-.w-range span, .w-switch span { width: 3em; color: #374151; }
-.w-range input { flex: 1; min-width: 0; accent-color: #111827; }
+.w-range span, .w-switch span { width: 3em; }
+.w-range input { flex: 1; min-width: 0; accent-color: var(--selection); }
 .w-switch { cursor: pointer; }
 .w-switch span { width: auto; }
 .w-switch input { position: absolute; opacity: 0; pointer-events: none; }
 .w-switch i { margin-left: auto; width: 32px; height: 18px; border-radius: 999px; background: #d1d5db; position: relative; transition: background 0.15s; }
 .w-switch i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); transition: transform 0.15s; }
-.w-switch input:checked + i { background: #10b981; }
+.w-switch input:checked + i { background: #0877dd; }
 .w-switch input:checked + i::after { transform: translateX(14px); }
 
 .w-grip {
@@ -230,4 +250,8 @@ button, input, textarea { font: inherit; color: inherit; }
 .w:hover .w-grip { opacity: 0.8; }
 
 @media (max-height: 190px) { .w-memo { display: none; } }
-@media (max-width: 240px) { .w-st { display: none; } }
+@media (max-width: 220px) {
+  .w { padding-inline: 9px; }
+  .w-st { padding-inline: 5px; }
+  .w-row.hero .w-count b { font-size: 1.45em; }
+}

@@ -1,3 +1,6 @@
+mod appearance;
+mod updates;
+
 use futures::stream::{self, StreamExt};
 use std::fs;
 use std::io::Write;
@@ -229,6 +232,7 @@ fn idle_trimmer(app: &AppHandle) {
 
 const MAIN: &str = "main";
 const WIDGET: &str = "widget";
+const APPEARANCE: &str = "appearance";
 
 /// Run window work off the main thread: building a webview window from a synchronous
 /// handler on the main thread deadlocks on Windows (the whole app freezes).
@@ -257,6 +261,10 @@ fn show_main(app: &AppHandle) {
 fn reveal_later(w: tauri::WebviewWindow) {
     std::thread::spawn(move || {
         std::thread::sleep(Duration::from_secs(4));
+        // On macOS the user may already have hidden the live window during startup.
+        if cfg!(target_os = "macos") && SPLASH_PLAYED.load(Ordering::SeqCst) {
+            return;
+        }
         if !w.is_visible().unwrap_or(true) {
             let _ = w.show();
             let _ = w.set_focus();
@@ -287,6 +295,7 @@ fn open_widget_window(app: &AppHandle) -> Result<(), String> {
     }
     let w = WebviewWindowBuilder::new(app, WIDGET, WebviewUrl::App("widget.html".into()))
         .title("稿时贴")
+        .accept_first_mouse(true)
         .decorations(false)
         .transparent(true)
         .shadow(false)
@@ -310,18 +319,68 @@ fn open_widget_window(app: &AppHandle) -> Result<(), String> {
     Ok(())
 }
 
-/// Put the sticky note on the desktop. With `hide_main`, the main window is closed
-/// (not just hidden) so its webview stops using memory; the tray brings it back.
+/// Keep the main webview warm on macOS so Dock and widget clicks can reveal it immediately.
 #[tauri::command]
 async fn open_widget(app: AppHandle, hide_main: bool) -> Result<(), String> {
     open_widget_window(&app)?;
     if hide_main {
         if let Some(m) = app.get_webview_window(MAIN) {
-            let _ = m.close();
-            trim_soon();
+            #[cfg(target_os = "macos")]
+            m.hide().map_err(|e| e.to_string())?;
+            #[cfg(not(target_os = "macos"))]
+            {
+                let _ = m.close();
+                trim_soon();
+            }
         }
     }
     Ok(())
+}
+
+/// Measure the panel at the note's scale, even if it was created on another monitor.
+fn place_appearance(note: &tauri::WebviewWindow, panel: &tauri::WebviewWindow) -> tauri::Result<()> {
+    let Some(monitor) = note.current_monitor()? else {
+        return panel.center();
+    };
+    let scale = monitor.scale_factor();
+    let size = panel.outer_size()?.to_logical::<f64>(panel.scale_factor()?).to_physical(scale);
+    let note_rect = tauri::PhysicalRect {
+        position: note.outer_position()?,
+        size: note.outer_size()?,
+    };
+    panel.set_position(appearance::position(
+        monitor.work_area(), note_rect, size, (10.0 * scale).round() as i32,
+    ))
+}
+
+#[tauri::command]
+async fn open_appearance(app: AppHandle) -> Result<(), String> {
+    let note = app.get_webview_window(WIDGET).ok_or("note closed")?;
+    let panel = match app.get_webview_window(APPEARANCE) {
+        Some(panel) => panel,
+        None => {
+            let builder = WebviewWindowBuilder::new(&app, APPEARANCE, WebviewUrl::App("widget.html".into()))
+                .title("便签外观")
+                .inner_size(344.0, 480.0)
+                .resizable(false)
+                .maximizable(false)
+                .skip_taskbar(true)
+                .visible(false);
+            #[cfg(target_os = "macos")]
+            let builder = builder.hidden_title(true);
+            builder.build().map_err(|e| e.to_string())?
+        }
+    };
+    if place_appearance(&note, &panel).is_err() {
+        let _ = panel.center();
+    }
+    #[cfg(target_os = "macos")]
+    {
+        let _ = note.set_always_on_bottom(false);
+        let _ = note.set_focus();
+    }
+    let _ = panel.unminimize();
+    panel.show().and_then(|_| panel.set_focus()).map_err(|e| e.to_string())
 }
 
 /// The opening animation plays once per run of the app. Reopening the main window later (from the
@@ -405,6 +464,7 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_single_instance::init(|app, _, _| later(app, show_main)))
         .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .setup(|app| {
             setup_tray(app.handle())?;
             idle_trimmer(app.handle());
@@ -413,15 +473,38 @@ pub fn run() {
             }
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![fetch_ccfddl, fetch_json, open_widget, show_main_window, close_widget, load_state, save_state, trim_memory, take_splash])
+        .invoke_handler(tauri::generate_handler![
+            fetch_ccfddl, fetch_json, open_widget, open_appearance, show_main_window, close_widget,
+            load_state, save_state, trim_memory, take_splash, updates::install_update
+        ])
         .build(tauri::generate_context!())
         .expect("error while building tauri application")
         // Closing windows never quits: the app stays in the tray until "退出" is chosen there.
         .run(|app, e| match e {
             tauri::RunEvent::ExitRequested { code: None, api, .. } => api.prevent_exit(),
-            // A window just went away: give its memory back instead of holding on to it.
-            tauri::RunEvent::WindowEvent { event: tauri::WindowEvent::Destroyed, .. } => {
-                let _ = app;
+            #[cfg(target_os = "macos")]
+            tauri::RunEvent::WindowEvent {
+                label, event: tauri::WindowEvent::CloseRequested { api, .. }, ..
+            } if label == MAIN => {
+                if let Some(w) = app.get_webview_window(MAIN) {
+                    api.prevent_close();
+                    let _ = w.hide();
+                }
+            }
+            tauri::RunEvent::WindowEvent { label, event: tauri::WindowEvent::Destroyed, .. } => {
+                if label == WIDGET {
+                    later(app, |a| {
+                        if let Some(panel) = a.get_webview_window(APPEARANCE) {
+                            let _ = panel.close();
+                        }
+                    });
+                }
+                #[cfg(target_os = "macos")]
+                if label == APPEARANCE {
+                    if let Some(w) = app.get_webview_window(WIDGET) {
+                        let _ = w.set_always_on_bottom(true);
+                    }
+                }
                 trim_soon();
             }
             // macOS: clicking the Dock icon brings the main window back, even after it was closed.
