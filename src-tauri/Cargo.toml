@@ -1,6 +1,6 @@
 [package]
 name = "duenote"
-version = "0.2.0"
+version = "0.2.1"
 description = "CCF conference submission deadline countdown"
 authors = ["Gus"]
 edition = "2024"
