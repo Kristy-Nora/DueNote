@@ -42,7 +42,7 @@
 }
 
 * { box-sizing: border-box; }
-html, body, #root { margin: 0; height: 100%; }
+html, body, #root { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; }
 body { background: var(--bg); }
 button, input, select, textarea { font: inherit; color: inherit; }
 a { color: var(--accent); text-decoration: none; cursor: pointer; }
@@ -53,7 +53,7 @@ a:hover { text-decoration: underline; }
 code { font-size: 12px; background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; }
 
 /* ---------- shell ---------- */
-.app { display: grid; grid-template-columns: 200px 1fr; height: 100%; }
+.app { display: grid; grid-template-columns: 200px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); height: 100%; overflow: hidden; }
 .sidebar {
   background: var(--side); padding: 20px 14px; display: flex; flex-direction: column; gap: 4px;
   border-right: 1px solid var(--line);
@@ -84,7 +84,8 @@ code { font-size: 12px; background: var(--accent-soft); padding: 1px 5px; border
 .sync.s-syncing i { background: var(--accent); animation: pulse 1s infinite; }
 @keyframes pulse { 50% { opacity: 0.3; } }
 
-.main { overflow-y: auto; }
+.main, .shelf-results, .detail, .release-dialog, .release-notes { overscroll-behavior: none; }
+.main { min-width: 0; min-height: 0; overflow-y: auto; }
 .page { max-width: 1280px; margin: 0 auto; padding: 28px 36px 48px; }
 .page-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
 h1 { font-size: 24px; margin: 0; letter-spacing: 0.5px; }
@@ -122,6 +123,13 @@ select.pill option { color: #111; }
 .legend-item i { width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
 
 /* ---------- shelf ---------- */
+/* Keep the whole toolbar outside the scroll area, including when its filters wrap. */
+.main-shelf { display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; }
+.page.shelf-tools { width: 100%; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.shelf-tools .legend { margin-bottom: 0; }
+.shelf-results { min-width: 0; overflow: hidden auto; }
+.shelf-results:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.shelf-results .page { display: flow-root; padding-block: 0; }
 .shelf { margin-top: 26px; }
 .shelf-label { display: flex; align-items: baseline; gap: 10px; font-size: 16px; font-weight: 600; margin-bottom: 14px; }
 .shelf-hint { font-size: 12px; font-weight: 400; color: var(--muted); }
@@ -276,13 +284,13 @@ select.pill option { color: #111; }
 .note:focus { border-color: var(--accent); }
 
 /* ---------- crash page ---------- */
-.crash { max-width: 560px; margin: 12vh auto; padding: 0 24px; line-height: 1.7; }
+.crash { max-width: 560px; height: 100%; margin: auto; padding: 12vh 24px; overflow-y: auto; overscroll-behavior: none; line-height: 1.7; }
 .crash pre { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; white-space: pre-wrap; font-size: 12px; color: var(--muted); }
 .crash-actions { display: flex; gap: 10px; }
 
 /* ---------- narrow windows: sidebar becomes an icon rail ---------- */
 @media (max-width: 900px) {
-  .app { grid-template-columns: 64px 1fr; }
+  .app { grid-template-columns: 64px minmax(0, 1fr); }
   .sidebar { padding: 16px 8px; align-items: center; }
   .brand { padding: 0 0 16px; }
   .brand > div { display: none; }
@@ -295,6 +303,12 @@ select.pill option { color: #111; }
 }
 @media (max-width: 520px) {
   .page-head { flex-direction: column; align-items: flex-start; }
+  .page.shelf-tools { padding-block: 14px 10px; }
+  .shelf-tools .page-head { gap: 8px; margin-bottom: 10px; }
+  .shelf-tools .filters { width: 100%; gap: 6px 4px; }
+  .shelf-tools .search { width: 100%; }
+  .shelf-tools .pill { flex: 1 0 auto; padding: 6px 4px; font-size: 12px; white-space: nowrap; }
+  .shelf-tools .legend { gap: 4px 12px; font-size: 12px; }
   .shelf-items { padding: 0 8px; }
 }
 
@@ -476,3 +490,30 @@ select.pill option { color: #111; }
 .detail.wide .req { grid-template-columns: 96px 1fr; }
 .detail.wide .sugs { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 .detail.wide .countdown-big { font-size: 36px; }
+
+/* Software updates */
+.brand { position: relative; }
+.update-badge {
+  margin-left: auto; padding: 3px 6px; border: 0; border-radius: 6px;
+  background: #c93430; color: white; font-size: 11px; font-weight: 750; cursor: pointer;
+}
+.update-badge:hover { background: #aa2622; }
+@media (max-width: 900px) {
+  .update-badge { position: absolute; top: -8px; right: -6px; font-size: 10px; }
+}
+.update-settings { display: flex; align-items: center; gap: 10px; padding-block: 18px; flex-wrap: wrap; }
+.update-settings > div { margin-right: auto; }
+.update-settings .muted { margin-top: 5px; }
+.release-dialog {
+  width: min(430px, 90vw); padding: 24px; color: var(--text); background: var(--panel);
+  border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-hover);
+}
+.release-dialog::backdrop { background: rgba(10, 14, 24, .45); }
+.release-dialog h2 { margin: 0; }
+.release-notes { margin: 20px 0; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 46vh; overflow-y: auto; line-height: 1.65; }
+.release-status { margin: 0 0 16px; line-height: 1.6; }
+.release-status progress { display: block; width: 100%; margin-top: 6px; accent-color: var(--accent); }
+.release-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.release-actions a { margin-right: auto; }
+.release-actions .download { color: var(--panel); background: var(--accent); border-color: transparent; }
+.release-actions .btn:disabled { opacity: .6; cursor: default; }

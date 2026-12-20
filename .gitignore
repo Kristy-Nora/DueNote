@@ -38,6 +38,7 @@ v11parts/
 
 # secrets and local shortcuts
 .env*
+*.key
 *.lnk
 
 # raw README screenshots (scripts/readme-shots.mjs); framed copies live in docs/images

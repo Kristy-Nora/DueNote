@@ -8,42 +8,14 @@ import { colorOf, levelOf, sanitizeSettings } from "../lib/settings";
 import { splitMs } from "../lib/time";
 import { KIND_MARK, STATUS_LABEL, type WidgetItem } from "../lib/widget";
 import { useNow } from "../hooks";
+import { loadPrefs, type Prefs, type AppearanceChange } from "./Appearance";
 
-type Preset = "glass" | "light" | "night" | "aurora" | "sunset" | "ocean" | "matcha" | "sakura" | "grape" | "paper" | "clear";
-interface Prefs { preset: Preset; opacity: number; scale: number; seconds: boolean; memo: string; showTodos: boolean; showMemo: boolean }
 interface Geom { x: number; y: number; w: number; h: number }
 interface Todo { id: string; text: string; done: boolean }
 
-/** Looks for the note. Every one keeps text readable: light text on darker glass, dark text on light glass. */
-const PRESETS: [Preset, string][] = [
-  ["glass", "液态玻璃"], ["light", "浅色玻璃"], ["night", "夜色玻璃"],
-  ["aurora", "极光"], ["sunset", "日落"], ["ocean", "海盐"],
-  ["matcha", "抹茶"], ["sakura", "樱花"], ["grape", "葡萄"],
-  ["paper", "便签纸"], ["clear", "极简"],
-];
 /** Running papers first, then accepted ones, then the ones that are over. */
 const GROUP: Record<string, number> = { accepted: 1, rejected: 2, dropped: 2 };
 const KIND_TITLE: Record<string, string> = { abstract: "摘要截止", full: "全文截止", rebuttal: "Rebuttal 截止", decision: "录用通知" };
-const OLD_PRESET: Record<string, Preset> = { frost: "glass", smoke: "night" };
-const DEFAULT_PREFS: Prefs = { preset: "glass", opacity: 0.5, scale: 1, seconds: true, memo: "", showTodos: true, showMemo: true };
-const clamp = (v: unknown, lo: number, hi: number, d: number) => {
-  const n = Number(v);
-  return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : d;
-};
-
-function loadPrefs(): Prefs {
-  const r = getState<Partial<Prefs>>("prefs", {});
-  return {
-    preset: PRESETS.some(([p]) => p === r.preset) ? (r.preset as Preset) : OLD_PRESET[String(r.preset)] ?? DEFAULT_PREFS.preset,
-    opacity: clamp(r.opacity, 0, 1, DEFAULT_PREFS.opacity),
-    scale: clamp(r.scale, 0.8, 1.4, 1),
-    seconds: typeof r.seconds === "boolean" ? r.seconds : true,
-    memo: typeof r.memo === "string" ? r.memo.slice(0, 500) : "",
-    showTodos: typeof r.showTodos === "boolean" ? r.showTodos : true,
-    showMemo: typeof r.showMemo === "boolean" ? r.showMemo : true,
-  };
-}
-
 const isGeom = (v: unknown) => !!v && typeof v === "object" && ["x", "y", "w", "h"].every((k) => Number.isFinite((v as Record<string, number>)[k]));
 const isTodo = (t: unknown) => !!t && typeof t === "object" && typeof (t as Todo).id === "string" && typeof (t as Todo).text === "string";
 const loadItems = () => getState<WidgetItem[]>("widgetItems", [], Array.isArray, "main");
@@ -51,18 +23,28 @@ const loadColors = () => sanitizeSettings(getState("settings", {}, undefined, "m
 const loadTodos = () => getState<Todo[]>("todos", [], (v) => Array.isArray(v) && v.every(isTodo)).slice(0, 50);
 const win = isTauri() ? getCurrentWindow() : null;
 
+async function closeWidget() {
+  setState("open", false);
+  await flush();
+  if (win) await invoke("close_widget").catch(() => {});
+}
+
 /** Put the note back where it was, or in the top-right corner if that spot is no longer on any screen. */
 async function restoreGeometry() {
   if (!win) return;
   try {
     const g = getState<Geom | null>("geom", null, isGeom);
     const mons = await availableMonitors();
-    const visible = g && mons.some((m) =>
+    const monitor = g && mons.find((m) =>
       g.x > m.position.x - g.w / 2 && g.x < m.position.x + m.size.width - 60 &&
       g.y >= m.position.y - 10 && g.y < m.position.y + m.size.height - 60);
-    if (g && visible) {
-      await win.setSize(new PhysicalSize(g.w, g.h));
+    if (g && monitor) {
       await win.setPosition(new PhysicalPosition(g.x, g.y));
+      // Older builds sometimes saved 260 × 300 logical points as physical
+      // pixels. Keep the native default if that would violate the minimum.
+      if (g.w >= 200 * monitor.scaleFactor && g.h >= 140 * monitor.scaleFactor) {
+        await win.setSize(new PhysicalSize(g.w, g.h));
+      }
     } else {
       const m = (await primaryMonitor()) ?? mons[0];
       if (m) {
@@ -71,6 +53,8 @@ async function restoreGeometry() {
         await win.setPosition(new PhysicalPosition(m.position.x + m.size.width - size.width - gap, m.position.y + gap * 2));
       }
     }
+    const [position, size] = await Promise.all([win.outerPosition(), win.innerSize()]);
+    return { x: position.x, y: position.y, w: size.width, h: size.height };
   } catch {
     /* keep the default position */
   } finally {
@@ -84,7 +68,7 @@ export function Widget() {
   const [colors, setColors] = useState(loadColors);
   const [todos, setTodos] = useState<Todo[]>(loadTodos);
   const [draft, setDraft] = useState("");
-  const [editing, setEditing] = useState(false);
+  const [panelError, setPanelError] = useState(false);
   /** The todo being edited in place (double-click), and its draft text. */
   const [editId, setEditId] = useState<string | null>(null);
   const [editText, setEditText] = useState("");
@@ -92,7 +76,6 @@ export function Widget() {
 
   useEffect(() => {
     setState("open", true);
-    restoreGeometry();
     // The main window announces every save; pick up new favourites and colours.
     const offMain = isTauri()
       ? listen("state:main", async () => {
@@ -101,16 +84,31 @@ export function Widget() {
           setColors(loadColors());
         })
       : null;
-    if (!win) return () => void offMain?.then((off) => off());
+    const apply = (patch: AppearanceChange) => setPrefs((prev) => ({ ...prev, ...patch }));
+    if (!win) {
+      const onMessage = (e: MessageEvent) => {
+        if (e.origin === location.origin && e.data?.type === "appearance") apply(e.data.patch);
+      };
+      window.addEventListener("message", onMessage);
+      return () => window.removeEventListener("message", onMessage);
+    }
 
     // Remember position and size straight from the event payloads: no extra calls while dragging.
-    let geom = getState<Geom>("geom", { x: 0, y: 0, w: 260, h: 300 }, isGeom);
+    let geom: Geom | undefined;
+    void restoreGeometry().then((restored) => {
+      geom = restored;
+      if (geom) setState("geom", geom);
+    });
     const offs = [
+      win.listen("widget:close", closeWidget),
+      win.listen<AppearanceChange>("appearance:change", ({ payload }) => apply(payload)),
       win.onMoved(({ payload }) => {
+        if (!geom) return;
         geom = { ...geom, x: payload.x, y: payload.y };
         setState("geom", geom);
       }),
       win.onResized(({ payload }) => {
+        if (!geom) return;
         geom = { ...geom, w: payload.width, h: payload.height };
         setState("geom", geom);
       }),
@@ -136,17 +134,21 @@ export function Widget() {
 
   const set = (patch: Partial<Prefs>) => setPrefs((p) => ({ ...p, ...patch }));
 
+  const openAppearance = async () => {
+    setPanelError(false);
+    await flush();
+    if (!win) {
+      if (!window.open("widget.html?appearance", "appearance", "popup,width=344,height=480")) setPanelError(true);
+      return;
+    }
+    await invoke("open_appearance").catch(() => setPanelError(true));
+  };
+
   // Drag the note from anywhere except its controls.
   const onPointerDown = (e: PointerEvent) => {
     if (!win || e.button !== 0) return;
-    if ((e.target as HTMLElement).closest("button, input, textarea, .w-panel, .w-grip, .w-todo-text")) return;
+    if ((e.target as HTMLElement).closest("button, input, textarea, .w-grip, .w-todo-text")) return;
     win.startDragging().catch(() => {});
-  };
-
-  const close = async () => {
-    setState("open", false);
-    await flush();
-    if (win) invoke("close_widget").catch(() => {});
   };
 
   const addTodo = () => {
@@ -187,12 +189,13 @@ export function Widget() {
     >
       <header className="w-head">
         <div className="w-tools">
-          <button title="外观设置" onClick={() => setEditing((v) => !v)}>⚙</button>
+          <button title="外观设置" onClick={openAppearance}>⚙</button>
           <button title="打开主窗口" onClick={() => win && invoke("show_main_window")}>⤢</button>
-          <button title="收起便签" onClick={close}>✕</button>
+          <button title="收起便签" onClick={closeWidget}>✕</button>
         </div>
       </header>
 
+      {panelError && <button className="w-retry" onClick={openAppearance}>外观窗口未打开，点击重试</button>}
       <div className="w-scroll">
         <ul className="w-list">
           {rows.length === 0 && <li className="w-empty">在主窗口给会议点上星星，倒计时就会出现在这里。</li>}
@@ -204,8 +207,10 @@ export function Widget() {
             return (
               <li key={r.key} className={`w-row${hero ? " hero" : ""}${ended ? " dim" : ""}`} style={{ "--c": r.color } as CSSProperties}>
                 <i className="w-bar" />
-                <span className="w-name">{r.title}</span>
-                {r.status !== "preparing" && <span className={`w-st st-${r.status}`}>{STATUS_LABEL[r.status]}</span>}
+                <div className="w-meta">
+                  <span className="w-name" title={r.title}>{r.title}</span>
+                  {r.status !== "preparing" && <span className={`w-st st-${r.status}`}>{STATUS_LABEL[r.status]}</span>}
+                </div>
                 <span className={`w-count${p ? "" : " past"}`}>
                   {p && r.next && <em className={`w-kind k-${r.next[1]}`} title={KIND_TITLE[r.next[1]]}>{KIND_MARK[r.next[1]]}</em>}
                   {!p ? (r.status === "accepted" ? "🎉" : r.status === "rejected" ? "看转投" : r.status === "rebuttal" ? "未设日期" : r.status === "submitted" ? "等结果" : r.tbd ? "待公布" : "已截稿") : p.days > 0 ? (
@@ -261,38 +266,6 @@ export function Widget() {
         placeholder="写一句给自己的话，比如：多喝水！！"
         onChange={(e) => set({ memo: e.target.value })}
       />}
-
-      {editing && (
-        <div className="w-panel">
-          <div className="w-panel-head">
-            <span>外观</span>
-            <button className="w-x" title="完成" onClick={() => setEditing(false)}>✓</button>
-          </div>
-          <div className="w-label">风格</div>
-          <div className="w-presets">
-            {PRESETS.map(([id, label]) => (
-              <button key={id} className={`w-chip${prefs.preset === id ? " on" : ""}`} onClick={() => set({ preset: id })}>
-                <i className={`w-swatch p-${id}`}><b>Aa</b></i>{label}
-              </button>
-            ))}
-          </div>
-          <label className="w-range"><span>浓度</span><input type="range" min={0} max={1} step={0.05} value={prefs.opacity} onChange={(e) => set({ opacity: Number(e.target.value) })} /></label>
-          <label className="w-range"><span>字号</span><input type="range" min={0.8} max={1.4} step={0.05} value={prefs.scale} onChange={(e) => set({ scale: Number(e.target.value) })} /></label>
-          <div className="w-label">显示内容</div>
-          <label className="w-switch">
-            <span>待办清单</span>
-            <input type="checkbox" checked={prefs.showTodos} onChange={(e) => set({ showTodos: e.target.checked })} /><i />
-          </label>
-          <label className="w-switch">
-            <span>一句话备忘</span>
-            <input type="checkbox" checked={prefs.showMemo} onChange={(e) => set({ showMemo: e.target.checked })} /><i />
-          </label>
-          <label className="w-switch">
-            <span>显示秒</span>
-            <input type="checkbox" checked={prefs.seconds} onChange={(e) => set({ seconds: e.target.checked })} /><i />
-          </label>
-        </div>
-      )}
 
       <div className="w-grip" title="拖动调整大小" onPointerDown={(e) => { e.stopPropagation(); win?.startResizeDragging("SouthEast").catch(() => {}); }} />
     </div>

@@ -1,13 +1,14 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { type ColorSettings, DEFAULT_SETTINGS } from "../lib/settings";
 import { Legend } from "./Legend";
 
 interface Props {
   s: ColorSettings;
   onChange: (s: ColorSettings) => void;
+  children?: ReactNode;
 }
 
-export function Settings({ s, onChange }: Props) {
+export function Settings({ s, onChange, children }: Props) {
   const set = (patch: Partial<ColorSettings>) => {
     const next = { ...s, ...patch };
     if (next.criticalDays < 1) next.criticalDays = 1;
@@ -56,6 +57,7 @@ export function Settings({ s, onChange }: Props) {
           <button className="btn" onClick={() => onChange(DEFAULT_SETTINGS)}>恢复默认</button>
         </div>
       </div>
+      {children}
     </div>
   );
 }

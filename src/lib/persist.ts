@@ -1,5 +1,6 @@
 import { invoke } from "@tauri-apps/api/core";
 import { emit } from "@tauri-apps/api/event";
+import { getCurrentWindow } from "@tauri-apps/api/window";
 import { isTauri } from "./env";
 
 /**
@@ -14,7 +15,7 @@ type Bag = Record<string, unknown>;
 const data: Record<StateName, Bag> = { main: {}, widget: {} };
 let owner: StateName = "main";
 let timer = 0;
-let pending: Promise<void> = Promise.resolve();
+let pending = Promise.resolve(true);
 
 // Keys that older versions kept in browser storage, moved over once.
 const LEGACY: Record<StateName, Record<string, string>> = {
@@ -56,6 +57,13 @@ export async function initState(me: StateName) {
   owner = me;
   [data.main, data.widget] = await Promise.all([read("main"), read("widget")]);
   if (migrate(me)) await flush();
+  if (isTauri()) {
+    await getCurrentWindow().listen("update:prepare", async () => {
+      await emit(`update:saved:${me}`, await flush());
+    });
+  }
+  // Read-only windows (e.g. appearance) must never flush a stale snapshot.
+  window.addEventListener("pagehide", () => void flush());
 }
 
 /** Re-read a file written by the other window. */
@@ -78,7 +86,7 @@ export function setState(key: string, value: unknown) {
 }
 
 /** Write now (used before closing a window). Saves run one after another, never in parallel. */
-export function flush(): Promise<void> {
+export function flush(): Promise<boolean> {
   window.clearTimeout(timer);
   const name = owner;
   const text = JSON.stringify(data[name]);
@@ -90,8 +98,10 @@ export function flush(): Promise<void> {
       } else {
         localStorage.setItem(`duenote.${name}`, text);
       }
+      return true;
     } catch {
       /* keep the data in memory; the next change retries */
+      return false;
     }
   });
   return pending;
@@ -101,5 +111,3 @@ export function resetState() {
   data[owner] = {};
   return flush();
 }
-
-if (typeof window !== "undefined") window.addEventListener("pagehide", () => void flush());

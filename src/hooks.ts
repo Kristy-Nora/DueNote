@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 /**
  * One timer per interval length, shared by every component that asks for it: ten live cards
@@ -40,18 +40,19 @@ if (typeof document !== "undefined") {
 /** Current time, refreshed every `intervalMs` (null = never). Pauses while the window is hidden. */
 export function useNow(intervalMs: number | null): number {
   const fixed = useRef(Date.now());
-  const sub = (cb: () => void) => {
+  // Starting a clock ticks immediately, so re-subscribing on every render can loop.
+  const subscribe = useCallback((cb: () => void) => {
     if (!intervalMs) return () => {};
     const c = clockFor(intervalMs);
     c.subs.add(cb);
-    run(intervalMs);
+    if (c.subs.size === 1) run(intervalMs);
     return () => {
       c.subs.delete(cb);
-      run(intervalMs);
+      if (c.subs.size === 0) run(intervalMs);
     };
-  };
+  }, [intervalMs]);
   const read = () => (intervalMs ? clockFor(intervalMs).now : fixed.current);
-  return useSyncExternalStore(sub, read, read);
+  return useSyncExternalStore(subscribe, read, read);
 }
 
 /** Width of an element, kept up to date with a ResizeObserver. */
