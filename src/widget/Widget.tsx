@@ -23,6 +23,12 @@ const loadColors = () => sanitizeSettings(getState("settings", {}, undefined, "m
 const loadTodos = () => getState<Todo[]>("todos", [], (v) => Array.isArray(v) && v.every(isTodo)).slice(0, 50);
 const win = isTauri() ? getCurrentWindow() : null;
 
+async function closeWidget() {
+  setState("open", false);
+  await flush();
+  if (win) await invoke("close_widget").catch(() => {});
+}
+
 /** Put the note back where it was, or in the top-right corner if that spot is no longer on any screen. */
 async function restoreGeometry() {
   if (!win) return;
@@ -94,6 +100,7 @@ export function Widget() {
       if (geom) setState("geom", geom);
     });
     const offs = [
+      win.listen("widget:close", closeWidget),
       win.listen<AppearanceChange>("appearance:change", ({ payload }) => apply(payload)),
       win.onMoved(({ payload }) => {
         if (!geom) return;
@@ -144,12 +151,6 @@ export function Widget() {
     win.startDragging().catch(() => {});
   };
 
-  const close = async () => {
-    setState("open", false);
-    await flush();
-    if (win) invoke("close_widget").catch(() => {});
-  };
-
   const addTodo = () => {
     const text = draft.trim().slice(0, 100);
     if (!text) return;
@@ -190,7 +191,7 @@ export function Widget() {
         <div className="w-tools">
           <button title="外观设置" onClick={openAppearance}>⚙</button>
           <button title="打开主窗口" onClick={() => win && invoke("show_main_window")}>⤢</button>
-          <button title="收起便签" onClick={close}>✕</button>
+          <button title="收起便签" onClick={closeWidget}>✕</button>
         </div>
       </header>
 

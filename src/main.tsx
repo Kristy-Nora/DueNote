@@ -4,11 +4,10 @@ import App from "./App";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { initState } from "./lib/persist";
 import { isTauri } from "./lib/env";
-import { getCurrentWindow } from "@tauri-apps/api/window";
 
 const splash = document.getElementById("splash");
 const reveal = () =>
-  isTauri() ? getCurrentWindow().show().then(() => getCurrentWindow().setFocus()).catch(() => {}) : Promise.resolve();
+  isTauri() ? invoke("show_main_window").catch(() => {}) : Promise.resolve();
 
 /** Load saved data, then render. */
 const ready = initState("main").finally(() => {

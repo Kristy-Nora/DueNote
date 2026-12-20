@@ -1,5 +1,6 @@
 * { box-sizing: border-box; }
 html, body, #root { height: 100%; margin: 0; overflow: hidden; background: transparent; }
+html, body, #root, .w-scroll, .w-memo, .w-panel { overscroll-behavior: none; }
 button, input, textarea { font: inherit; color: inherit; }
 
 /*

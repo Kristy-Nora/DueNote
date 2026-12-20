@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import "./App.css";
 import type { CheckState, Conference, TargetStatus } from "./types";
@@ -80,6 +80,12 @@ export default function App() {
   const [cat, setCat] = useState<string>(() => getState("cat", "ALL"));
   const [agentOnly, setAgentOnly] = useState<boolean>(() => AGENT_FILTER && getState("agentOnly", false));
   const [selected, setSelected] = useState<string | null>(null);
+  const shelfResults = useRef<HTMLDivElement>(null);
+
+  // New filters should show the first match. Clock ticks and detail views keep the scroll position.
+  useLayoutEffect(() => {
+    if (shelfResults.current) shelfResults.current.scrollTop = 0;
+  }, [query, ranks, cat, agentOnly]);
 
   useEffect(() => setState("starred", starred), [starred]);
   useEffect(() => setState("notes", notes), [notes]);
@@ -288,7 +294,7 @@ export default function App() {
         </button>
         <div className="sidebar-foot">
           {isTauri() && (
-            <button className="nav pin" onClick={pinToDesktop} title="把收藏的倒计时贴到桌面，主窗口收进托盘">
+            <button className="nav pin" onClick={pinToDesktop} title="把收藏的倒计时贴到桌面，主窗口转入后台">
               <span className="nav-ico">📌</span>贴到桌面
             </button>
           )}
@@ -302,35 +308,41 @@ export default function App() {
         </div>
       </nav>
 
-      <main className="main">
+      <main key={page} className={page === "shelf" ? "main main-shelf" : "main"}>
         {page === "shelf" && (
-          <div className="page">
-            <header className="page-head">
-              <h1>会议书架</h1>
-              <div className="filters">
-                <input className="search" placeholder="搜索会议、方向或主题" value={query} onChange={(e) => setQuery(e.target.value)} />
-                {RANKS.map((r) => (
-                  <button key={r} className={`pill${ranks.includes(r) ? " on" : ""}`}
-                    onClick={() => setRanks((s) => (s.includes(r) ? s.filter((x) => x !== r) : [...s, r]))}>
-                    CCF-{r}
-                  </button>
-                ))}
-                {AGENT_FILTER && (
-                  <button className={`pill${agentOnly ? " on" : ""}`} onClick={() => setAgentOnly((v) => !v)}>Agent 相关</button>
-                )}
-                <select className="pill" value={cat} onChange={(e) => setCat(e.target.value)}>
-                  <option value="ALL">全部方向</option>
-                  {Object.entries(SHORT_CATEGORY).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-                </select>
+          <>
+            <header className="page shelf-tools">
+              <div className="page-head">
+                <h1>会议书架</h1>
+                <div className="filters">
+                  <input className="search" placeholder="搜索会议、方向或主题" value={query} onChange={(e) => setQuery(e.target.value)} />
+                  {RANKS.map((r) => (
+                    <button key={r} className={`pill${ranks.includes(r) ? " on" : ""}`}
+                      onClick={() => setRanks((s) => (s.includes(r) ? s.filter((x) => x !== r) : [...s, r]))}>
+                      CCF-{r}
+                    </button>
+                  ))}
+                  {AGENT_FILTER && (
+                    <button className={`pill${agentOnly ? " on" : ""}`} onClick={() => setAgentOnly((v) => !v)}>Agent 相关</button>
+                  )}
+                  <select className="pill" value={cat} onChange={(e) => setCat(e.target.value)}>
+                    <option value="ALL">全部方向</option>
+                    {Object.entries(SHORT_CATEGORY).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+                  </select>
+                </div>
               </div>
+              <Legend s={settings} onEdit={() => setPage("settings")} />
             </header>
-            <Legend s={settings} onEdit={() => setPage("settings")} />
-            {shelves.map((s) => (
-              <Shelf key={s.title} title={s.title} hint={s.hint} items={s.items} itemWidth={176}
-                getKey={(c) => c.key} render={(c) => card(c)} />
-            ))}
-            {shelves.length === 0 && <div className="empty">没有符合条件的会议，试试放宽筛选。</div>}
-          </div>
+            <div className="shelf-results" ref={shelfResults} role="region" aria-label="会议列表" tabIndex={0}>
+              <div className="page">
+                {shelves.map((s) => (
+                  <Shelf key={s.title} title={s.title} hint={s.hint} items={s.items} itemWidth={176}
+                    getKey={(c) => c.key} render={(c) => card(c)} />
+                ))}
+                {shelves.length === 0 && <div className="empty">没有符合条件的会议，试试放宽筛选。</div>}
+              </div>
+            </div>
+          </>
         )}
 
         {page === "mine" && (

@@ -51,6 +51,8 @@ https://github.com/user-attachments/assets/7ede5ae3-89ef-498f-8798-8989e9bdb0bb
 
 <p align="center"><sub>CCF-A / B / C 会议摆成一排书架，书脊越红，越该冲了。</sub></p>
 
+翻阅书架时，搜索框、筛选条件和颜色图例会留在顶部。输入关键词或切换筛选后，列表会从第一条匹配结果开始显示。
+
 ## <img src="docs/icons/features.svg" height="30" align="center"> 功能一览
 
 ### <img src="docs/icons/progress.svg" height="30" align="center"> 我的进度：从“准备中”一路走到“已录用”
@@ -97,15 +99,15 @@ https://github.com/user-attachments/assets/7ede5ae3-89ef-498f-8798-8989e9bdb0bb
 
 <img src="docs/images/notes.png" alt="桌面便利贴的几种风格">
 
-液态玻璃、夜色、极光、抹茶、樱花……透明度、字号随便调，自带待办和一句话备忘。贴在桌面层，不挡任何窗口；关掉主窗口它还在，托盘右键「退出」才真正退出。
+液态玻璃、夜色、极光、抹茶、樱花……透明度、字号随便调，自带待办和一句话备忘。贴在桌面层，不挡任何窗口，关掉主窗口它还在。
 
 点击便签上的齿轮即可调整外观，改动即时生效。点「恢复默认外观」会恢复液态玻璃、50% 浓度和 100% 字号，保留待办、备忘和显示开关。按 Esc 或关闭外观窗口即可收起设置。便签宽度不足时，倒计时会自动换行。
 
 ### <img src="docs/icons/light.svg" height="30" align="center"> 轻到几乎感觉不到
 
 - 安装包约 **2.3 MB**，只挂便利贴时内存约 **100 MB**（实测，Windows 11）；
-- Windows 关闭主窗口后会释放主窗口内存，后台每 5 分钟再整理一次。
-- macOS 关闭主窗口或贴到桌面时会保留主窗口，点 Dock 图标或便签上的「打开主窗口」可回到原来的页面。
+- Windows 关闭主窗口后会释放主窗口内存，后台每 5 分钟再整理一次。右键托盘图标可选择「退出」。
+- macOS 最小化主窗口时会保留 Dock 图标。关闭主窗口或点「贴到桌面」后，应用会隐藏 Dock 图标并保留当前页面。点击菜单栏图标可打开主窗口、显示或收起桌面便签，也可以选择「退出」。便签上的「打开主窗口」同样能回到原来的页面。
 - 断网也能用：内置离线数据，联网后自动同步最新截稿时间。
 
 ## <img src="docs/icons/download.svg" height="30" align="center"> 下载安装

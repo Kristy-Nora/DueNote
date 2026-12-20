@@ -9,7 +9,11 @@ use std::sync::Mutex;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 use tauri::menu::{Menu, MenuItem, PredefinedMenuItem};
-use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
+use tauri::tray::TrayIconBuilder;
+#[cfg(not(target_os = "macos"))]
+use tauri::tray::{MouseButton, MouseButtonState, TrayIconEvent};
+#[cfg(target_os = "macos")]
+use tauri::{ActivationPolicy, Emitter};
 use tauri::{AppHandle, Manager, WebviewUrl, WebviewWindowBuilder};
 
 /// Merged data files published by the ccfddl website (one request, preferred).
@@ -241,8 +245,20 @@ fn later(app: &AppHandle, f: impl FnOnce(&AppHandle) + Send + 'static) {
     tauri::async_runtime::spawn(async move { f(&app) });
 }
 
+// On macOS only explicitly hiding the main window removes the Dock icon.
+// Minimizing, losing focus or opening the appearance panel must not change it.
+#[cfg(target_os = "macos")]
+fn hide_main_window(window: &tauri::WebviewWindow) -> tauri::Result<()> {
+    window.hide()?;
+    window
+        .app_handle()
+        .set_activation_policy(ActivationPolicy::Accessory)
+}
+
 /// Show the main window, re-creating it if it was closed to save memory.
 fn show_main(app: &AppHandle) {
+    #[cfg(target_os = "macos")]
+    let _ = app.set_activation_policy(ActivationPolicy::Regular);
     if let Some(w) = app.get_webview_window(MAIN) {
         let _ = w.unminimize();
         let _ = w.show();
@@ -311,6 +327,8 @@ fn open_widget_window(app: &AppHandle) -> Result<(), String> {
         .map_err(|e| e.to_string())?;
     #[cfg(windows)]
     pin_to_desktop(&w);
+    #[cfg(target_os = "macos")]
+    let _ = app.state::<WidgetMenuItem>().0.set_text("收起桌面便签");
     // The page shows itself once it has restored its saved position; this is only a safety net.
     std::thread::spawn(move || {
         std::thread::sleep(Duration::from_secs(3));
@@ -326,7 +344,7 @@ async fn open_widget(app: AppHandle, hide_main: bool) -> Result<(), String> {
     if hide_main {
         if let Some(m) = app.get_webview_window(MAIN) {
             #[cfg(target_os = "macos")]
-            m.hide().map_err(|e| e.to_string())?;
+            hide_main_window(&m).map_err(|e| e.to_string())?;
             #[cfg(not(target_os = "macos"))]
             {
                 let _ = m.close();
@@ -411,35 +429,52 @@ async fn close_widget(app: AppHandle) {
     }
 }
 
+#[cfg(target_os = "macos")]
+struct WidgetMenuItem(MenuItem<tauri::Wry>);
+
+fn handle_tray_action(app: &AppHandle, id: &str) {
+    match id {
+        "show" => later(app, show_main),
+        "widget" => later(app, |app| {
+            #[cfg(target_os = "macos")]
+            if app.get_webview_window(WIDGET).is_some() {
+                // Let the note save its own open flag, just like its close button.
+                let _ = app.emit_to(WIDGET, "widget:close", ());
+                return;
+            }
+            let _ = open_widget_window(app);
+        }),
+        "quit" => app.exit(0),
+        _ => {}
+    }
+}
+
 fn setup_tray(app: &AppHandle) -> tauri::Result<()> {
+    let title = if cfg!(target_os = "macos") { "显示桌面便签" } else { "贴到桌面" };
+    let widget_item = MenuItem::with_id(app, "widget", title, true, None::<&str>)?;
     let menu = Menu::with_items(
         app,
         &[
             &MenuItem::with_id(app, "show", "打开主窗口", true, None::<&str>)?,
-            &MenuItem::with_id(app, "widget", "贴到桌面", true, None::<&str>)?,
+            &widget_item,
             &PredefinedMenuItem::separator(app)?,
             &MenuItem::with_id(app, "quit", "退出", true, None::<&str>)?,
         ],
     )?;
-    let mut tray = TrayIconBuilder::with_id("tray")
+    #[cfg(target_os = "macos")]
+    app.manage(WidgetMenuItem(widget_item));
+    let tray = TrayIconBuilder::with_id("tray")
         .tooltip("稿时贴")
         .menu(&menu)
-        .show_menu_on_left_click(false)
-        .on_menu_event(|app, e| match e.id.as_ref() {
-            "show" => later(app, show_main),
-            "widget" => later(app, |a| {
-                let _ = open_widget_window(a);
-            }),
-            "quit" => app.exit(0),
-            _ => {}
-        })
-        .on_tray_icon_event(|tray, e| {
-            if let TrayIconEvent::Click { button: MouseButton::Left, button_state: MouseButtonState::Up, .. } = e {
-                later(tray.app_handle(), |a| {
-                    let _ = open_widget_window(a);
-                });
-            }
-        });
+        .show_menu_on_left_click(cfg!(target_os = "macos"))
+        .on_menu_event(|app, e| handle_tray_action(app, e.id.as_ref()));
+    #[cfg(not(target_os = "macos"))]
+    let tray = tray.on_tray_icon_event(|tray, e| {
+        if let TrayIconEvent::Click { button: MouseButton::Left, button_state: MouseButtonState::Up, .. } = e {
+            handle_tray_action(tray.app_handle(), "widget");
+        }
+    });
+    let mut tray = tray;
     if let Some(icon) = app.default_window_icon() {
         tray = tray.icon(icon.clone());
     }
@@ -488,11 +523,13 @@ pub fn run() {
             } if label == MAIN => {
                 if let Some(w) = app.get_webview_window(MAIN) {
                     api.prevent_close();
-                    let _ = w.hide();
+                    let _ = hide_main_window(&w);
                 }
             }
             tauri::RunEvent::WindowEvent { label, event: tauri::WindowEvent::Destroyed, .. } => {
                 if label == WIDGET {
+                    #[cfg(target_os = "macos")]
+                    let _ = app.state::<WidgetMenuItem>().0.set_text("显示桌面便签");
                     later(app, |a| {
                         if let Some(panel) = a.get_webview_window(APPEARANCE) {
                             let _ = panel.close();
